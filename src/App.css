@@ -1,3 +1,17 @@
+/* General page styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #6e7cff, #b06ab3);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #333;
+}
+
+/* App component styles */
 .App {
   text-align: center;
 }
@@ -13,6 +27,66 @@
   }
 }
 
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Navbar styles */
+.navbar a {
+  color: #fff;
+}
+
+.navbar a:hover {
+  color: #ddd;
+}
+
+/* Divider styling */
+.divider:after,
+.divider:before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eee;
+}
+
+/* Page and body layout styling */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow-y: auto;
+}
+
+body {
+  background-image: linear-gradient(
+    112.5deg,
+    rgba(232, 232, 232, 0.03) 0%, rgba(232, 232, 232, 0.03) 2%,
+    rgba(231, 231, 231, 0.03) 2%, rgba(231, 231, 231, 0.03) 4%,
+    rgba(2, 2, 2, 0.03) 11%, rgba(2, 2, 2, 0.03) 67%,
+    rgba(111, 111, 111, 0.03) 90%, rgba(111, 111, 111, 0.03) 100%),
+    linear-gradient(
+    157.5deg, rgba(210, 210, 210, 0.03) 0%, rgba(210, 210, 210, 0.03) 17%,
+    rgba(96, 96, 96, 0.03) 18%, rgba(96, 96, 96, 0.03) 44%,
+    rgba(24, 24, 24, 0.03) 70%, rgba(16, 16, 16, 0.03) 82%),
+    linear-gradient(
+    22.5deg, rgba(47, 47, 47, 0.03) 0%, rgba(124, 124, 124, 0.03) 32%,
+    rgba(200, 200, 200, 0.03) 40%, rgba(243, 243, 243, 0.03) 94%),
+    linear-gradient(90deg, #ffffff, #ffffff);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Logout icon styling */
+.logout-icon {
+  display: inline-block;
+  cursor: pointer; /* Ensure cursor changes to pointer on hover */
+}
+
+/* App header styling */
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -26,13 +100,4 @@
 
 .App-link {
   color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }

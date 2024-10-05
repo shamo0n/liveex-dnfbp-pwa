@@ -1,0 +1,259 @@
+/* Root style for layout and background */
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  color: #333;
+  padding: 40px 0;
+  margin: 0;
+}
+
+/* Container for form */
+.company-info-container {
+  width: 60%;
+  margin: auto;
+  padding: 30px;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+/* Company header section */
+.company-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f1f1f1;
+}
+.company-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-right: 20px;
+  border-radius: 50%;
+  border: 2px solid #4e54c8;
+}
+
+.company-name {
+  font-size: 26px;
+  font-weight: 600;
+  color: #4e54c8;
+}
+
+/* Steps Container */
+.steps-container {
+  margin-bottom: 20px;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.step-circle.active {
+  background-color: #4e54c8;
+  color: white;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Form fields */
+.step {
+  margin-bottom: 15px;
+}
+
+.step h3 {
+  font-size: 22px;
+  color: #4e54c8;
+  margin-bottom: 15px;
+}
+
+.step label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.step input,
+.step select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  transition: border 0.3s ease;
+}
+
+.step input:focus,
+.step select:focus {
+  border-color: #4e54c8;
+  outline: none;
+}
+
+/* Buttons */
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.next-button,
+.prev-button {
+  background-color: #4e54c8;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Add hover effects for buttons */
+.next-button:hover,
+.prev-button:hover {
+  background-color: #3b429b; /* Darker shade for hover effect */
+}
+
+.upload-content {
+  background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  max-width: 120px;
+  margin: 0 auto;
+  transition: box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.upload-content:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.id-preview {
+  height: 150px;
+  width: 100%;
+  max-width: 200px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.icon-failed {
+  margin-left: 5px;
+  color: #dc3545; /* Red for failed verification */
+}
+
+.icon-success {
+  margin-left: 5px;
+  color: #28a745; /* Green for successful verification */
+}
+
+.card-body {
+  background-color: white;
+  border-radius: 12px;
+  /* padding: 20px; */
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+
+@media (max-width: 768px) {
+  .upload-content {
+    max-width: 100px;
+  }
+  .id-preview {
+    max-width: 100%;
+    height: auto;
+  }
+}
+.section-heading {
+  background-color: #f0f0f0; /* Light background color */
+  color: #333; /* Dark text color for contrast */
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.section-heading:hover {
+  background-color: #4e54c8; /* Accent color on hover */
+  color: #fff; /* White text on hover */
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+}
+
+.section-heading .arrow {
+  float: right;
+  font-size: 1.5rem; /* Bigger arrow for visibility */
+  transition: transform 0.3s ease;
+}
+
+.section-heading.collapsed .arrow {
+  transform: rotate(-90deg); /* Rotate arrow when collapsed */
+}
+.checkbox-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Optional, to align label and checkbox to the left */
+  margin-bottom: 10px; /* Adds spacing between this container and the next element */
+}
+
+input[type="checkbox"] {
+  margin-top: 5px; /* Adds space between the label and the checkbox */
+}
+.save-customer-btn {
+  padding: 10px 20px;
+  background-color: #4e54c8; /* Primary blue color */
+  color: #fff; /* White text */
+  border: none;
+  border-radius: 5px;
+  margin: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.save-customer-btn:hover {
+  background-color: #4e54c8; /* Darker blue on hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+.save-customer-btn:focus {
+  outline: none; /* Remove focus outline */
+}
+.complete-button {
+  background-color: #4caf50; /* Green background */
+  border: none; /* Remove border */
+  color: white; /* White text */
+  padding: 12px 20px; /* Add some padding */
+  text-align: center; /* Center the text */
+  text-decoration: none; /* Remove underline */
+  display: inline-block; /* Inline block for button-like behavior */
+  font-size: 16px; /* Increase font size */
+  margin: 8px 2px; /* Add some margin */
+  cursor: pointer; /* Mouse pointer on hover */
+  border-radius: 5px; /* Rounded corners */
+  transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+.complete-button:hover {
+  background-color: #45a049; /* Darker green on hover */
+}

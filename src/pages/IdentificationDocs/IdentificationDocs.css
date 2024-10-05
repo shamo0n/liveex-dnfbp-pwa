@@ -1,0 +1,93 @@
+/* IdentificationDocs.css */
+
+.container {
+    padding: 20px;
+}
+
+.form-select,
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+
+.btn {
+    margin-top: 10px;
+}
+
+.btn.active {
+    background-color: rgb(223, 78, 78); /* Set background color for selected button */
+    color: #fff; /* Set text color to white for selected button */
+}
+
+.btn.btn-outline {
+    color: black;
+    border-color: black; /* Change border color to black */
+}
+
+.btn.btn-outline:hover {
+    color: #fff;
+    background-color: rgb(223, 78, 78); /* Change hover background color */
+    border-color: rgb(223, 78, 78); /* Change hover border color */
+}
+
+.btn.btn-outline-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(223, 78, 78, 0.5); /* Change focus color */
+}
+.images-container img {
+    width: 200px; /* Ensure the image fills the container horizontally */
+    height: 200px; /* Maintain the aspect ratio of the image */
+    display: block; /* Ensure the image behaves as a block element */
+    border-radius: 8px; /* Add rounded corners to the image */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add a subtle shadow effect */
+  }
+
+
+.btn {
+    margin-top: 10px;
+}
+
+.btn.active {
+    background-color: rgb(223, 78, 78); /* Set background color for selected button */
+    color: #fff; /* Set text color to white for selected button */
+}
+
+.btn.btn-outline {
+    color: black;
+    border-color: black; /* Change border color to black */
+}
+
+.btn.btn-outline:hover {
+    color: #fff;
+    background-color: rgb(223, 78, 78); /* Change hover background color */
+    border-color: rgb(223, 78, 78); /* Change hover border color */
+}
+
+.btn.btn-outline-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(223, 78, 78, 0.5); /* Change focus color */
+}
+/* IdentificationDocs.css */
+
+.images-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .images-container {
+    width: calc(33.33% - 10px); /* Adjust the width of each image container */
+    padding: 5px;
+    border: 1px solid #ddd; /* Add a border around each image container */
+    border-radius: 8px;
+  }
+  
+  .images-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Add rounded corners to the images */
+  }
+  
