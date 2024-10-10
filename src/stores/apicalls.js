@@ -41,6 +41,15 @@ const axiosCall = (xmlFunction, myCallback) => {
 
 ///////////////////////DNFBPS API'S STARTED//////////////////////
 
+export const GET_COMPANY_DETAILSAPI = (body, myCallback) => {
+  const xmlFunction = `
+    <GET_COMPANY_DETAILS xmlns="http://tmsapi.org/">
+      <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
+      <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
+    </GET_COMPANY_DETAILS>`;
+  console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
 export const SENT_MAILAPI = (body, myCallback) => {
   const xmlFunction = `
     <SENT_MAIL xmlns="http://tmsapi.org/">
@@ -61,7 +70,6 @@ export const SENT_MAILAPI = (body, myCallback) => {
   console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
-
 export const SAVE_CUSTOMER_INDIVIDUALAPI = (body, myCallback) => {
   console.log("body.CS_DATE_OF_BIRTH", body.CS_DATE_OF_BIRTH);
   console.log("body.CS_ISSUE_DATE", body.CS_ISSUE_DATE);
@@ -329,6 +337,12 @@ export const SAVE_BankAPI = (body, myCallback) => {
     </SAVE_Bank>
 `;
   console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
+
+export const GET_LOV_DATA_TABLESAPI = (myCallback) => {
+  const xmlFunction = `    <GET_LOV_DATA_TABLES xmlns="http://tmsapi.org/" />`;
+  console.log("XMLLLLL", xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 //////////////////**********END**************////////////////////

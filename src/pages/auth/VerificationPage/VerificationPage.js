@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./VerificationPage.css";
-import { SENT_MAILAPI } from "../../../stores/apicalls";
+import { GET_COMPANY_DETAILSAPI, SENT_MAILAPI } from "../../../stores/apicalls";
 import toast, { Toaster } from "react-hot-toast";
 import { useAuth } from "../../../Contexts/AuthContext";
 import { connect } from "react-redux";
@@ -16,7 +16,25 @@ const VerificationPage = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isIdAvailable, setIsIdAvailable] = useState(false); // Track if the ID is available
   const { authUser, isLoggedIn, setIsLoggedIn, setAuthUser } = useAuth();
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const id = searchParams.get("ID");
+
+  useEffect(() => {
+    if (id) {
+      // API call using the ID
+      GET_COMPANY_DETAILSAPIFunc(id);
+      console.log("ID from URL:", id);
+    } else {
+      setIsIdAvailable(false); // Set to false if ID is not available
+    }
+  }, [id]);
+
+  if (!isIdAvailable) {
+    return <Navigate to="/error" />; // Redirect to error page if ID is not available
+  }
 
   // Email validation
   const emailValidator = (email) => {
@@ -58,7 +76,57 @@ const VerificationPage = () => {
       setIsLoading(false);
     }
   };
-  const OTP = Math.floor(1000 + Math.random() * 9000).toString(); // Generate a random 4-digit OTP
+
+  // Send verification email API call
+  const GET_COMPANY_DETAILSAPIFunc = async (id) => {
+    const COMPANY_GID = id;
+    const AGENT_GID = "32331E2F-006A-40C4-9D86-45511B5775BE";
+    const Body = ""; // Adjust as needed
+    const body = {
+      COMPANY_GID,
+      AGENT_GID,
+      Body,
+    };
+
+    try {
+      await GET_COMPANY_DETAILSAPI(body, (res) =>
+        GET_COMPANY_DETAILSAPIResponseHandler(res)
+      ); // Ensure GET_COMPANY_DETAILSAPI returns a promise
+    } catch (error) {
+      console.error("Error sending verification email:", error);
+      setIsIdAvailable(false); // Set to false on error
+      throw error; // Rethrow the error for handling in the caller function
+    }
+  };
+
+  // Handle the API response
+  const GET_COMPANY_DETAILSAPIResponseHandler = (res) => {
+    console.log("Received Response:");
+    console.log(res); // Log the entire response for debugging
+
+    // Check if the response is successful
+    if (!res.success) {
+      toast.error("API call failed.");
+      setIsIdAvailable(false); // Mark ID as unavailable if the call fails
+      return;
+    }
+
+    // Extract relevant information from the response body
+    const { children } = res.responseBody;
+
+    // Using destructuring to get values from children
+    const isErrorMessage = children[1]?.value === "true"; // IsErrorMessage
+    const message = children[2]?.value || "No message available"; // Message
+
+    // Handle success and error based on IsErrorMessage
+    if (isErrorMessage) {
+      toast.error(`Error: ${message}`);
+      setIsIdAvailable(false); // Mark ID as unavailable on error
+    } else {
+      toast.success(`Success: ${message}`);
+      setIsIdAvailable(true); // Mark ID as available if success
+    }
+  };
 
   // Send verification email API call
   const sendVerificationEmail = async (email) => {
@@ -74,7 +142,7 @@ const VerificationPage = () => {
       UserName,
       Password,
       Email: email,
-      OTP,
+      OTP: genOtp,
       ClientName,
       Title,
       Subject,
@@ -89,7 +157,7 @@ const VerificationPage = () => {
     }
   };
 
-  // Handle the API response
+  // Handle the email API response
   const SENT_MAILAPIResponseHandler = (res) => {
     console.log("Received Response:");
     console.log(res); // Log the entire response for debugging
@@ -107,24 +175,18 @@ const VerificationPage = () => {
     const isErrorMessage = children[1]?.value === "true"; // IsErrorMessage
     const message = children[2]?.value || "No message available"; // Message
 
-    // Handle success and error based on IsErrorMessage
     if (isErrorMessage) {
-      // If there is an error, handle it accordingly
       toast.error(`Error: ${message}`);
     } else {
-      // If the response indicates success, handle it accordingly
       toast.success(`Success: ${message}`);
       localStorage.setItem("isLoggedIn", true); // Store the state in local storage
-      // e.preventDefault();
-      const isLoggedIn = localStorage.getItem("isLoggedIn") === true;
-      setIsLoggedIn(isLoggedIn);
+      setIsLoggedIn(true);
 
-      // Navigate to the OTP page with the email, phoneNumber, and generated OTP
       navigate("/otp", {
         state: {
           email: userInput.email,
           phoneNumber: userInput.phoneNumber,
-          OTP: OTP, // Pass the generated OTP
+          OTP: genOtp, // Pass the generated OTP
         },
       });
     }
