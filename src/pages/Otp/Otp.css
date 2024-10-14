@@ -1,4 +1,12 @@
 /* OtpVerification.css */
+
+
+/* Background container styling */
+.background-container {
+  margin-top: 20px;
+}
+
+/* Form container styling */
 .otp-container {
   width: 100%;
   max-width: 400px;
@@ -11,7 +19,7 @@
 
 h2 {
   text-align: center;
-  color: #4e54c8;
+  color: rgb(223, 78, 78);
   margin-bottom: 20px;
 }
 
@@ -39,12 +47,12 @@ h2 {
 }
 
 .otp-input:focus {
-  border-color: #4e54c8;
+  border-color: rgb(223, 78, 78);
   outline: none;
 }
 
 .submit-button {
-  background-color: #4e54c8;
+  background-color: rgb(223, 78, 78);
   color: white;
   border: none;
   padding: 12px 24px;
@@ -55,5 +63,5 @@ h2 {
 }
 
 .submit-button:hover {
-  background-color: #3b429b; /* Darker shade for hover effect */
+  background-color: rgb(193, 58, 58); /* Darker shade for hover effect */
 }

@@ -36,42 +36,29 @@ function App() {
     localStorage.removeItem("isLoggedIn");
   };
   const basename =
-    process.env.NODE_ENV === "production" ? "/LiveExShieldOnBoarding" : "";
+    process.env.NODE_ENV === "production" ? "/DigitalOnboarding" : "";
 
-  //basename="/LiveExShieldOnBoarding"     only use when publish live
+  //basename="/DigitalOnboarding"     only use when publish live
   return (
-    <Router>
+    <Router basename={basename}>
       <div className="App">
         <Routes>
-          {firstRun ? (
+          {isLoggedIn ? (
+            <>
+              <AppNavbar onLogout={handleLogout} />
+              <Route path="/users" element={<Users />} />
+              <Route path="*" element={<ReadURLComponent />} />
+            </>
+          ) : (
             <>
               <Route path="/verificationpage" element={<VerificationPage />} />
-
               <Route path="/otp" element={<Otp />} />
-
               <Route
                 path="/personalinformation"
                 element={<PersonalInformation />}
               />
-              <Route
-                path="/verificationpage"
-                element={<Navigate to="/verificationpage" />}
-              />
               <Route path="/error" element={<ErrorPage />} />
-
-              <Route
-                path="/personalinformation"
-                element={<Navigate to="/personalinformation" />}
-              />
-
-              <Route path="/" element={<Navigate to="/verificationpage" />} />
-            </>
-          ) : (
-            <>
-              {isLoggedIn && <AppNavbar onLogout={handleLogout} />}
-              <Route path="/users" element={<Users />} />
-              <Route path="/users" element={<Navigate to="/users" />} />
-              <Route path="*" element={<ReadURLComponent />} />
+              <Route path="*" element={<Navigate to="/verificationpage" />} />
             </>
           )}
         </Routes>

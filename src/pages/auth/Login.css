@@ -61,7 +61,7 @@
   padding: 15px;
   border: none;
   border-radius: 5px;
-  background-color: #007bff;
+  background-color: rgb(223, 78, 78);
   color: #fff;
   cursor: pointer;
   transition: background-color 0.3s ease; /* Smooth hover transition */
@@ -83,7 +83,7 @@
   background-color: transparent;
   border: none;
   margin: 0 10px;
-  color: #007bff;
+  color: rgb(223, 78, 78);
   font-size: 20px;
   cursor: pointer;
   transition: color 0.3s ease; /* Smooth color transition */

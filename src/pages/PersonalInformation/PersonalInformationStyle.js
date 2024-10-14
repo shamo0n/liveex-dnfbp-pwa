@@ -41,7 +41,7 @@ export const Input = styled.input`
 // Button styling
 export const Button = styled.button`
   padding: 12px 24px;
-  background-color: #6e7cff; /* Updated for consistency with the gradient */
+  background-color: rgb(223, 78, 78); /* Updated for consistency with the gradient */
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -49,7 +49,7 @@ export const Button = styled.button`
   transition: background-color 0.3s;
 
   &:hover {
-    background-color: #5c63d9; /* Darker shade for hover effect */
+    background-color: rgb(223, 78, 78); /* Darker shade for hover effect */
   }
 `;
 

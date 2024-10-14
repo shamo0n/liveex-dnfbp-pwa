@@ -18,17 +18,19 @@ const Otp = () => {
     newOtp[index] = value.replace(/[^0-9]/g, ""); // Allow only numbers
     setOtp(newOtp);
 
-    // Move to the next input field
-    if (value && index < 3) {
+    // Move to the next input field if the value is not empty and it's not the last field
+    if (value && index < otp.length - 1) {
       document.getElementById(`otp-${index + 1}`).focus();
     }
   };
 
   const handleKeyDown = (event, index) => {
+    // If the user presses 'Backspace' and the current input is empty, move to the previous input
     if (event.key === "Backspace" && !otp[index] && index > 0) {
       document.getElementById(`otp-${index - 1}`).focus();
     }
   };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -53,60 +55,37 @@ const Otp = () => {
             OTP: OTP, // Pass the generated OTP
           },
         });
-      }, 3000); // 1.5 second delay
+      }, 3000); // 3 second delay
     } else {
       toast.error("Invalid OTP. Please try again.");
     }
   };
 
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-
-  //   const enteredOtp = otp.join(""); // Combine OTP inputs into a single string
-
-  //   // Here you would verify the OTP
-  //   // For now, we can just log the values
-  //   console.log(`Email: ${email}`);
-  //   console.log(`Phone Number: ${phoneNumber}`);
-  //   console.log(`Entered OTP: ${enteredOtp}`);
-
-  //   // Optionally, navigate to the next page if verification is successful
-  //   if (enteredOtp === OTP) {
-  //     navigate("/PersonalInformation", {
-  //       state: {
-  //         CSEmail: email,
-  //         phoneNumber: phoneNumber,
-  //         OTP: OTP, // Pass the generated OTP
-  //       },
-  //     });
-  //   } else {
-  //     toast.error("Invalid OTP. Please try again.");
-  //   }
-  // };
-
   return (
-    <div className="otp-container">
-      <h2>Email Verification</h2>
-      <form onSubmit={handleSubmit} className="otp-form">
-        <div className="otp-inputs">
-          {otp.map((value, index) => (
-            <input
-              key={index}
-              id={`otp-${index}`}
-              type="text"
-              value={value}
-              onChange={(e) => handleChange(e.target.value, index)}
-              onKeyDown={(e) => handleKeyDown(e, index)}
-              maxLength="1"
-              className="otp-input"
-            />
-          ))}
-        </div>
-        <button type="submit" className="submit-button">
-          Verify OTP
-        </button>
-      </form>
-      <Toaster position="top-center" /> {/* Toast position */}
+    <div className="background-container"> {/* Background Container */}
+      <div className="otp-container"> {/* OTP Form Container */}
+        <h2>Email Verification</h2>
+        <form onSubmit={handleSubmit} className="otp-form">
+          <div className="otp-inputs">
+            {otp.map((value, index) => (
+              <input
+                key={index}
+                id={`otp-${index}`}
+                type="text"
+                value={value}
+                onChange={(e) => handleChange(e.target.value, index)}
+                onKeyDown={(e) => handleKeyDown(e, index)}
+                maxLength="1"
+                className="otp-input"
+              />
+            ))}
+          </div>
+          <button type="submit" className="submit-button">
+            Verify OTP
+          </button>
+        </form>
+        <Toaster position="top-center" /> {/* Toast position */}
+      </div>
     </div>
   );
 };

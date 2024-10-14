@@ -1,23 +1,31 @@
 /* Root style for layout and background */
-body {
-  font-family: 'Roboto', sans-serif;
-  color: #333;
-  padding: 40px 0;
-  margin: 0;
-  height: 100vh;
-  width: 100%;
-  background: linear-gradient(135deg, #6e7cff, #b06ab3);
+html, body {
+  height: 100%;
+  width: 100%; /* Make sure body takes the full viewport height */
+  background: linear-gradient(to bottom right, #f5e7e7 30%, #eca4a4 90%);
+  background-attachment: fixed; /* Fix the background in place */
+  background-size: cover; /* Ensure the background covers the entire viewport */
+  background-repeat: no-repeat; /* Prevent the background from repeating */
+  background-position: center; /* Center the background image */
 }
-
 /* Container for form */
 .company-info-container {
-  width: 80%;
+  width: 90%;
   margin: auto;
+  margin-top: 30px;
   padding: 30px;
   border-radius: 10px;
   background-color: #fff;
   box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.1);
   transition: 0.3s ease;
+}
+
+/* New Form Background */
+.form-background {
+  background-color: #f0f4f8; 
+  padding: 40px;
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1); /* Subtle shadow */
 }
 
 /* Company header section */
@@ -28,19 +36,25 @@ body {
   padding-bottom: 15px;
   border-bottom: 2px solid #f1f1f1;
 }
+
 .company-logo {
-  width: 80px;
+  /* width: 80px;
   height: 80px;
   object-fit: cover;
+   */
+
+  width: 100px; 
+  height: auto; 
+  margin-bottom: 10px; 
   margin-right: 20px;
-  border-radius: 50%;
-  border: 2px solid #4e54c8;
+  /* border-radius: 50%;
+  border: 2px solid rgb(223, 78, 78); */
 }
 
 .company-name {
   font-size: 26px;
   font-weight: 600;
-  color: #4e54c8;
+  color: rgb(223, 78, 78);
 }
 
 /* Steps Container */
@@ -70,7 +84,7 @@ body {
 }
 
 .step-circle.active {
-  background-color: #4e54c8;
+  background-color: #DF4E4E;
   color: white;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
 }
@@ -82,7 +96,7 @@ body {
 
 .step h3 {
   font-size: 22px;
-  color: #4e54c8;
+  color: #DF4E4E;
   margin-bottom: 15px;
 }
 
@@ -105,8 +119,28 @@ body {
 
 .step input:focus,
 .step select:focus {
-  border-color: #4e54c8;
-  outline: none;
+  border-color:#DF4E4E; /* Change border color on focus */
+  outline: none; /* Remove default outline */
+}
+.step.completion-message {
+  background-color: #f9f9f9; /* Light gray background for a subtle touch */
+  border: 1px solid #ddd; /* Light border to maintain a clean look */
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for a polished appearance */
+  margin: 20px 0;
+}
+
+.message-text {
+  font-size: 16px;
+  color: #333;
+  font-weight: 500;
+}
+
+.message-text .highlight {
+  color: #DF4E4E; /* Professional  color for emphasis */
+  font-weight: 600;
 }
 
 /* Buttons */
@@ -118,7 +152,7 @@ body {
 
 .next-button,
 .prev-button {
-  background-color: #4e54c8;
+  background-color: #DF4E4E;
   color: white;
   border: none;
   padding: 12px 24px;
@@ -130,19 +164,10 @@ body {
 /* Add hover effects for buttons */
 .next-button:hover,
 .prev-button:hover {
-  background-color: #3b429b; /* Darker shade for hover effect */
+  background-color: #DF4E4E; /* Darker shade for hover effect */
 }
 
-/* .upload-content {
-  background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 15px;
-  min-width: 130px;
-  margin: 0 auto;
-  transition: box-shadow 0.3s ease;
-  text-align: center;
-} */
+/* Upload content */
 .upload-content {
   background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
   border-radius: 8px;
@@ -181,19 +206,19 @@ body {
 .card-body {
   background-color: white;
   border-radius: 12px;
-  /* padding: 20px; */
-  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
 }
 
 @media (max-width: 768px) {
   .upload-content {
     max-width: 100px;
   }
+
   .id-preview {
     max-width: 100%;
     height: auto;
   }
 }
+
 .section-heading {
   background-color: #f0f0f0; /* Light background color */
   color: #333; /* Dark text color for contrast */
@@ -208,7 +233,7 @@ body {
 }
 
 .section-heading:hover {
-  background-color: #4e54c8; /* Accent color on hover */
+  background-color: rgb(223, 78, 78); /* Accent color on hover */
   color: #fff; /* White text on hover */
   box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
 }
@@ -222,6 +247,7 @@ body {
 .section-heading.collapsed .arrow {
   transform: rotate(-90deg); /* Rotate arrow when collapsed */
 }
+
 .checkbox-container {
   display: flex;
   flex-direction: column;
@@ -232,9 +258,10 @@ body {
 input[type="checkbox"] {
   margin-top: 5px; /* Adds space between the label and the checkbox */
 }
+
 .save-customer-btn {
   padding: 10px 20px;
-  background-color: #4e54c8; /* Primary blue color */
+  background-color: rgb(223, 78, 78); /* Primary color */
   color: #fff; /* White text */
   border: none;
   border-radius: 5px;
@@ -245,13 +272,14 @@ input[type="checkbox"] {
 }
 
 .save-customer-btn:hover {
-  background-color: #4e54c8; /* Darker blue on hover */
+  background-color: #DF4E4E  ; /* Darker on hover */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
 }
 
 .save-customer-btn:focus {
   outline: none; /* Remove focus outline */
 }
+
 .complete-button {
   background-color: #4caf50; /* Green background */
   border: none; /* Remove border */

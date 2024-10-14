@@ -5,7 +5,9 @@
   align-items: center;
   height: 100vh;
   width: 100%;
-  background: linear-gradient(135deg, #6e7cff, #b06ab3);
+  /* background: linear-gradient(100deg, #f5e7e7, #eca4a4); */
+  /* background-color: rgb(223, 78, 78); */
+  background: linear-gradient(to bottom right, #f5e7e7 30%, #eca4a4 90%);
   padding: 20px;
 }
 
@@ -63,27 +65,28 @@
   letter-spacing: 0.5px;
 }
 
-.form-group input {
+.form-group input.form-control {
   width: 100%;
   padding: 14px;
-  border: 2px solid #ddd;
+  border: 2px solid #ddd; /* Default border color */
   border-radius: 10px;
   font-size: 15px;
   background: #f9f9f9;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none; /* Remove default outline */
 }
 
-.form-group input:focus {
-  outline: none;
-  border-color: #6e7cff;
-  box-shadow: 0 0 10px rgba(110, 124, 255, 0.3);
+.form-group input.form-control:focus {
+  border-color: rgb(223, 78, 78); /* Change border color on focus */
+  box-shadow: none; /* Remove any default shadow */
 }
+
 
 /* Button Styling */
 .submit-button {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #6e7cff, #b06ab3);
+  background-color: rgb(223, 78, 78);
+  /* background: linear-gradient(135deg, #6e7cff, #b06ab3); */
   border: none;
   border-radius: 12px;
   color: #fff;
@@ -94,9 +97,9 @@
 }
 
 .submit-button:hover {
-  background: linear-gradient(135deg, #b06ab3, #6e7cff);
+  /* background: linear-gradient(135deg, #b06ab3, #6e7cff); */
   transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(110, 124, 255, 0.4);
+  box-shadow: 0 10px 20px rgb(223, 78, 78);
 }
 
 .submit-button:disabled {
@@ -114,11 +117,11 @@
 }
 
 .error-message {
-  color: #e74c3c;
+  color: red;
 }
 
 .success-message {
-  color: #2ecc71;
+  color: green;
 }
 
 /* Responsive Styling */
