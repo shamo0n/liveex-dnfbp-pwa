@@ -187,7 +187,7 @@ html, body {
 .id-preview {
   height: 150px;
   width: 100%;
-  max-width: 200px;
+  max-width: 300px;
   object-fit: contain;
   margin-top: 15px;
   border-radius: 8px;

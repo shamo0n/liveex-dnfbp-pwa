@@ -9,7 +9,13 @@ import {
 } from "./PersonalInformationStyle";
 import { FaCheckCircle, FaFilePdf, FaTimesCircle } from "react-icons/fa";
 import toast, { Toaster } from "react-hot-toast";
-import { Route, Redirect, useNavigate, useLocation } from "react-router-dom";
+import {
+  Route,
+  Redirect,
+  useNavigate,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import {
   GET_LOV_DATA_TABLESAPI,
   SAVE_BankAPI,
@@ -88,17 +94,18 @@ const PersonalInformation = (userDetail) => {
     dateOfBirth: "",
     profession: "",
     nationality: "",
+    dualnationality: "",
     address: "",
     countryOfBirth: "",
     occupation: "",
     sourceOfWealth: "",
-    pep: "",
+    pep: "NO",
     city: "",
     alias: "",
     issueDate: "",
     expiryDate: "",
     sourceOfFunds: "",
-    residencyStatus: "",
+    residencyStatus: "1",
     legalName: "",
     businessActivity: "",
     incorporationDate: "",
@@ -119,8 +126,15 @@ const PersonalInformation = (userDetail) => {
     trustname: "",
     legalname: "",
     sharetype: 0,
+    shtrustregistered: "YES",
+    shtrusttypeid: 0,
+    shjurisdictionoflaw: "",
+    shtrustregisteredaddress: "",
+    trustpercentage: "",
+    shnameoftrustee: "",
+    shtrusteetype: 0,
     sharerescountry: "",
-    sharenationality: " ",
+    sharenationality: "",
     sharedateofbirth: "",
     sharenaturalphonenumber: "",
     sharephonenumber: "",
@@ -134,7 +148,6 @@ const PersonalInformation = (userDetail) => {
     shareemail: "",
     shareaddress: "",
     shareplaceofbirth: "",
-    sharedexpectedincome: "",
     sharedateofincorp: "",
     sharecountrincorporation: "",
     sharelicensetype: 0,
@@ -164,12 +177,12 @@ const PersonalInformation = (userDetail) => {
     dremail: "",
     draddress: "",
     drcity: "",
-    droccupation: "",
+    droccupation: 0,
     drpep: "",
     drisdirector: "",
     drisrepresent: "",
     drdualnationality: "",
-    dridtype: "",
+    dridtype: 0,
     dridnumber: "",
     dridexpirydate: "",
     dridplaceofissue: "",
@@ -181,9 +194,9 @@ const PersonalInformation = (userDetail) => {
     bankaccnumber: "",
     bankiban: "",
     bankswift: "",
-    bankmodesignatory: "",
+    bankmodesignatory: 0,
     bankinernetbanking: "",
-    banksignatories: "",
+    banksignatories: 0,
     /////end////
     ///UBO///
     ubofullname: "",
@@ -244,6 +257,13 @@ const PersonalInformation = (userDetail) => {
   const [trIdentifiertypeINDList, setTrIdentifiertypeINDList] = useState([]);
   const [ind_For_RepList, setInd_For_RepList] = useState([]);
   const [statusCodeList, setStatusCodeList] = useState([]);
+  const [shouldRedirect, setShouldRedirect] = useState(false);
+  const { isIdAvailable } = location.state || {};
+  console.log(
+    "PERSONALINFORMATIONPAGE@@@@@PROPS",
+    "isIdAvailable",
+    isIdAvailable
+  );
   useEffect(() => {
     // This effect will only run once when the component mounts
     const newCSCoreSysID = generateCSCoreSysID();
@@ -252,11 +272,18 @@ const PersonalInformation = (userDetail) => {
   }, []); // Empty dependency array to run only on mount
 
   useEffect(() => {
+    if (!isIdAvailable) {
+      setShouldRedirect(true); // Trigger redirection if ID is not available
+    }
     fetchData();
     if (step === 2) {
       resetImageStates(); // Call the reset function when navigating back to step 2
     }
-  }, [step]);
+  }, [step, isIdAvailable]);
+
+  if (shouldRedirect) {
+    return <Navigate to="/error" />; // Redirect to error page if ID is not available
+  }
   const details = JSON.parse(localStorage.getItem("companyDetails"));
   console.log("Stored Company Details:", details);
   const generateCSCoreSysID = () => {
@@ -619,8 +646,11 @@ const PersonalInformation = (userDetail) => {
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
-      Document_issue_Date: response.DateOfIssue.content,
-      Document_expiry_Date: response.DateOfExpiration.content,
+      Document_issue_Date:
+        formData.issueDate || response?.DateOfIssue?.content || "",
+      Document_expiry_Date:
+        formData.expiryDate || response?.DateOfExpiration?.content || "",
+
       doc_MASTER_DETAILS: "",
       remarks: "",
       doc_name: formData.idType === "Emirates ID" ? "EID.png" : "Passport.png",
@@ -655,8 +685,11 @@ const PersonalInformation = (userDetail) => {
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
-      Document_issue_Date: response.DateOfIssue.content,
-      Document_expiry_Date: response.DateOfExpiration.content,
+      Document_issue_Date:
+        formData.issueDate || response?.DateOfIssue?.content || "",
+      Document_expiry_Date:
+        formData.expiryDate || response?.DateOfExpiration?.content || "",
+
       doc_MASTER_DETAILS: "",
       remarks: "",
       doc_name: "EIDBACK.png",
@@ -762,16 +795,17 @@ const PersonalInformation = (userDetail) => {
       if (formData.idType === "Emirates ID") {
         if (!selectedIDFrontCroppedImage && !selectedIDBackImage) {
           newErrors.idFrontStep3 =
-            "Please upload the front of the Emirates ID.";
+            "Please upload the front of the " + formData.idTypeName;
         }
         if (!selectedIDBackImage) {
-          newErrors.idBackStep3 = "Please upload the back of the Emirates ID.";
+          newErrors.idBackStep3 =
+            "Please upload the back of the" + formData.idTypeName;
         }
       } else {
         // Image validation for Passport or other document types
         if (!selectedIDFrontCroppedImage) {
           newErrors.passportFrontStep3 =
-            "Please upload the front of the Passport.";
+            "Please upload the front of the" + formData.idTypeName;
         }
       }
     } else if (step === 4) {
@@ -797,7 +831,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.idType = "ID Type is required";
         }
 
-        if (!response?.DocumentNumber?.content) {
+        if (!formData.idNumber || !response?.DocumentNumber?.content) {
           newErrors.idNumber = "ID Number is required";
         }
 
@@ -845,13 +879,15 @@ const PersonalInformation = (userDetail) => {
           newErrors.countryIncorporation =
             "Country of Incorporation is required";
         }
-
+        if (!formData.sourceOfFunds || formData.sourceOfFunds === "") {
+          newErrors.sourceOfFunds = "Source of Funds is required";
+        }
         if (!formData.licenseType || formData.licenseType === "") {
           newErrors.licenseType = "License Type is required";
         }
 
-        if (!response?.DocumentNumber?.content) {
-          newErrors.idNumber = "License Number is required";
+        if (!formData.licensenumber) {
+          newErrors.licensenumber = "License Number is required";
         }
 
         if (
@@ -869,7 +905,9 @@ const PersonalInformation = (userDetail) => {
           newErrors.countriesOfOperation =
             "Countries of Operation are required";
         }
-
+        if (!formData.residencyStatus || formData.residencyStatus === "") {
+          newErrors.residencyStatus = "Residency Status is required";
+        }
         if (!formData.licenseCategory || formData.licenseCategory === "") {
           newErrors.licenseCategory = "License Category is required";
         }
@@ -886,7 +924,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.sharerescountry = "Country of Residence is required";
         }
 
-        if (formData.sharenationality === "") {
+        if (!formData.sharenationality) {
           newErrors.sharenationality = "Nationality is required";
         }
 
@@ -898,11 +936,11 @@ const PersonalInformation = (userDetail) => {
           newErrors.sharenaturalphonenumber = "Phone is required";
         }
 
-        if (formData.sharesourceoffunds === "") {
+        if (!formData.sharesourceoffunds) {
           newErrors.sharesourceoffunds = "Source of Funds is required";
         }
 
-        if (formData.shareoccupation === "") {
+        if (!formData.shareoccupation) {
           newErrors.shareoccupation = "Occupation is required";
         }
 
@@ -910,7 +948,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.sharepep = "PEP is required";
         }
 
-        if (formData.sharelicensetype === "") {
+        if (!formData.sharelicensetype) {
           newErrors.sharelicensetype = "License Type is required";
         }
       } else if (formData.entityType === "LEGAL ENTITIES") {
@@ -926,7 +964,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.sharecountrincorporation =
             "Country of Incorporation is required";
         }
-        if (formData.sharelicensetype === "") {
+        if (!formData.sharelicensetype) {
           newErrors.sharelicensetype = "License Type is required";
         }
         if (formData.sharelicensenumber === "") {
@@ -941,8 +979,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.shareoperationcountry =
             "Countries of Operation is required";
         }
-
-        if (formData.sharesourceoffunds === "") {
+        if (!formData.sharesourceoffunds) {
           newErrors.sharesourceoffunds = "Source of Funds is required";
         }
 
@@ -954,7 +991,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.sharelegalphonenumber = "Phone is required";
         }
 
-        if (formData.sharelicensetype === "") {
+        if (!formData.sharelicensetype) {
           newErrors.sharelicensetype = "License Type is required";
         }
 
@@ -966,112 +1003,85 @@ const PersonalInformation = (userDetail) => {
           newErrors.trustname = "Trust Name is required";
         }
       }
-
-      /////DIRECTOR
-      // if (!formData.drfirstname) {
-      //   newErrors.drfirstname = "First Name is required";
-      // }
-      // if (!formData.drlastname) {
-      //   newErrors.drlastname = "Last Name is required";
-      // }
-      // if (!formData.drcountryofresidence) {
-      //   newErrors.drcountryofresidence = "Country of Residence is required";
-      // }
-      // if (!formData.drnationality) {
-      //   newErrors.drnationality = "Nationality is required";
-      // }
-      // if (!formData.drdateofbirth) {
-      //   newErrors.drdateofbirth = "Date of Birth is required";
-      // }
-      // if (!formData.drphone) {
-      //   newErrors.drphone = "Phone is required";
-      // }
-      // if (!formData.drplaceofbirth) {
-      //   newErrors.drplaceofbirth = "Place of Birth is required";
-      // }
-      // if (!formData.dremail) {
-      //   newErrors.dremail = "Email is required";
-      // }
-      // if (!formData.draddress) {
-      //   newErrors.draddress = "Address is required";
-      // }
-      // if (!formData.drcity) {
-      //   newErrors.drcity = "City is required";
-      // }
-      // if (!formData.droccupation) {
-      //   newErrors.droccupation = "Occupation is required";
-      // }
-      // if (!formData.drpep) {
-      //   newErrors.drpep = "PEP is required";
-      // }
-      // if (!formData.drisdirector) {
-      //   newErrors.drisdirector = "is director is required";
-      // }
-      // if (!formData.drisrepresent) {
-      //   newErrors.drisrepresent = "is Representative is required";
-      // }
-      // if (!formData.drdualnationality) {
-      //   newErrors.drdualnationality = "Dual Nationality is required";
-      // }
-      // if (formData.dridtype === "") {
-      //   newErrors.dridtype = "ID Type is required";
-      // }
-      // if (formData.dridnumber === "") {
-      //   newErrors.dridnumber = "ID Number is required";
-      // }
-      // if (formData.dridexpirydate === "") {
-      //   newErrors.dridexpirydate = "ID Expiry Date is required";
-      // }
-      // if (formData.dridplaceofissue === "") {
-      //   newErrors.dridplaceofissue = "ID Place of Issue is required";
-      // }
-      /////
-      /////BANK
-      // if (!formData.bankname) {
-      //   newErrors.bankname = "Bank Name is required";
-      // }
-
-      // if (formData.bankacctype === "") {
-      //   newErrors.bankacctype = "Account Type is required";
-      // }
-      // if (!formData.bankcurrency) {
-      //   newErrors.bankcurrency = "Currency is required";
-      // }
-
-      // if (formData.bankaccnumber === "") {
-      //   newErrors.bankaccnumber = "Account Number is required";
-      // }
-      // if (!formData.bankiban) {
-      //   newErrors.bankiban = "IBAN is required";
-      // }
-
-      // if (formData.bankswift === "") {
-      //   newErrors.bankswift = "SWIFT/BIC is required";
-      // }
-      // if (!formData.bankmodesignatory) {
-      //   newErrors.bankmodesignatory = "Mode of Signatory is required";
-      // }
-
-      // if (formData.bankinernetbanking === "") {
-      //   newErrors.bankinernetbanking = "Internet Banking is required";
-      // }
-      // if (formData.banksignatories === "") {
-      //   newErrors.banksignatories = "Bank Signature is required";
-      // }
-      /////
-      /////UBO
-      // if (!formData.ubofullname) {
-      //   newErrors.ubofullname = "Full Name is required";
-      // }
-
-      /////
-      // Optionally, you could include validation checks for other entity types like "TRUST"
     }
 
     console.log("Validation Errors:", newErrors);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+  const validateDirectorShareholderFields = () => {
+    const newErrors = {};
+
+    // Validate Director fields
+    if (!formData.drfirstname) {
+      newErrors.drfirstname = "Director's First Name is required";
+    }
+    if (!formData.drlastname) {
+      newErrors.drlastname = "Director's Last Name is required";
+    }
+    if (!formData.drcountryofresidence) {
+      newErrors.drcountryofresidence =
+        "Director's Country of Residence is required";
+    }
+    if (!formData.drnationality) {
+      newErrors.drnationality = "Director's Nationality is required";
+    }
+    if (!formData.drdateofbirth) {
+      newErrors.drdateofbirth = "Director's Date of Birth is required";
+    }
+    if (!formData.drphone) {
+      newErrors.drphone = "Director's Phone number is required";
+    }
+    if (!formData.drcity) {
+      newErrors.drcity = "Director's City is required";
+    }
+
+    // Optionally, you can add shareholder fields here if needed in the future
+
+    console.log("Director Validation Errors:", newErrors);
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  const validateBankShareholderFields = () => {
+    const newErrors = {};
+
+    // Validate Bank Shareholder fields
+    if (!formData.bankname) {
+      newErrors.bankname = "Bank Name is required";
+    }
+    if (formData.bankacctype === "") {
+      newErrors.bankacctype = "Account Type is required";
+    }
+    if (!formData.bankcurrency) {
+      newErrors.bankcurrency = "Currency is required";
+    }
+    if (!formData.bankaccdetails) {
+      newErrors.bankaccdetails = "Bank Account Detail is required";
+    }
+    if (formData.bankaccnumber === "") {
+      newErrors.bankaccnumber = "Account Number is required";
+    }
+    if (!formData.bankiban) {
+      newErrors.bankiban = "IBAN is required";
+    }
+    if (formData.bankswift === "") {
+      newErrors.bankswift = "SWIFT/BIC is required";
+    }
+    if (!formData.bankmodesignatory) {
+      newErrors.bankmodesignatory = "Mode of Signatory is required";
+    }
+    if (formData.bankinernetbanking === "") {
+      newErrors.bankinernetbanking = "Internet Banking is required";
+    }
+    if (formData.banksignatories === "") {
+      newErrors.banksignatories = "Bank Signature is required";
+    }
+
+    console.log("Bank Shareholder Validation Errors:", newErrors);
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleNextStep = (response) => {
     console.log("Current Step:", step);
     console.log("formData.customerType:", formData.customerType);
@@ -1134,7 +1144,7 @@ const PersonalInformation = (userDetail) => {
   };
   const handleDirectors = () => {
     // Perform validation for the current step
-    const isValid = validateFields();
+    const isValid = validateDirectorShareholderFields();
 
     if (isValid) {
       SAVE_DIRECTOR_INDAPIFunc();
@@ -1146,7 +1156,7 @@ const PersonalInformation = (userDetail) => {
     console.log("formData.entityType:", formData.entityType);
 
     // Perform validation for the current step
-    const isValid = validateFields();
+    const isValid = validateBankShareholderFields();
 
     if (isValid) {
       SAVE_BankAPIFunc();
@@ -1184,7 +1194,9 @@ const PersonalInformation = (userDetail) => {
   const handlePreviousStep = () => {
     // Reset input states if navigating to a previous step
     if (step === 3) {
-      resetInputStates(); // Clear any uploaded files if going back from step 3
+      resetInputStates();
+      resetImageStates();
+      // Clear any uploaded files if going back from step 3
     }
     setStep((prevStep) => prevStep - 1); // Move to the previous step
   };
@@ -1206,51 +1218,28 @@ const PersonalInformation = (userDetail) => {
   };
 
   // const handleInputChange = (e) => {
-  //   const { name, value, files } = e.target;
-  //   setFormData({ ...formData, [name]: files ? files[0] : value });
-  // };
-  const handleInputChange = (e) => {
-    const { name, value, files, type } = e.target;
+  //   const { name, value, files, type } = e.target;
 
-    if (files) {
-      // Handle file inputs
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: files[0], // Store the file object
-      }));
-    } else if (type === "select-one") {
-      // Get the selected option element
-      const selectedOption = e.target.options[e.target.selectedIndex];
-      const selectedName = selectedOption ? selectedOption.text : null;
-
-      console.log(`Field: ${name}, ID: ${value}, Name: ${selectedName}`); // Debugging log
-
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: value, // Store the selected dropdown ID
-        [`${name}Name`]: selectedName, // Store the selected dropdown name
-      }));
-    } else {
-      // Handle text inputs
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: value, // Store the text value
-      }));
-    }
-  };
-
-  // const handleInputChange = (e) => {
-  //   const { name, value, files } = e.target;
-
-  //   // Update formData based on the type of input
-  //   if (files) {
+  //   if (type === "file" && files.length > 0) {
   //     // Handle file inputs
   //     setFormData((prevFormData) => ({
   //       ...prevFormData,
   //       [name]: files[0], // Store the file object
   //     }));
+  //   } else if (type === "select-one") {
+  //     // Handle select inputs
+  //     const selectedOption = e.target.options[e.target.selectedIndex];
+  //     const selectedName = selectedOption ? selectedOption.text : "";
+
+  //     console.log(`Field: ${name}, ID: ${value}, Name: ${selectedName}`); // Debugging log
+
+  //     setFormData((prevFormData) => ({
+  //       ...prevFormData,
+  //       [name]: value, // Store the selected dropdown ID
+  //       [`${name}Name`]: selectedName, // Store the selected dropdown name
+  //     }));
   //   } else {
-  //     // Handle text inputs
+  //     // Handle text inputs and other input types
   //     setFormData((prevFormData) => ({
   //       ...prevFormData,
   //       [name]: value, // Store the text value
@@ -1258,7 +1247,40 @@ const PersonalInformation = (userDetail) => {
   //   }
   // };
 
-  // Reset function to clear states when changing steps
+  const handleInputChange = (e) => {
+    const { name, value, files, type } = e.target;
+
+    if (type === "file" && files.length > 0) {
+      // Handle file inputs
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: files[0], // Store the file object
+      }));
+    } else if (type === "select-one") {
+      // Handle select inputs
+      const selectedOption = e.target.options[e.target.selectedIndex];
+      const selectedName = selectedOption ? selectedOption.text : "";
+      const idTypeName = selectedOption.getAttribute("data-id-type"); // Get IDType from data attribute
+
+      console.log(
+        `Field: ${name}, ID: ${value}, Name: ${selectedName}, IDType: ${idTypeName}`
+      ); // Debugging log
+
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: value, // Store the selected dropdown ID (ROW_ID)
+        [`${name}Name`]: selectedName, // Store the selected dropdown name (IDType name)
+        idTypeName, // Store the IDType name
+      }));
+    } else {
+      // Handle text inputs and other input types
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: value, // Store the text value
+      }));
+    }
+  };
+
   const resetInputStates = () => {
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -1301,11 +1323,12 @@ const PersonalInformation = (userDetail) => {
       CS_DATE_OF_INC: formData.incorporationDate,
       CS_CNTRY_OF_INC: formData.countryIncorporation,
       CS_LICENSE_TYPE: formData.licenseType,
-      CS_ID_NUMBER: response.DocumentNumber.content
-        ? response.DocumentNumber.content
-        : formData.idNumber,
-      CS_ISSUE_DATE: response.DateOfIssue.content,
-      CS_EXPIRY_DATE: response.DateOfExpiration.content,
+      CS_ID_NUMBER:
+        response?.DocumentNumber?.content || formData.idNumber || "",
+      CS_ISSUE_DATE: formData.issueDate || response?.DateOfIssue?.content || "",
+      CS_EXPIRY_DATE:
+        formData.expiryDate || response?.DateOfExpiration?.content || "",
+
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
       CS_PHONE: phoneNumber,
@@ -1322,6 +1345,7 @@ const PersonalInformation = (userDetail) => {
       CS_LICENSE_CATEGORY: formData.licenseCategory,
       CS_JURISDICTION: formData.jurisdiction,
     };
+    console.log("fuckingBODY", body);
 
     try {
       setLoading(true); // Show loader before making the API call
@@ -1390,12 +1414,13 @@ const PersonalInformation = (userDetail) => {
       CS_DATE_OF_BIRTH: response?.DateOfBirth?.content,
       CS_CNTRY_OF_NAT: formData.nationality,
       CS_ID_TYPE: formData.idType,
-      CS_ID_NUMBER: response.DocumentNumber.content
-        ? response.DocumentNumber.content
+      CS_ID_NUMBER: response?.DocumentNumber?.content
+        ? response?.DocumentNumber?.content
         : formData.idNumber,
-      CS_ISSUE_DATE: response.DateOfIssue.content,
+      CS_ISSUE_DATE: formData.issueDate || response?.DateOfIssue?.content || "",
 
-      CS_EXPIRY_DATE: response.DateOfExpiration.content,
+      CS_EXPIRY_DATE:
+        formData.expiryDate || response?.DateOfExpiration?.content || "",
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
       CS_PHONE: phoneNumber,
@@ -1406,7 +1431,7 @@ const PersonalInformation = (userDetail) => {
       CS_CITY: formData.city,
       CS_RESIDENCY_STATUS: formData.residencyStatus,
       CS_COUNTRY_OF_BIRTH: formData.countryOfBirth,
-      CS_CNTRY_OF_DUAL_NATIONALITY: "",
+      CS_CNTRY_OF_DUAL_NATIONALITY: formData.dualnationality,
       CS_PROFESSION: formData.profession,
     };
 
@@ -1608,12 +1633,12 @@ const PersonalInformation = (userDetail) => {
       dremail: "",
       draddress: "",
       drcity: "",
-      droccupation: "",
+      droccupation: 0,
       drpep: "",
       drisdirector: "",
       drisrepresent: "",
       drdualnationality: "",
-      dridtype: "",
+      dridtype: 0,
       dridnumber: "",
       dridexpirydate: "",
       dridplaceofissue: "",
@@ -1629,9 +1654,9 @@ const PersonalInformation = (userDetail) => {
       bankaccnumber: "",
       bankiban: "",
       bankswift: "",
-      bankmodesignatory: "",
+      bankmodesignatory: 0,
       bankinernetbanking: "",
-      banksignatories: "",
+      banksignatories: 0,
     }));
   };
 
@@ -1745,12 +1770,12 @@ const PersonalInformation = (userDetail) => {
       dremail: "",
       draddress: "",
       drcity: "",
-      droccupation: "",
+      droccupation: 0,
       drpep: "",
       drisdirector: "",
       drisrepresent: "",
       drdualnationality: "",
-      dridtype: "",
+      dridtype: 0,
       dridnumber: "",
       dridexpirydate: "",
       dridplaceofissue: "",
@@ -1760,9 +1785,9 @@ const PersonalInformation = (userDetail) => {
       bankaccnumber: "",
       bankiban: "",
       bankswift: "",
-      bankmodesignatory: "",
+      bankmodesignatory: 0,
       bankinernetbanking: "",
-      banksignatories: "",
+      banksignatories: 0,
       ubofullname: "",
       ubocountryOfResidence: "",
       ubonationality: "",
@@ -1980,13 +2005,13 @@ const PersonalInformation = (userDetail) => {
       Password,
       CS_CORE_SYS_ID: csCoreSysID,
       SH_Name: formData.trustname,
-      SH_Trust_Registered: formData.SH_Trust_Registered,
-      SH_Trust_TypeID: formData.SH_Trust_TypeID,
-      SH_Jurisdiction_Of_Law: formData.SH_Jurisdiction_Of_Law,
-      SH_Address: formData.SH_Address,
-      SH_PERCENTAGE: formData.SH_PERCENTAGE,
-      SH_Trustee_Name: formData.SH_Trustee_Name,
-      SH_Trustee_Type: formData.SH_Trustee_Type,
+      SH_Trust_Registered: formData.shtrustregistered,
+      SH_Trust_TypeID: formData.shtrusttypeid,
+      SH_Jurisdiction_Of_Law: formData.shjurisdictionoflaw,
+      SH_Address: formData.shtrustregisteredaddress,
+      SH_PERCENTAGE: formData.trustpercentage,
+      SH_Trustee_Name: formData.shnameoftrustee,
+      SH_Trustee_Type: formData.shtrusteetype,
     };
 
     try {
@@ -2044,27 +2069,27 @@ const PersonalInformation = (userDetail) => {
       UserName,
       Password,
       CS_CORE_SYS_ID: csCoreSysID,
-      RP_Name_First: formData.RP_Name_First,
-      RP_Name_Last: formData.RP_Name_Last,
-      RP_Nat_CountryID: formData.RP_Nat_CountryID,
-      RP_RES_CountryID: formData.RP_RES_CountryID,
-      RP_Occupation: formData.RP_Occupation,
-      RP_ID_TypeID: formData.RP_ID_TypeID,
-      RP_ID_Number: formData.RP_ID_Number,
-      RP_ID_PlaceOfIssue: formData.RP_ID_PlaceOfIssue,
-      RP_ID_ExpiryDate: formData.RP_ID_ExpiryDate,
-      RP_DateofBirth: formData.RP_DateofBirth,
-      RP_Address: formData.RP_Address,
-      RP_Email: formData.RP_Email,
-      RP_Phone: formData.RP_Phone,
-      RP_Place_Birth: formData.RP_Place_Birth,
-      RP_City: formData.RP_City,
+      RP_Name_First: formData.drfirstname,
+      RP_Name_Last: formData.drlastname,
+      RP_Nat_CountryID: formData.drnationality,
+      RP_RES_CountryID: formData.drcountryofresidence,
+      RP_Occupation: formData.droccupation,
+      RP_ID_TypeID: formData.dridtype,
+      RP_ID_Number: formData.dridnumber,
+      RP_ID_PlaceOfIssue: formData.dridplaceofissue,
+      RP_ID_ExpiryDate: formData.dridexpirydate,
+      RP_DateofBirth: formData.drdateofbirth,
+      RP_Address: formData.draddress,
+      RP_Email: formData.dremail,
+      RP_Phone: formData.drphone,
+      RP_Place_Birth: formData.drplaceofbirth,
+      RP_City: formData.drcity,
 
-      RP_Pep: formData.RP_Pep,
-      RP_isRep: formData.RP_isRep,
+      RP_Pep: formData.drpep,
+      RP_isRep: formData.drisrepresent,
 
-      RP_isDirector: formData.RP_isDirector,
-      RP_DUAL_NATIONALITY: formData.RP_DUAL_NATIONALITY,
+      RP_isDirector: formData.drisdirector,
+      RP_DUAL_NATIONALITY: formData.drdualnationality,
     };
 
     try {
@@ -2116,16 +2141,16 @@ const PersonalInformation = (userDetail) => {
       UserName,
       Password,
       CS_CORE_SYS_ID: csCoreSysID,
-      Bank_Name: formData.Bank_Name,
-      Bank_Acc_Type: formData.Bank_Acc_Type,
-      Bank_Currency: formData.Bank_Currency,
-      Bank_Acc_Details: formData.Bank_Acc_Details,
-      Bank_Acc_Number: formData.Bank_Acc_Number,
-      Bank_Iban: formData.Bank_Iban,
-      Bank_Swift: formData.Bank_Swift,
-      Bank_Mode_Signatory: formData.Bank_Mode_Signatory,
-      Bank_Inernet_banking: formData.Bank_Inernet_banking,
-      Bank_Signatories: formData.Bank_Signatories,
+      Bank_Name: formData.bankname,
+      Bank_Acc_Type: formData.bankacctype,
+      Bank_Currency: formData.bankcurrency,
+      Bank_Acc_Details: formData.bankaccdetails,
+      Bank_Acc_Number: formData.bankaccnumber,
+      Bank_Iban: formData.bankiban,
+      Bank_Swift: formData.bankswift,
+      Bank_Mode_Signatory: formData.bankmodesignatory,
+      Bank_Inernet_banking: formData.bankinernetbanking,
+      Bank_Signatories: formData.banksignatories,
     };
 
     try {
@@ -2164,6 +2189,7 @@ const PersonalInformation = (userDetail) => {
   ////////////////*******END*****////////////
   const resetImageStates = () => {
     setSelectedIDFrontImageBase64(null);
+    setSelectedIDFrontCroppedImage(null);
     setSelectedIDFrontImage(null);
     setSelectedIDFrontImageURL(null);
     setSelectedIDBackImage(null);
@@ -2203,13 +2229,13 @@ const PersonalInformation = (userDetail) => {
         <div className="company-header">
           <img
             src={
-              details.companyLogo || require("../../assets/images/clogo.png")
+              details?.companyLogo || require("../../assets/images/clogo.png")
             }
             alt="Company Logo"
             className="company-logo"
           />
           <h2 className="company-name">
-            {details.companyName || "Company Name"}
+            {details?.companyName || "Company Name"}
           </h2>
         </div>
         <div className="steps-container">
@@ -2246,152 +2272,231 @@ const PersonalInformation = (userDetail) => {
             <div className="step">
               <h3>Select ID Type</h3>
               <label htmlFor="idType">ID Type*:</label>
-              <select
-                id="idType"
-                name="idType"
-                value={formData.idType}
-                onChange={handleInputChange}
-                required
-              >
-                <option value="">Select ID Type</option>
-                {trIdentifiertypeINDList.map((idTypes) => (
-                  <option
-                    key={idTypes.ROW_ID._text}
-                    value={idTypes.ROW_ID._text}
-                    IDType={idTypes.IDType._text}
-                  >
-                    {idTypes.IDType._text}
-                  </option>
-                ))}
-              </select>
+              {formData.customerType === "natural" ? (
+                <select
+                  id="idType"
+                  name="idType"
+                  value={formData.idType}
+                  onChange={handleInputChange}
+                  required
+                >
+                  <option value="">Select ID Type</option>
+
+                  {trIdentifiertypeINDList.map((idTypes) => (
+                    <option
+                      key={idTypes.ROW_ID._text}
+                      value={idTypes.ROW_ID._text}
+                      data-id-type={idTypes.IDType._text}
+                    >
+                      {idTypes.IDType._text}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <select
+                  id="idType"
+                  name="idType"
+                  value={formData.idType}
+                  onChange={handleInputChange}
+                  required
+                >
+                  <option value="">Select ID Type</option>
+                  {identifierType.map((idTypes) => (
+                    <option
+                      key={idTypes.ROW_ID._text}
+                      value={idTypes.ROW_ID._text}
+                      data-id-type={idTypes.IDType._text}
+                    >
+                      {idTypes.IDType._text}
+                    </option>
+                  ))}
+                </select>
+              )}
               {errors.idType && <p style={{ color: "red" }}>{errors.idType}</p>}
             </div>
           )}
-          {step === 3 && (
-            <>
-              {formData.idType === "4" ? (
-                <div className="row justify-content-center">
-                  <h3>Select Emirates ID</h3>
-                  <div className="col-md-4">
-                    <div className="card-body text-center">
-                      <UploadContainer>
-                        <UploadLabel
-                          htmlFor="idFrontStep3"
-                          // className="img-thumbnail"
-                        >
-                          <Input
-                            type="file"
-                            id="idFrontStep3"
-                            name="idFrontStep3"
-                            capture="environment"
-                            accept="image/*"
-                            onChange={handleUploadFileChange}
-                            style={{ display: "none" }}
-                            disabled={!!selectedIDFrontCroppedImage}
-                          />
-                          <div className="upload-content">
-                            <StyledFaIdCard />
-                            <h5 className="my-3">ID Front</h5>
+          {step === 3 &&
+            (console.log("@CHECKING", formData.idType, formData.idTypeName),
+            (
+              <>
+                {formData.customerType === "natural" ? (
+                  <div className="row justify-content-center">
+                    <h3>Select {formData.idTypeName}</h3>
+                    {formData.idTypeName !== "Passport" ? (
+                      <>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel
+                                htmlFor="idFrontStep3"
+                                // className="img-thumbnail"
+                              >
+                                <Input
+                                  type="file"
+                                  id="idFrontStep3"
+                                  name="idFrontStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={handleUploadFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedIDFrontCroppedImage}
+                                />
+                                <div className="upload-content">
+                                  <StyledFaIdCard />
+                                  <h5 className="my-3">Front</h5>
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDFrontCroppedImage && (
+                              <img
+                                src={selectedIDFrontCroppedImage}
+                                alt="Selected ID Front"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDFrontCroppedImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idFrontStep3}
+                              </p>
+                            )}
                           </div>
-                        </UploadLabel>
-                      </UploadContainer>
-                      {selectedIDFrontCroppedImage && (
-                        <img
-                          src={selectedIDFrontCroppedImage}
-                          alt="Selected ID Front"
-                          className="id-preview"
-                        />
-                      )}
-                      {!selectedIDFrontCroppedImage && (
-                        <p style={{ color: "red" }}>{errors.idFrontStep3}</p>
-                      )}
-                    </div>
-                  </div>
+                        </div>
 
-                  <div className="col-md-4">
-                    <div className="card-body text-center">
-                      <UploadContainer>
-                        <UploadLabel
-                          htmlFor="idBackStep3"
-                          // className="img-thumbnail"
-                        >
-                          <Input
-                            type="file"
-                            id="idBackStep3"
-                            name="idBackStep3"
-                            capture="environment"
-                            accept="image/*"
-                            onChange={
-                              selectedIDFrontCroppedImage
-                                ? handleIDBACKuploadFileChange
-                                : () => alert("Please upload ID Front first")
-                            }
-                            style={{ display: "none" }}
-                            disabled={!!selectedIDBackImage}
-                          />
-                          <div className="upload-content">
-                            <StyledFaIdCard />
-                            <h5 className="my-3">ID Back</h5>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel
+                                htmlFor="idBackStep3"
+                                // className="img-thumbnail"
+                              >
+                                <Input
+                                  type="file"
+                                  id="idBackStep3"
+                                  name="idBackStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={
+                                    selectedIDFrontCroppedImage
+                                      ? handleIDBACKuploadFileChange
+                                      : () =>
+                                          alert("Please upload ID Front first")
+                                  }
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedIDBackImage}
+                                />
+                                <div className="upload-content">
+                                  <StyledFaIdCard />
+                                  <h5 className="my-3">Back</h5>
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDBackImage && (
+                              <img
+                                src={selectedIDBackImage}
+                                alt="Selected ID Back"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDBackImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idBackStep3}
+                              </p>
+                            )}
                           </div>
-                        </UploadLabel>
-                      </UploadContainer>
-                      {selectedIDBackImage && (
-                        <img
-                          src={selectedIDBackImage}
-                          alt="Selected ID Back"
-                          className="id-preview"
-                        />
-                      )}
-                      {!selectedIDBackImage && (
-                        <p style={{ color: "red" }}>{errors.idBackStep3}</p>
-                      )}
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel
+                                htmlFor="idFrontStep3"
+                                // className="img-thumbnail"
+                              >
+                                <Input
+                                  type="file"
+                                  id="idFrontStep3"
+                                  name="idFrontStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={handleUploadFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedIDFrontCroppedImage}
+                                />
+                                <div className="upload-content">
+                                  <StyledFaIdCard />
+                                  <h5 className="my-3">Front</h5>
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDFrontCroppedImage && (
+                              <img
+                                src={selectedIDFrontCroppedImage}
+                                alt="Selected ID Front"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDFrontCroppedImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className="row justify-content-center">
+                    <h3>Select {formData.idTypeName}</h3>
+                    <div className="col-md-4">
+                      <div className="card-body text-center">
+                        <UploadContainer>
+                          <UploadLabel
+                            htmlFor="passportFrontStep3"
+                            // className="img-thumbnail"
+                          >
+                            <Input
+                              type="file"
+                              id="passportFrontStep3"
+                              name="passportFrontStep3"
+                              capture="environment"
+                              accept=".pdf"
+                              // accept="image/*"
+                              onChange={handleUploadFileChange}
+                              style={{ display: "none" }}
+                              disabled={!!selectedIDFrontCroppedImage}
+                            />
+                            <div className="upload-content">
+                              <StyledFaIdCard />
+                              <h5 className="my-3">Upload PDF</h5>
+                            </div>
+                          </UploadLabel>
+                        </UploadContainer>
+                        {selectedIDFrontCroppedImage && (
+                          <p className="id-preview">
+                            {formData.idTypeName} uploaded.
+                          </p> // Adjusted to show a message instead of an image
+                        )}
+                        {/* {selectedIDFrontCroppedImage && (
+                          <img
+                            src={selectedIDFrontCroppedImage}
+                            alt="Selected ID Front"
+                            className="id-preview"
+                          />
+                        )} */}
+                        {!selectedIDFrontCroppedImage && (
+                          <p style={{ color: "red" }}>
+                            {errors.passportFrontStep3}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : (
-                <div className="row justify-content-center">
-                  <h3>Select Passport</h3>
-                  <div className="col-md-4">
-                    <div className="card-body text-center">
-                      <UploadContainer>
-                        <UploadLabel
-                          htmlFor="passportFrontStep3"
-                          // className="img-thumbnail"
-                        >
-                          <Input
-                            type="file"
-                            id="passportFrontStep3"
-                            name="passportFrontStep3"
-                            capture="environment"
-                            accept="image/*"
-                            onChange={handleUploadFileChange}
-                            style={{ display: "none" }}
-                            disabled={!!selectedIDFrontCroppedImage}
-                          />
-                          <div className="upload-content">
-                            <StyledFaIdCard />
-                            <h5 className="my-3">Front</h5>
-                          </div>
-                        </UploadLabel>
-                      </UploadContainer>
-                      {selectedIDFrontCroppedImage && (
-                        <img
-                          src={selectedIDFrontCroppedImage}
-                          alt="Selected ID Front"
-                          className="id-preview"
-                        />
-                      )}
-                      {!selectedIDFrontCroppedImage && (
-                        <p style={{ color: "red" }}>
-                          {errors.passportFrontStep3}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
+                )}
+              </>
+            ))}
 
           {step === 4 && (
             <div className="step">
@@ -2427,8 +2532,8 @@ const PersonalInformation = (userDetail) => {
                         name="firstName"
                         placeholder="Enter First Name"
                         value={
-                          response?.LastName?.content ||
-                          formData.firstName ||
+                          formData.firstName || // Give priority to user-entered data
+                          response?.LastName?.content || // Fallback to response data if no user input
                           ""
                         }
                         onChange={handleInputChange}
@@ -2445,8 +2550,8 @@ const PersonalInformation = (userDetail) => {
                         name="lastName"
                         placeholder="Enter Last Name"
                         value={
-                          response?.FirstName?.content ||
-                          formData.lastName ||
+                          formData.lastName || // Give priority to user-entered data
+                          response?.FirstName?.content || // Fallback to response data if no user input
                           ""
                         }
                         onChange={handleInputChange}
@@ -2464,9 +2569,10 @@ const PersonalInformation = (userDetail) => {
                         id="dateOfBirth"
                         name="dateOfBirth"
                         value={
-                          response?.DateOfBirth?.content
-                            ? formatDate(response.DateOfBirth.content)
-                            : formData.dateOfBirth || ""
+                          formData.dateOfBirth || // Prioritize user input
+                          (response?.DateOfBirth?.content
+                            ? formatDate(response?.DateOfBirth?.content)
+                            : "") // Fallback to response data if user input is not available
                         }
                         onChange={handleInputChange}
                         required
@@ -2502,7 +2608,12 @@ const PersonalInformation = (userDetail) => {
                       <select
                         id="nationality"
                         name="nationality"
-                        value={formData.nationality}
+                        value={
+                          formData.nationality || // Prioritize user-entered data
+                          (response?.Nationality?.content
+                            ? formatDate(response?.Nationality?.content)
+                            : "") // Fallback to response data if no user input
+                        }
                         onChange={handleInputChange}
                         required
                       >
@@ -2516,9 +2627,11 @@ const PersonalInformation = (userDetail) => {
                           </option>
                         ))}
                       </select>
-                      {!formData.nationality && (
-                        <p style={{ color: "red" }}>{errors.nationality}</p>
-                      )}
+                      {errors.nationality &&
+                        !formData.nationality && // Ensure there's no user-entered value
+                        !response?.Nationality?.content && ( // Ensure no response data is available
+                          <p style={{ color: "red" }}>{errors.nationality}</p>
+                        )}
 
                       <div style={{ display: "flex", gap: "20px" }}>
                         <div
@@ -2540,6 +2653,30 @@ const PersonalInformation = (userDetail) => {
                           />
                         </div>
                       </div>
+                      {formData.isDualNationality && (
+                        <>
+                          <label htmlFor="dualnationality">
+                            Dual Nationality
+                          </label>
+                          <select
+                            id="dualnationality"
+                            name="dualnationality"
+                            value={formData.dualnationality}
+                            onChange={handleInputChange}
+                            required
+                          >
+                            <option value="">Select Dual Nationality</option>
+                            {countryList.map((countries) => (
+                              <option
+                                key={countries.CountryID._text}
+                                value={countries.CUBF._text}
+                              >
+                                {countries.CountryName._text}
+                              </option>
+                            ))}
+                          </select>
+                        </>
+                      )}
 
                       <label htmlFor="idType">ID Type*:</label>
                       <select
@@ -2554,7 +2691,7 @@ const PersonalInformation = (userDetail) => {
                           <option
                             key={idTypes.ROW_ID._text}
                             value={idTypes.ROW_ID._text}
-                            IDType={idTypes.IDType._text}
+                            data-id-type={idTypes.IDType._text}
                           >
                             {idTypes.IDType._text}
                           </option>
@@ -2571,14 +2708,13 @@ const PersonalInformation = (userDetail) => {
                         name="idNumber"
                         placeholder="Enter ID Number"
                         value={
-                          response?.DocumentNumber?.content ||
-                          formData.idNumber ||
-                          ""
+                          formData.idNumber || // Prioritize user-entered data first
+                          response?.DocumentNumber?.content || // Use response data if available
+                          "" // Fallback to an empty string if neither is present
                         }
                         onChange={handleInputChange}
                         required
                       />
-                      {/* Display the error if both formData.idNumber and response.DocumentNumber.content are empty */}
                       {!formData.idNumber &&
                         !response?.DocumentNumber?.content &&
                         errors.idNumber && (
@@ -2732,9 +2868,12 @@ const PersonalInformation = (userDetail) => {
                     id="issueDate"
                     name="issueDate"
                     value={
-                      response?.DateOfIssue?.content
-                        ? convertToDateInputFormat(response.DateOfIssue.content)
-                        : formData.issueDate
+                      formData.issueDate || // Prioritize user input
+                      (response?.DateOfIssue?.content
+                        ? convertToDateInputFormat(
+                            response?.DateOfIssue?.content
+                          )
+                        : "") // Fallback to response data if user input is not available
                     }
                     onChange={handleInputChange}
                     required
@@ -2746,11 +2885,12 @@ const PersonalInformation = (userDetail) => {
                     id="expiryDate"
                     name="expiryDate"
                     value={
-                      response?.DateOfExpiration?.content
+                      formData.expiryDate || // Prioritize user input
+                      (response?.DateOfExpiration?.content
                         ? convertToDateInputFormat(
-                            response.DateOfExpiration.content
+                            response?.DateOfExpiration?.content
                           )
-                        : formData.expiryDate
+                        : "") // Fallback to response data if user input is not available
                     }
                     onChange={handleInputChange}
                     required
@@ -2921,40 +3061,26 @@ const PersonalInformation = (userDetail) => {
                       {errors.licenseType && (
                         <p style={{ color: "red" }}>{errors.licenseType}</p>
                       )}
-
-                      {/* <label htmlFor="licenseNumber">License Number*:</label>
+                      <label htmlFor="licensenumber">License Number*:</label>
                       <input
                         type="text"
-                        id="licenseNumber"
-                        name="licenseNumber"
-                        placeholder="Enter License Number"
-                        value={formData.licenseNumber}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.licenseNumber && (
-                        <p style={{ color: "red" }}>{errors.licenseNumber}</p>
-                      )} */}
-                      <label htmlFor="idNumber">License Number*:</label>
-                      <input
-                        type="text"
-                        id="idNumber"
-                        name="idNumber"
+                        id="licensenumber"
+                        name="licensenumber"
                         placeholder="Enter License Number"
                         value={
-                          response?.DocumentNumber?.content ||
-                          formData.idNumber ||
-                          ""
+                          formData.licensenumber || // Prioritize user-entered data first
+                          response?.DocumentNumber?.content || // Use response data if available
+                          "" // Fallback to an empty string if neither is present
                         }
                         onChange={handleInputChange}
                         required
                       />
-                      {/* Display the error if both formData.idNumber and response.DocumentNumber.content are empty */}
-                      {!formData.idNumber &&
+                      {!formData.licensenumber &&
                         !response?.DocumentNumber?.content &&
-                        errors.idNumber && (
-                          <p style={{ color: "red" }}>{errors.idNumber}</p>
+                        errors.licensenumber && (
+                          <p style={{ color: "red" }}>{errors.licensenumber}</p>
                         )}
+
                       <label htmlFor="registeredOfficeAddress">
                         Registered Office Address:
                       </label>
@@ -3230,7 +3356,7 @@ const PersonalInformation = (userDetail) => {
                               <select
                                 id="sharenationality"
                                 name="sharenationality"
-                                value={formData.sharenationality}
+                                value={formData.sharenationality || ""}
                                 onChange={handleInputChange}
                                 required
                               >
@@ -3249,6 +3375,7 @@ const PersonalInformation = (userDetail) => {
                                   {errors.sharenationality}
                                 </p>
                               )}
+
                               <label htmlFor="sharedateofbirth">
                                 Date of Birth*:
                               </label>
@@ -3315,7 +3442,8 @@ const PersonalInformation = (userDetail) => {
                                 name="shareemail"
                                 placeholder="Enter Email"
                                 value={formData.shareemail}
-                                disabled
+                                onChange={handleInputChange}
+                                // disabled
                                 required
                               />
 
@@ -3558,7 +3686,7 @@ const PersonalInformation = (userDetail) => {
                                     marginRight: "10px",
                                   }}
                                 >
-                                  <label htmlFor="idType">ID Type*:</label>
+                                  <label htmlFor="idType">ID Type</label>
                                   <select
                                     id="idType"
                                     name="idType"
@@ -3577,7 +3705,11 @@ const PersonalInformation = (userDetail) => {
                                       <option
                                         key={idTypes.ROW_ID._text}
                                         value={idTypes.ROW_ID._text}
-                                        IDType={idTypes.IDType._text}
+                                        data-id-type={idTypes.IDType._text}
+                                        // key={idTypes.ROW_ID._text}
+                                        // value={`${idTypes.ROW_ID._text}|${idTypes.IDType._text}`}
+                                        // // value={idTypes.ROW_ID._text}
+                                        // // IDType={idTypes.IDType._text}
                                       >
                                         {idTypes.IDType._text}
                                       </option>
@@ -4356,8 +4488,9 @@ const PersonalInformation = (userDetail) => {
                                     {trIdentifiertypeINDList.map((idTypes) => (
                                       <option
                                         key={idTypes.ROW_ID._text}
-                                        value={idTypes.ROW_ID._text}
-                                        IDType={idTypes.IDType._text}
+                                        value={`${idTypes.ROW_ID._text}|${idTypes.IDType._text}`}
+                                        // value={idTypes.ROW_ID._text}
+                                        // IDType={idTypes.IDType._text}
                                       >
                                         {idTypes.IDType._text}
                                       </option>
@@ -4503,8 +4636,8 @@ const PersonalInformation = (userDetail) => {
                                 required
                               >
                                 <option value="">Select Option</option>
-                                <option value="1">Yes</option>
-                                <option value="2">No</option>
+                                <option value="YES">Yes</option>
+                                <option value="NO">No</option>
                               </select>
                               <label htmlFor="shtrusttypeid">
                                 Type of Trust
@@ -4559,20 +4692,20 @@ const PersonalInformation = (userDetail) => {
                                 onChange={handleInputChange}
                                 required
                               />
-                              <label htmlFor="ubopercentage">
+                              <label htmlFor="trustpercentage">
                                 % Shareholding
                               </label>
                               <input
                                 type="number"
-                                id="ubopercentage"
-                                name="ubopercentage"
+                                id="trustpercentage"
+                                name="trustpercentage"
                                 placeholder="Enter % Shareholding (e.g., -10)"
-                                value={formData.ubopercentage}
+                                value={formData.trustpercentage}
                                 onChange={(e) => {
                                   const value = Number(e.target.value); // Allow negative values
                                   setFormData({
                                     ...formData,
-                                    ubopercentage: value,
+                                    trustpercentage: value,
                                   });
                                 }}
                                 required
@@ -4606,7 +4739,7 @@ const PersonalInformation = (userDetail) => {
                                 onChange={handleInputChange}
                                 required
                               >
-                                <option value="">Select Trustee Type</option>
+                                <option value="0">Select Trustee Type</option>
                                 <option value="1">NATURAL PERSON</option>
                                 <option value="2">LEGAL ENTITIES</option>
                               </select>
@@ -4742,7 +4875,8 @@ const PersonalInformation = (userDetail) => {
                         name="drphone"
                         placeholder="Enter Phone Number"
                         value={formData.drphone}
-                        disabled
+                        onChange={handleInputChange}
+                        // disabled
                         required
                       />
                       {errors.drphone && (
@@ -4774,7 +4908,8 @@ const PersonalInformation = (userDetail) => {
                         name="dremail"
                         placeholder="Enter Email"
                         value={formData.dremail}
-                        disabled
+                        onChange={handleInputChange}
+                        // disabled
                         required
                       />
                       <label htmlFor="draddress">Address</label>
@@ -4941,8 +5076,9 @@ const PersonalInformation = (userDetail) => {
                             {trIdentifiertypeINDList.map((idTypes) => (
                               <option
                                 key={idTypes.ROW_ID._text}
-                                value={idTypes.ROW_ID._text}
-                                IDType={idTypes.IDType._text}
+                                value={`${idTypes.ROW_ID._text}|${idTypes.IDType._text}`}
+                                // value={idTypes.ROW_ID._text}
+                                // IDType={idTypes.IDType._text}
                               >
                                 {idTypes.IDType._text}
                               </option>
@@ -5022,9 +5158,9 @@ const PersonalInformation = (userDetail) => {
                       <button
                         type="button"
                         className="save-customer-btn"
-                        onClick={SAVE_DIRECTOR_INDAPIFunc}
+                        onClick={handleDirectors}
                       >
-                        Save
+                        Save Director
                       </button>
                     </>
                   )}{" "}
@@ -5106,6 +5242,21 @@ const PersonalInformation = (userDetail) => {
                       {errors.bankcurrency && (
                         <p style={{ color: "red" }}>{errors.bankcurrency}</p>
                       )}
+                      <label htmlFor="bankaccdetails">
+                        Bank Account Details*:
+                      </label>
+                      <input
+                        type="text"
+                        id="bankaccdetails"
+                        name="bankaccdetails"
+                        placeholder="Enter Bank Account Details"
+                        value={formData.bankaccdetails} // Update this based on your state
+                        onChange={handleInputChange}
+                        required
+                      />
+                      {errors.bankaccdetails && (
+                        <p style={{ color: "red" }}>{errors.bankaccdetails}</p>
+                      )}
                       <label htmlFor="bankaccnumber">Account Number*:</label>
                       <input
                         type="text"
@@ -5156,14 +5307,19 @@ const PersonalInformation = (userDetail) => {
                         required
                       >
                         <option value="">Select Mode of Signatory</option>
-                        {modeOfSignatoryList.map((signatoryMode) => (
-                          <option
-                            LOV_ID={signatoryMode.LOV_ID._text}
-                            Title={signatoryMode.Title._text}
-                          >
-                            {signatoryMode.Title._text}
-                          </option>
-                        ))}
+                        {modeOfSignatoryList.map(
+                          (signatoryMode) => (
+                            console.log("f@@@@@", signatoryMode),
+                            (
+                              <option
+                                key={signatoryMode.LOV_ID._text}
+                                value={signatoryMode.LOV_ID._text}
+                              >
+                                {signatoryMode.Title._text}
+                              </option>
+                            )
+                          )
+                        )}
                       </select>
                       {errors.bankmodesignatory && (
                         <p style={{ color: "red" }}>
@@ -5181,8 +5337,8 @@ const PersonalInformation = (userDetail) => {
                         required
                       >
                         <option value="">Select Internet Banking Option</option>
-                        <option value="enabled">Enabled</option>
-                        <option value="disabled">Disabled</option>
+                        <option value="YES">Yes</option>
+                        <option value="NO">NO</option>
                       </select>
                       {errors.bankinernetbanking && (
                         <p style={{ color: "red" }}>
@@ -5200,8 +5356,8 @@ const PersonalInformation = (userDetail) => {
                         <option value="">Select Bank Signature Option</option>
                         {bankSignatoryList.map((signatoryBank) => (
                           <option
-                            LOV_ID={signatoryBank.LOV_ID._text}
-                            Title={signatoryBank.Title._text}
+                            key={signatoryBank.LOV_ID._text}
+                            value={signatoryBank.LOV_ID._text}
                           >
                             {signatoryBank.Title._text}
                           </option>
@@ -5213,7 +5369,7 @@ const PersonalInformation = (userDetail) => {
                       <button
                         type="button"
                         className="save-customer-btn"
-                        onClick={handleDirectors}
+                        onClick={handleBankSave}
                       >
                         Save Bank
                       </button>

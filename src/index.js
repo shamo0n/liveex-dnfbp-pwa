@@ -24,7 +24,7 @@ document.addEventListener("visibilitychange", () => {
     clearTimeout(inactivityTimeout);
   } else {
     // Set a timer to clear local storage after a certain period of inactivity
-    inactivityTimeout = setTimeout(clearLocalStorage, 60000); // 60000 milliseconds = 1 minute
+    // inactivityTimeout = setTimeout(clearLocalStorage, 60000); // 60000 milliseconds = 1 minute
   }
 });
 

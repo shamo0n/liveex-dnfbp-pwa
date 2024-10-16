@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./Otp.css"; // Import the CSS for styling
 import toast, { Toaster } from "react-hot-toast";
 
@@ -8,10 +8,21 @@ const Otp = () => {
   const navigate = useNavigate();
 
   // Destructure the state object to get email, phone number, and OTP
-  const { email, phoneNumber, OTP } = location.state || {};
-  console.log("OTP", OTP, phoneNumber);
+  const { email, phoneNumber, OTP, isIdAvailable } = location.state || {};
+  console.log("OTP", OTP, phoneNumber, "isIdAvailable", isIdAvailable);
 
   const [otp, setOtp] = useState(["", "", "", ""]);
+  const [shouldRedirect, setShouldRedirect] = useState(false);
+  useEffect(() => {
+    // Check if the ID is available on component mount
+    if (!isIdAvailable) {
+      setShouldRedirect(true); // Trigger redirection if ID is not available
+    }
+  }, [isIdAvailable]); // Dependency on isIdAvailable to handle value changes
+
+  if (shouldRedirect) {
+    return <Navigate to="/error" />; // Redirect to error page if ID is not available
+  }
 
   const handleChange = (value, index) => {
     const newOtp = [...otp];
@@ -53,6 +64,7 @@ const Otp = () => {
             CSEmail: email,
             phoneNumber: phoneNumber,
             OTP: OTP, // Pass the generated OTP
+            isIdAvailable: isIdAvailable,
           },
         });
       }, 3000); // 3 second delay
@@ -62,8 +74,12 @@ const Otp = () => {
   };
 
   return (
-    <div className="background-container"> {/* Background Container */}
-      <div className="otp-container"> {/* OTP Form Container */}
+    <div className="background-container">
+      {" "}
+      {/* Background Container */}
+      <div className="otp-container">
+        {" "}
+        {/* OTP Form Container */}
         <h2>Email Verification</h2>
         <form onSubmit={handleSubmit} className="otp-form">
           <div className="otp-inputs">

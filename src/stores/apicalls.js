@@ -38,7 +38,6 @@ const axiosCall = (xmlFunction, myCallback) => {
       myCallback(returnData);
     });
 };
-
 ///////////////////////DNFBPS API'S STARTED//////////////////////
 
 export const GET_COMPANY_DETAILSAPI = (body, myCallback) => {

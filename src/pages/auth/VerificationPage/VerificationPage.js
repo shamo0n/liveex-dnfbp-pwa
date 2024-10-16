@@ -5,6 +5,7 @@ import { GET_COMPANY_DETAILSAPI, SENT_MAILAPI } from "../../../stores/apicalls";
 import toast, { Toaster } from "react-hot-toast";
 import { useAuth } from "../../../Contexts/AuthContext";
 import { connect } from "react-redux";
+import LoadingSpinner from "../../../components/LoadingSpinner";
 
 // VerificationPage Component
 const VerificationPage = () => {
@@ -20,7 +21,8 @@ const VerificationPage = () => {
   const [genOtp, setGenOtp] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const [isIdAvailable, setIsIdAvailable] = useState(true); // State to track if the ID is available
   const { authUser, isLoggedIn, setIsLoggedIn, setAuthUser } = useAuth();
 
@@ -98,28 +100,30 @@ const VerificationPage = () => {
   // Handle the form submission for verification
   const handleVerify = async (e) => {
     e.preventDefault();
+    setLoading(true);
     setErrorMessage("");
     setSuccessMessage("");
 
     // Validate email and phone number
     if (!emailValidator(userInput.email)) {
       setErrorMessage("Please enter a valid email.");
+      setLoading(false);
       return;
     }
     if (!phoneValidator(userInput.phoneNumber)) {
       setErrorMessage("Please enter a valid 10-digit phone number.");
+      setLoading(false);
       return;
     }
 
     // Simulate API call to send verification email after validation
-    setIsLoading(true);
     try {
       const response = await sendVerificationEmail(userInput.email);
-      setSuccessMessage("Verification email sent successfully!");
-      setIsLoading(false);
+
+      // setLoading(false);
     } catch (error) {
       setErrorMessage(error.message || "Failed to send verification email.");
-      setIsLoading(false);
+      setLoading(false);
     }
   };
 
@@ -167,16 +171,23 @@ const VerificationPage = () => {
 
     if (isErrorMessage) {
       toast.error(`Error: ${message}`);
+      setLoading(false);
     } else {
       toast.success(`Success: ${message}`);
-      setIsLoggedIn(true);
-      navigate("/otp", {
-        state: {
-          email: userInput.email,
-          phoneNumber: userInput.phoneNumber,
-          OTP: OTP, // Pass the generated OTP
-        },
-      });
+      setLoading(false);
+
+      // Wait a short time to display the toast before navigating
+      setTimeout(() => {
+        setIsLoggedIn(true);
+        navigate("/otp", {
+          state: {
+            email: userInput.email,
+            phoneNumber: userInput.phoneNumber,
+            OTP: OTP, // Pass the generated OTP
+            isIdAvailable: isIdAvailable,
+          },
+        });
+      }, 2500);
     }
   };
 
@@ -186,6 +197,7 @@ const VerificationPage = () => {
 
   return (
     <div className="verification-container">
+      {loading && <LoadingSpinner />}
       <div className="verification-card">
         <h2 className="verification-header">Verify Your Account</h2>
         <p className="verification-subheader">
@@ -227,8 +239,8 @@ const VerificationPage = () => {
             <p className="success-message">{successMessage}</p>
           )}
 
-          <button type="submit" className="submit-button" disabled={isLoading}>
-            {isLoading ? "Sending..." : "Submit"}
+          <button type="submit" className="submit-button">
+            Submit
           </button>
         </form>
       </div>
