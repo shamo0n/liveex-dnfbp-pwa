@@ -37,6 +37,14 @@ const VerificationPage = () => {
     const phoneRegex = /^[0-9]{10}$/;
     return phoneRegex.test(phoneNumber);
   };
+  useEffect(() => {
+    // This effect will only run once when the component mounts
+    const newCSCoreSysID = generateCSCoreSysID();
+    localStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
+
+    // setCsCoreSysID(newCSCoreSysID); // Set the generated ID in state
+    console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
+  }, []); // Empty dependency array to run only on mount
 
   // Fetch company details API call
   useEffect(() => {
@@ -47,6 +55,26 @@ const VerificationPage = () => {
       setIsIdAvailable(false); // Set the flag to false if ID is not available
     }
   }, [id]);
+
+  const generateCSCoreSysID = () => {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let id = "";
+
+    for (let i = 0; i < 6; i++) {
+      id += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    // Get the current date in YYYYMMDD format
+    const currentDate = new Date();
+    const year = currentDate.getFullYear();
+    const month = String(currentDate.getMonth() + 1).padStart(2, "0");
+    const day = String(currentDate.getDate()).padStart(2, "0");
+
+    const datePart = `${year}${month}${day}`;
+
+    // Combine the date with the random string
+    return `${datePart}-${id}`;
+  };
   const OTP = Math.floor(1000 + Math.random() * 9000).toString();
   // Handle the company details API call
   const fetchCompanyDetails = async (companyId) => {

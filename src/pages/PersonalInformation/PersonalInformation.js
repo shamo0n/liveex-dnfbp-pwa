@@ -126,6 +126,8 @@ const PersonalInformation = (userDetail) => {
     trustname: "",
     legalname: "",
     sharetype: 0,
+    idPlaceOfIssue: "",
+    idExpiryDate: "",
     shtrustregistered: "YES",
     shtrusttypeid: 0,
     shjurisdictionoflaw: "",
@@ -217,7 +219,7 @@ const PersonalInformation = (userDetail) => {
     uboisRepresentative: "",
     ubodualNationality: "",
     ubopercentage: "",
-    uboidType: "",
+    uboidType: 0,
     uboidNumber: "",
     uboidExpiryDate: "",
     uboidPlaceOfIssue: "",
@@ -264,12 +266,12 @@ const PersonalInformation = (userDetail) => {
     "isIdAvailable",
     isIdAvailable
   );
-  useEffect(() => {
-    // This effect will only run once when the component mounts
-    const newCSCoreSysID = generateCSCoreSysID();
-    setCsCoreSysID(newCSCoreSysID); // Set the generated ID in state
-    console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
-  }, []); // Empty dependency array to run only on mount
+  // useEffect(() => {
+  //   // This effect will only run once when the component mounts
+  //   const newCSCoreSysID = generateCSCoreSysID();
+  //   setCsCoreSysID(newCSCoreSysID); // Set the generated ID in state
+  //   console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
+  // }, []); // Empty dependency array to run only on mount
 
   useEffect(() => {
     if (!isIdAvailable) {
@@ -285,26 +287,29 @@ const PersonalInformation = (userDetail) => {
     return <Navigate to="/error" />; // Redirect to error page if ID is not available
   }
   const details = JSON.parse(localStorage.getItem("companyDetails"));
+  const coreSYSID = JSON.parse(localStorage.getItem("csCoreSysID"));
+  console.log("Stored  coreSYSID:", coreSYSID);
+
   console.log("Stored Company Details:", details);
-  const generateCSCoreSysID = () => {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let id = "";
+  // const generateCSCoreSysID = () => {
+  //   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  //   let id = "";
 
-    for (let i = 0; i < 6; i++) {
-      id += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
+  //   for (let i = 0; i < 6; i++) {
+  //     id += chars.charAt(Math.floor(Math.random() * chars.length));
+  //   }
 
-    // Get the current date in YYYYMMDD format
-    const currentDate = new Date();
-    const year = currentDate.getFullYear();
-    const month = String(currentDate.getMonth() + 1).padStart(2, "0");
-    const day = String(currentDate.getDate()).padStart(2, "0");
+  //   // Get the current date in YYYYMMDD format
+  //   const currentDate = new Date();
+  //   const year = currentDate.getFullYear();
+  //   const month = String(currentDate.getMonth() + 1).padStart(2, "0");
+  //   const day = String(currentDate.getDate()).padStart(2, "0");
 
-    const datePart = `${year}${month}${day}`;
+  //   const datePart = `${year}${month}${day}`;
 
-    // Combine the date with the random string
-    return `${datePart}-${id}`;
-  };
+  //   // Combine the date with the random string
+  //   return `${datePart}-${id}`;
+  // };
 
   const fetchData = async () => {
     try {
@@ -384,9 +389,51 @@ const PersonalInformation = (userDetail) => {
   const apiVersion = "2024-07-31-preview";
   const subscriptionKey = "03bed06868f944b6a556c6a249a87706";
 
+  // const handleUploadFileChange = async (event) => {
+  //   setLoading(true); // Start loading state
+  //   const file = event.target.files[0];
+  //   console.log("@handleuploadformData.idType", formData.idType);
+
+  //   if (file) {
+  //     const reader = new FileReader();
+
+  //     reader.onloadend = async () => {
+  //       try {
+  //         const dataUrl = reader.result;
+  //         const { base64Data } = extractImageMIMETypeAndBase64(dataUrl); // Extract base64 data
+
+  //         // Update the state with the image data
+  //         setSelectedIDFrontImageBase64(dataUrl); // Store base64 data
+  //         setSelectedIDFrontImage(dataUrl); // Store DataURL for preview
+  //         setSelectedIDFrontImageURL(file); // Store file reference
+  //         setCurrentImageType("front"); // Set the image type (front)
+  //         handleFileChange(event, "front"); // Trigger file change handler
+
+  //         // Handle the image upload
+  //         if (formData.idType === 5) {
+  //           await handleUploadPassport(base64Data);
+  //         } else {
+  //           await handleUpload(base64Data); // Upload image data to server or perform any required operation
+  //         }
+  //       } catch (error) {
+  //         console.error("Error during file processing:", error);
+  //         toast.error("There was an error uploading the image.");
+  //       } finally {
+  //         setLoading(false); // Stop loading state, regardless of success or error
+  //       }
+  //     };
+
+  //     reader.readAsDataURL(file); // Start reading the file as a DataURL
+  //   } else {
+  //     setLoading(false); // Stop loading state if no file is selected
+  //     console.error("No file selected");
+  //     toast.error("No file selected.");
+  //   }
+  // };
   const handleUploadFileChange = async (event) => {
     setLoading(true); // Start loading state
     const file = event.target.files[0];
+    console.log("@handleuploadformData.idType", formData.idType);
 
     if (file) {
       const reader = new FileReader();
@@ -403,8 +450,19 @@ const PersonalInformation = (userDetail) => {
           setCurrentImageType("front"); // Set the image type (front)
           handleFileChange(event, "front"); // Trigger file change handler
 
-          // Handle the image upload
-          await handleUpload(base64Data); // Upload image data to server or perform any required operation
+          // Debugging: Check the type and value of formData.idType
+          console.log("formData.idType (type):", typeof formData.idType);
+          console.log("formData.idType (value):", formData.idType);
+
+          // Handle the image upload based on the idType
+          if (Number(formData.idType) === 5) {
+            // Ensure idType is compared as a number
+            console.log("Skipping OCR for idType 5");
+            await handleUploadPassport(base64Data);
+          } else {
+            console.log("Proceeding with OCR for other idTypes");
+            await handleUpload(base64Data); // Upload image data to server or perform any required operation
+          }
         } catch (error) {
           console.error("Error during file processing:", error);
           toast.error("There was an error uploading the image.");
@@ -421,6 +479,18 @@ const PersonalInformation = (userDetail) => {
     }
   };
 
+  const handleUploadPassport = (base64String) => {
+    setSelectedIDFrontImageBase64(base64String);
+
+    if (!base64String) {
+      // alert("Please select a file");
+      return;
+    }
+
+    // For back ID image, no OCR call is needed
+    console.log("Back ID image uploaded successfully.");
+    // You can further process or upload the base64 string here if needed
+  };
   // Function to handle the file upload and API request (Azure OCR API)
   const handleUpload = async (base64String) => {
     setSelectedIDFrontImageBase64(base64String);
@@ -502,6 +572,11 @@ const PersonalInformation = (userDetail) => {
           console.log(
             "Final result:",
             pollResult.data.analyzeResult.documents[0].fields.DateOfExpiration
+              .content
+          );
+          console.log(
+            "Final result:",
+            pollResult.data.analyzeResult.documents[0].fields.Nationality
               .content
           );
           setResponse(pollResult.data.analyzeResult.documents[0].fields); // Store final result
@@ -612,12 +687,13 @@ const PersonalInformation = (userDetail) => {
 
   const uploadFrontPicture = () => {
     if (!selectedIDFrontImageBase64) {
+      setLoading(false);
       console.error("No base64 data for the front image");
       toast.error("Please select and upload a valid ID front image.");
       return;
     }
 
-    setLoading(true);
+    // setLoading(true);
     console.log("FrontBase64", selectedIDFrontImageBase64);
     // Function to convert Base64 string to a byte array
     const base64ToByteArray = (base64String) => {
@@ -644,12 +720,14 @@ const PersonalInformation = (userDetail) => {
       UserName: "abdu",
       Password: "111",
       Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: csCoreSysID,
+      CORE_SYSTEM_ID: coreSYSID,
       Document_NO: "",
       Document_issue_Date:
-        formData.issueDate || response?.DateOfIssue?.content || "",
+        dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
       Document_expiry_Date:
-        formData.expiryDate || response?.DateOfExpiration?.content || "",
+        dateFormat(formData.expiryDate) ||
+        response?.DateOfExpiration?.content ||
+        "",
 
       doc_MASTER_DETAILS: "",
       remarks: "",
@@ -670,12 +748,13 @@ const PersonalInformation = (userDetail) => {
 
   const uploadBackPicture = (base64String) => {
     if (!selectedIDFrontImageBase64) {
+      setLoading(false);
       console.error("No base64 data for the front image");
       toast.error("Please select and upload a valid ID front image.");
       return;
     }
 
-    setLoading(true);
+    // setLoading(true);
     console.log("BasicBase64", selectedIDBackImageBase64);
 
     const data = {
@@ -683,7 +762,7 @@ const PersonalInformation = (userDetail) => {
       UserName: "abdu",
       Password: "111",
       Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: csCoreSysID,
+      CORE_SYSTEM_ID: coreSYSID,
       Document_NO: "",
       Document_issue_Date:
         formData.issueDate || response?.DateOfIssue?.content || "",
@@ -748,7 +827,6 @@ const PersonalInformation = (userDetail) => {
   };
 
   const IMGBASE64ResponseHandler = async (res) => {
-    setLoading(true);
     console.log("IMGBASE64Resp", res);
     console.log("IMGBASE64Resp", res.responseBody);
     console.log("IMGBASE64Resp", res.responseBody.children[0]);
@@ -776,6 +854,8 @@ const PersonalInformation = (userDetail) => {
   ////////////////////*****************E N D***************\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
   const validateFields = () => {
     const newErrors = {};
+    console.log("@formData.idType", formData.idType);
+    console.log("@formData.idType", formData.idTypeName);
 
     // Validation based on the current step
     if (step === 1) {
@@ -791,31 +871,45 @@ const PersonalInformation = (userDetail) => {
     } else if (step === 3) {
       // Validation for Step 3
 
-      // Image validation for Emirates ID (idType = "4")
-      if (formData.idType === "Emirates ID") {
+      if (formData.idTypeName === "Emirates ID") {
+        // Check for front and back images for Emirates ID
         if (!selectedIDFrontCroppedImage && !selectedIDBackImage) {
           newErrors.idFrontStep3 =
-            "Please upload the front of the " + formData.idTypeName;
+            "Please upload the front of " + formData.idTypeName + ".";
         }
         if (!selectedIDBackImage) {
           newErrors.idBackStep3 =
-            "Please upload the back of the" + formData.idTypeName;
+            "Please upload the back of " + formData.idTypeName + ".";
+        }
+      } else if (formData.idTypeName === "GCC National ID") {
+        // Check for front and back images for GCC National ID
+        if (!selectedIDFrontCroppedImage && !selectedIDBackImage) {
+          newErrors.idFrontStep3 =
+            "Please upload the front of " + formData.idTypeName + ".";
+        }
+        if (!selectedIDBackImage) {
+          newErrors.idBackStep3 =
+            "Please upload the back of " + formData.idTypeName + ".";
         }
       } else {
-        // Image validation for Passport or other document types
+        // For other ID types (e.g., passports), check for the front image only
         if (!selectedIDFrontCroppedImage) {
           newErrors.passportFrontStep3 =
-            "Please upload the front of the" + formData.idTypeName;
+            "Please upload the front of " + formData.idTypeName + ".";
+        }
+        if (!selectedIDFrontCroppedImage) {
+          newErrors.idFrontStep3 =
+            "Please upload the front of " + formData.idTypeName + ".";
         }
       }
     } else if (step === 4) {
       if (formData.customerType === "natural") {
         // Validation for Natural Persons
-        if (!response?.LastName?.content) {
+        if (!formData.firstName && !response?.LastName?.content) {
           newErrors.firstName = "First Name is required";
         }
 
-        if (!response?.FirstName?.content) {
+        if (!formData.lastName && !response?.FirstName?.content) {
           newErrors.lastName = "Last Name is required";
         }
 
@@ -823,7 +917,10 @@ const PersonalInformation = (userDetail) => {
           newErrors.profession = "Profession is required";
         }
 
-        if (!formData.nationality || formData.nationality === "") {
+        if (
+          (!formData.nationality && !response?.Nationality?.content) ||
+          formData.nationality === ""
+        ) {
           newErrors.nationality = "Nationality is required";
         }
 
@@ -831,8 +928,8 @@ const PersonalInformation = (userDetail) => {
           newErrors.idType = "ID Type is required";
         }
 
-        if (!formData.idNumber || !response?.DocumentNumber?.content) {
-          newErrors.idNumber = "ID Number is required";
+        if (!formData.idNumber && !response?.DocumentNumber?.content) {
+          newErrors.idNumber = "ID Number is required.";
         }
 
         if (!formData.countryOfBirth || formData.countryOfBirth === "") {
@@ -948,9 +1045,9 @@ const PersonalInformation = (userDetail) => {
           newErrors.sharepep = "PEP is required";
         }
 
-        if (!formData.sharelicensetype) {
-          newErrors.sharelicensetype = "License Type is required";
-        }
+        // if (!formData.sharelicensetype) {
+        //   newErrors.sharelicensetype = "License Type is required";
+        // }
       } else if (formData.entityType === "LEGAL ENTITIES") {
         if (!formData.legalname) {
           newErrors.legalname = "Legal Name is required";
@@ -989,10 +1086,6 @@ const PersonalInformation = (userDetail) => {
         }
         if (formData.sharelegalphonenumber === "") {
           newErrors.sharelegalphonenumber = "Phone is required";
-        }
-
-        if (!formData.sharelicensetype) {
-          newErrors.sharelicensetype = "License Type is required";
         }
 
         // if (!formData.ubofullname) {
@@ -1086,13 +1179,14 @@ const PersonalInformation = (userDetail) => {
     console.log("Current Step:", step);
     console.log("formData.customerType:", formData.customerType);
     console.log("formData.idType:", formData.idType);
-
+    setLoading(true);
     // Perform validation for the current step
     const isValid = validateFields();
 
     if (isValid) {
       // Increment the step only if validation passes
       if (step >= 1 && step <= 3) {
+        setLoading(false);
         setStep((prevStep) => prevStep + 1);
       }
       // Check if it's the final step (step 4) to call the APIs
@@ -1109,6 +1203,7 @@ const PersonalInformation = (userDetail) => {
         }
       }
     } else {
+      setLoading(false);
       console.log("Validation failed. Please correct the errors.");
     }
   };
@@ -1177,7 +1272,7 @@ const PersonalInformation = (userDetail) => {
     }
   };
   const handleComplete = () => {
-    setLoading(true);
+    // setLoading(true);
     // Show a success message
     toast.success("Thank you for completing the steps!");
 
@@ -1185,7 +1280,7 @@ const PersonalInformation = (userDetail) => {
     setTimeout(() => {
       setLoading(false);
       navigate("/VerificationPage");
-    }, 3000); // Delay navigation to allow the message to be shown
+    }, 2000); // Delay navigation to allow the message to be shown
   };
 
   // const handlePreviousStep = () => {
@@ -1311,6 +1406,17 @@ const PersonalInformation = (userDetail) => {
 
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   const SAVE_CUSTOMER_LEGALAPIFunc = async (email) => {
+    console.log(
+      "Issue Date:",
+      formData.issueDate,
+      response?.DateOfIssue?.content
+    );
+    console.log(
+      "Expiry Date:",
+      formData.expiryDate,
+      response?.DateOfExpiration?.content
+    );
+
     const CompanyCode = "1007";
     const UserName = "abdu";
     const Password = "111";
@@ -1318,16 +1424,19 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       CS_LEGAL_NAME: formData.legalName,
-      CS_DATE_OF_INC: formData.incorporationDate,
+      CS_DATE_OF_INC: dateFormat(formData.incorporationDate),
       CS_CNTRY_OF_INC: formData.countryIncorporation,
       CS_LICENSE_TYPE: formData.licenseType,
       CS_ID_NUMBER:
         response?.DocumentNumber?.content || formData.idNumber || "",
-      CS_ISSUE_DATE: formData.issueDate || response?.DateOfIssue?.content || "",
+      CS_ISSUE_DATE:
+        dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
       CS_EXPIRY_DATE:
-        formData.expiryDate || response?.DateOfExpiration?.content || "",
+        dateFormat(formData.expiryDate) ||
+        response?.DateOfExpiration?.content ||
+        "",
 
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
@@ -1360,34 +1469,41 @@ const PersonalInformation = (userDetail) => {
 
   const SAVE_CUSTOMER_LEGALAPIResponseHandler = (res) => {
     console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res);
-    console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res.responseBody);
+    console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res?.responseBody);
     console.log(
       "SAVE_CUSTOMER_LEGALAPIResponseHandler",
-      res.responseBody.children[0]
+      res?.responseBody?.children?.[0]
     );
     console.log(
       "SAVE_CUSTOMER_LEGALAPIResponseHandler",
-      res.responseBody.children[2]
+      res?.responseBody?.children?.[2]
     );
 
-    const ErrorMsg = res.responseBody.children[0];
-    const IsErrorMessage = res.responseBody.children?.[1]; // Access the second child for error status
-    const SuccessData = res.responseBody.children[2];
+    // Safely access response body and its children using optional chaining
+    const ErrorMsg = res?.responseBody?.children?.[0]; // Access the first child for the error message
+    const IsErrorMessage = res?.responseBody?.children?.[1]; // Access the second child for error status
+    const SuccessData = res?.responseBody?.children?.[2]; // Access the third child for success data
+
+    // Log the error message and status values
     console.log("Error Message:", ErrorMsg);
     console.log("Error IsErrorMessage:", IsErrorMessage);
-    console.log("Error IsErrorMessage:", IsErrorMessage.value);
+    console.log("Error IsErrorMessage value:", IsErrorMessage?.value);
+    console.log("Error SuccessData value:", SuccessData?.value);
 
     setLoading(false);
-    if (IsErrorMessage?.value === true) {
+
+    // Check if IsErrorMessage value is 'true' as a string
+    if (IsErrorMessage?.value === "true") {
       // If there is an error, show the error message
-      toast.error(ErrorMsg?.value || "An error occurred!");
+      toast.error(SuccessData?.value || "An error occurred!");
     } else if (SuccessData?.value) {
       // If there is no error and we have a success value, proceed with the next step
       setStep((prevStep) => prevStep + 1);
-      console.log(SuccessData.value);
+      toast.success(SuccessData.value);
+      console.log("Success Data:", SuccessData.value);
     } else {
       // If the response is unexpected, show a generic error message
-      toast.error("Something went wrong!");
+      toast.error(SuccessData.value);
     }
   };
 
@@ -1408,19 +1524,23 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       CS_FIRST_NAME: response?.LastName?.content || formData.firstName,
       CS_LAST_NAME: response?.FirstName?.content || formData.lastName,
-      CS_DATE_OF_BIRTH: response?.DateOfBirth?.content,
+      CS_DATE_OF_BIRTH:
+        dateFormat(formData.dateOfBirth) || response?.DateOfBirth?.content,
       CS_CNTRY_OF_NAT: formData.nationality,
       CS_ID_TYPE: formData.idType,
       CS_ID_NUMBER: response?.DocumentNumber?.content
         ? response?.DocumentNumber?.content
         : formData.idNumber,
-      CS_ISSUE_DATE: formData.issueDate || response?.DateOfIssue?.content || "",
+      CS_ISSUE_DATE:
+        dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
 
       CS_EXPIRY_DATE:
-        formData.expiryDate || response?.DateOfExpiration?.content || "",
+        dateFormat(formData.expiryDate) ||
+        response?.DateOfExpiration?.content ||
+        "",
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
       CS_PHONE: phoneNumber,
@@ -1469,43 +1589,52 @@ const PersonalInformation = (userDetail) => {
     }
 
     const ErrorMsg = responseBody.children?.[0]; // Access the first child for the error message
-    const IsErrorMessage = responseBody.children?.[1]; // Access the third child for additional info
+    const IsErrorMessage = responseBody.children?.[1]; // Access the second child for additional info
     const ErrorMsg1 = responseBody.children?.[2]; // Access the third child for additional info
 
     // Log the error message values
     console.log("Error Message:", ErrorMsg);
     console.log("Error IsErrorMessage:", IsErrorMessage);
-    console.log("Error IsErrorMessage:", IsErrorMessage.value);
+    console.log("Error IsErrorMessage value:", IsErrorMessage?.value);
 
     console.log("Additional Error Info:", ErrorMsg1);
-    setLoading(false);
-    // If the error message value is not "false", show error
+    // setLoading(false);
+
+    // If the error message value is true, show error and stop further execution
     if (IsErrorMessage?.value === true) {
-      // If there is an error, display the error message
+      setLoading(false);
       toast.error(ErrorMsg1?.value || "An error occurred");
-    } else {
-      // Process success response
-      const data = responseBody.children?.[2]; // Assuming this contains the success data
+      return; // Exit early to prevent moving to the next step
+    }
 
-      // Check if the data is valid and has a value
-      if (data?.value) {
-        setStep((prevStep) => prevStep + 1); // Move to the next step
-        console.log("Running function for front image upload");
+    // Process success response
+    const data = responseBody.children?.[2]; // Assuming this contains the success data
+    const data1 = responseBody.children?.[1]; // Assuming this contains the success data
+    console.log("@data1", data1);
+    console.log("@data", data);
+    console.log("@data1 value type:", typeof data1?.value); // Log the type of data1 value
+    console.log("@data1 value:", data1?.value); // Log the actual value of data1
 
-        // Perform the front image upload
-        uploadFrontPicture();
+    // Check if the data1 value is not true (strict boolean check)
+    if (data1?.value !== "true") {
+      setLoading(false);
+      setStep((prevStep) => prevStep + 1); // Move to the next step
+      console.log("Running function for front image upload");
 
-        // Check if the ID type is "Emirates ID" and perform the back image upload if true
-        if (formData.idType === "Emirates ID") {
-          console.log("Running function for back image upload");
-          uploadBackPicture();
-        }
+      // Perform the front image upload
+      uploadFrontPicture();
 
-        console.log("API response data:", data.value);
-      } else {
-        // Handle the case where the expected data is not present in the API response
-        toast.error("No data returned from API response.");
+      // Check if the ID type is "Emirates ID" and perform the back image upload if true
+      if (formData.idType === "Emirates ID") {
+        console.log("Running function for back image upload");
+        uploadBackPicture();
       }
+
+      console.log("API response data:", data.value);
+    } else {
+      setLoading(false);
+      // Handle the case where the expected data is not present in the API response
+      toast.error(data?.value || "No data returned from API response.");
     }
   };
 
@@ -1593,6 +1722,8 @@ const PersonalInformation = (userDetail) => {
       trustname: "",
       legalname: "",
       sharetype: 0,
+      idExpiryDate: "",
+      idPlaceOfIssue: "",
       sharerescountry: "",
       sharenationality: "",
       sharedateofbirth: "",
@@ -1681,7 +1812,7 @@ const PersonalInformation = (userDetail) => {
       uboisRepresentative: "",
       ubodualNationality: "",
       ubopercentage: "",
-      uboidType: "",
+      uboidType: 0,
       uboidNumber: "",
       uboidExpiryDate: "",
       uboidPlaceOfIssue: "",
@@ -1741,6 +1872,7 @@ const PersonalInformation = (userDetail) => {
       fullname: "",
       trustname: "",
       legalname: "",
+      idPlaceOfIssue: "",
       sharetype: 0,
       sharerescountry: "",
       sharenationality: "",
@@ -1806,7 +1938,7 @@ const PersonalInformation = (userDetail) => {
       uboisRepresentative: "",
       ubodualNationality: "",
       ubopercentage: "",
-      uboidType: "",
+      uboidType: 0,
       uboidNumber: "",
       uboidExpiryDate: "",
       uboidPlaceOfIssue: "",
@@ -1840,7 +1972,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       SH_Date_of_INC: formData.sharedateofincorp,
       SH_Name: formData.legalname,
       SH_INC_Country: formData.sharecountrincorporation,
@@ -1867,8 +1999,8 @@ const PersonalInformation = (userDetail) => {
       UBO_ID_TypeID: formData.uboidType,
       UBO_ID_Number: formData.uboidNumber,
       UBO_ID_PlaceOfIssue: formData.uboidPlaceOfIssue,
-      UBO_ID_ExpiryDate: formData.uboidExpiryDate,
-      UBO_DateofBirth: formData.ubodateOfBirth,
+      UBO_ID_ExpiryDate: dateFormat(formData.uboidExpiryDate),
+      UBO_DateofBirth: dateFormat(formData.ubodateOfBirth),
       UBO_Address: formData.uboaddress,
       UBO_Email: formData.ubocustomerEmail,
       UBO_Phone: formData.ubocustomerPhone,
@@ -1928,7 +2060,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       SH_Name: formData.fullname,
       SH_Nat_Country: formData.sharenationality,
       SH_RES_Country: formData.sharerescountry,
@@ -1937,9 +2069,9 @@ const PersonalInformation = (userDetail) => {
       SH_Occupation: formData.shareoccupation,
       SH_ID_TypeID: formData.idType,
       SH_ID_Number: formData.Number,
-      SH_ID_PlaceOfIssue: formData.sharissuedate,
-      SH_ID_ExpiryDate: formData.shareexpirydate,
-      SH_DateofBirth: formData.sharedateofbirth,
+      SH_ID_PlaceOfIssue: formData.idPlaceOfIssue,
+      SH_ID_ExpiryDate: dateFormat(formData.idExpiryDate),
+      SH_DateofBirth: dateFormat(formData.sharedateofbirth),
       SH_Address: formData.shareaddress,
       SH_Email: formData.shareemail,
       SH_Phone: formData.sharenaturalphonenumber,
@@ -1974,12 +2106,13 @@ const PersonalInformation = (userDetail) => {
     );
 
     const ErrorMsg = res.responseBody.children[0];
+    const IsErrorMessage = res.responseBody.children[1];
     const ErrorMsg1 = res.responseBody.children[2];
 
-    if (ErrorMsg.value !== "false") {
+    if (IsErrorMessage.value !== "false") {
       setLoading(false);
       toast.error(ErrorMsg1.value);
-      handleUpload();
+      // handleUpload();
     } else {
       const data = res.responseBody.children[2];
       if (data?.value) {
@@ -2003,7 +2136,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       SH_Name: formData.trustname,
       SH_Trust_Registered: formData.shtrustregistered,
       SH_Trust_TypeID: formData.shtrusttypeid,
@@ -2038,9 +2171,10 @@ const PersonalInformation = (userDetail) => {
     );
 
     const ErrorMsg = res.responseBody.children[0];
+    const IsErrorMessage = res.responseBody.children[1];
     const ErrorMsg1 = res.responseBody.children[2];
 
-    if (ErrorMsg.value !== "false") {
+    if (IsErrorMessage.value !== "false") {
       setLoading(false);
       toast.error(ErrorMsg1.value);
     } else {
@@ -2068,7 +2202,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       RP_Name_First: formData.drfirstname,
       RP_Name_Last: formData.drlastname,
       RP_Nat_CountryID: formData.drnationality,
@@ -2077,8 +2211,8 @@ const PersonalInformation = (userDetail) => {
       RP_ID_TypeID: formData.dridtype,
       RP_ID_Number: formData.dridnumber,
       RP_ID_PlaceOfIssue: formData.dridplaceofissue,
-      RP_ID_ExpiryDate: formData.dridexpirydate,
-      RP_DateofBirth: formData.drdateofbirth,
+      RP_ID_ExpiryDate: dateFormat(formData.dridexpirydate),
+      RP_DateofBirth: dateFormat(formData.drdateofbirth),
       RP_Address: formData.draddress,
       RP_Email: formData.dremail,
       RP_Phone: formData.drphone,
@@ -2113,12 +2247,13 @@ const PersonalInformation = (userDetail) => {
     );
 
     const ErrorMsg = res.responseBody.children[0];
+    const IsErrorMessage = res.responseBody.children[1];
     const ErrorMsg1 = res.responseBody.children[2];
 
-    if (ErrorMsg.value !== "false") {
+    if (IsErrorMessage.value !== "false") {
       setLoading(false);
       toast.error(ErrorMsg1.value);
-      handleUpload();
+      // handleUpload();
     } else {
       const data = res.responseBody.children[2];
       if (data?.value) {
@@ -2140,7 +2275,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: csCoreSysID,
+      CS_CORE_SYS_ID: coreSYSID,
       Bank_Name: formData.bankname,
       Bank_Acc_Type: formData.bankacctype,
       Bank_Currency: formData.bankcurrency,
@@ -2168,6 +2303,7 @@ const PersonalInformation = (userDetail) => {
     console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[2]);
 
     const ErrorMsg = res.responseBody.children[0];
+    const IsErrorMessage = res.responseBody.children[1];
     const ErrorMsg1 = res.responseBody.children[2];
 
     if (ErrorMsg.value !== "2") {
@@ -2178,6 +2314,7 @@ const PersonalInformation = (userDetail) => {
       const data = res.responseBody.children[2];
       if (data?.value) {
         setLoading(false);
+        toast.success(ErrorMsg1.value);
         console.log(data.value);
       } else {
         setLoading(false);
@@ -2327,10 +2464,7 @@ const PersonalInformation = (userDetail) => {
                         <div className="col-md-4">
                           <div className="card-body text-center">
                             <UploadContainer>
-                              <UploadLabel
-                                htmlFor="idFrontStep3"
-                                // className="img-thumbnail"
-                              >
+                              <UploadLabel htmlFor="idFrontStep3">
                                 <Input
                                   type="file"
                                   id="idFrontStep3"
@@ -2354,7 +2488,7 @@ const PersonalInformation = (userDetail) => {
                                 className="id-preview"
                               />
                             )}
-                            {!selectedIDFrontCroppedImage && (
+                            {errors.idFrontStep3 && (
                               <p style={{ color: "red" }}>
                                 {errors.idFrontStep3}
                               </p>
@@ -2365,10 +2499,7 @@ const PersonalInformation = (userDetail) => {
                         <div className="col-md-4">
                           <div className="card-body text-center">
                             <UploadContainer>
-                              <UploadLabel
-                                htmlFor="idBackStep3"
-                                // className="img-thumbnail"
-                              >
+                              <UploadLabel htmlFor="idBackStep3">
                                 <Input
                                   type="file"
                                   id="idBackStep3"
@@ -2397,7 +2528,7 @@ const PersonalInformation = (userDetail) => {
                                 className="id-preview"
                               />
                             )}
-                            {!selectedIDBackImage && (
+                            {errors.idBackStep3 && (
                               <p style={{ color: "red" }}>
                                 {errors.idBackStep3}
                               </p>
@@ -2437,7 +2568,7 @@ const PersonalInformation = (userDetail) => {
                                 className="id-preview"
                               />
                             )}
-                            {!selectedIDFrontCroppedImage && (
+                            {errors.idFrontStep3 && (
                               <p style={{ color: "red" }}>
                                 {errors.idFrontStep3}
                               </p>
@@ -2461,7 +2592,6 @@ const PersonalInformation = (userDetail) => {
                               type="file"
                               id="passportFrontStep3"
                               name="passportFrontStep3"
-                              capture="environment"
                               accept=".pdf"
                               // accept="image/*"
                               onChange={handleUploadFileChange}
@@ -2519,7 +2649,7 @@ const PersonalInformation = (userDetail) => {
                     id="coreSysId"
                     name="csCoreSysID"
                     placeholder="Core System ID"
-                    value={csCoreSysID}
+                    value={coreSYSID}
                     disabled
                     required
                   />
@@ -3314,7 +3444,7 @@ const PersonalInformation = (userDetail) => {
                                   {errors.fullname}
                                 </p>
                               )}
-                              <label htmlFor="alias">Alias</label>
+                              {/* <label htmlFor="alias">Alias</label>
                               <input
                                 type="text"
                                 id="alias"
@@ -3323,7 +3453,7 @@ const PersonalInformation = (userDetail) => {
                                 value={formData.alias}
                                 onChange={handleInputChange}
                                 required
-                              />
+                              /> */}
 
                               <label htmlFor="sharerescountry">
                                 Country of Residence*:
@@ -3632,7 +3762,7 @@ const PersonalInformation = (userDetail) => {
                                 ))}
                               </select>
 
-                              <div style={{ display: "flex", gap: "20px" }}>
+                              {/* <div style={{ display: "flex", gap: "20px" }}>
                                 <div
                                   style={{
                                     display: "flex",
@@ -3670,7 +3800,7 @@ const PersonalInformation = (userDetail) => {
                                     style={{ marginTop: "8px" }} // Optional spacing
                                   />
                                 </div>
-                              </div>
+                              </div> */}
                               <div
                                 style={{
                                   display: "flex",
@@ -3706,10 +3836,6 @@ const PersonalInformation = (userDetail) => {
                                         key={idTypes.ROW_ID._text}
                                         value={idTypes.ROW_ID._text}
                                         data-id-type={idTypes.IDType._text}
-                                        // key={idTypes.ROW_ID._text}
-                                        // value={`${idTypes.ROW_ID._text}|${idTypes.IDType._text}`}
-                                        // // value={idTypes.ROW_ID._text}
-                                        // // IDType={idTypes.IDType._text}
                                       >
                                         {idTypes.IDType._text}
                                       </option>
@@ -3825,7 +3951,7 @@ const PersonalInformation = (userDetail) => {
                                   {errors.legalname}
                                 </p>
                               )}
-                              <label htmlFor="alias">Alias</label>
+                              {/* <label htmlFor="alias">Alias</label>
                               <input
                                 type="text"
                                 id="alias"
@@ -3834,7 +3960,7 @@ const PersonalInformation = (userDetail) => {
                                 value={formData.alias}
                                 onChange={handleInputChange}
                                 required
-                              />
+                              /> */}
                               <label htmlFor="sharedateofincorp">
                                 Date of Incorporation*:
                               </label>
@@ -3888,8 +4014,8 @@ const PersonalInformation = (userDetail) => {
                                 <option value="">Select Type</option>
                                 {shareholderTypeList.map((shType) => (
                                   <option
-                                    key={shType.LOV_Order._text}
-                                    value={shType.LOV_Order._text}
+                                    key={shType.LOV_ID._text}
+                                    value={shType.LOV_ID._text}
                                   >
                                     {shType.Title._text}
                                   </option>
@@ -4284,7 +4410,8 @@ const PersonalInformation = (userDetail) => {
                                 name="ubocustomerEmail"
                                 placeholder="Enter Email"
                                 value={formData.ubocustomerEmail}
-                                disabled
+                                onChange={handleInputChange}
+                                // disabled
                                 required
                               />
                               <label htmlFor="uboaddress">Address*</label>
@@ -4332,8 +4459,8 @@ const PersonalInformation = (userDetail) => {
                                 </option>
                                 {sourceOfWealthList.map((sourceOfWealth) => (
                                   <option
-                                    ID={sourceOfWealth.ID._text}
-                                    VALUE={sourceOfWealth.VALUE._text}
+                                    key={sourceOfWealth.ID._text}
+                                    value={sourceOfWealth.ID._text}
                                     isActive={sourceOfWealth.isActive._text}
                                   >
                                     {sourceOfWealth.VALUE._text}
@@ -4488,9 +4615,8 @@ const PersonalInformation = (userDetail) => {
                                     {trIdentifiertypeINDList.map((idTypes) => (
                                       <option
                                         key={idTypes.ROW_ID._text}
-                                        value={`${idTypes.ROW_ID._text}|${idTypes.IDType._text}`}
-                                        // value={idTypes.ROW_ID._text}
-                                        // IDType={idTypes.IDType._text}
+                                        value={idTypes.ROW_ID._text}
+                                        data-id-type={idTypes.IDType._text}
                                       >
                                         {idTypes.IDType._text}
                                       </option>
@@ -4615,7 +4741,7 @@ const PersonalInformation = (userDetail) => {
                                   {errors.trustname}
                                 </p>
                               )}
-                              <label htmlFor="alias">Alias</label>
+                              {/* <label htmlFor="alias">Alias</label>
                               <input
                                 type="text"
                                 id="alias"
@@ -4624,7 +4750,7 @@ const PersonalInformation = (userDetail) => {
                                 value={formData.alias}
                                 onChange={handleInputChange}
                                 required
-                              />
+                              /> */}
                               <label htmlFor="shtrustregistered">
                                 Trust Registered
                               </label>
@@ -4652,8 +4778,8 @@ const PersonalInformation = (userDetail) => {
                                 <option value="">Select Type of Trust</option>
                                 {trustTypeList.map((typetrust) => (
                                   <option
-                                    TrustTypeID={typetrust.TrustTypeID._text}
-                                    isActive={typetrust.isActive._text}
+                                    key={typetrust.TrustTypeID._text}
+                                    value={typetrust.TrustTypeID._text}
                                     TrustType={typetrust.TrustType._text}
                                   >
                                     {typetrust.TrustType._text}
@@ -4787,7 +4913,7 @@ const PersonalInformation = (userDetail) => {
                       {errors.drfirstname && (
                         <p style={{ color: "red" }}>{errors.drfirstname}</p>
                       )}
-                      <label htmlFor="alias">Alias</label>
+                      {/* <label htmlFor="alias">Alias</label>
                       <input
                         type="text"
                         id="alias"
@@ -4796,7 +4922,7 @@ const PersonalInformation = (userDetail) => {
                         value={formData.alias}
                         onChange={handleInputChange}
                         required
-                      />
+                      /> */}
                       <label htmlFor="drlastname">Last Name*:</label>
                       <input
                         type="text"
@@ -5076,9 +5202,8 @@ const PersonalInformation = (userDetail) => {
                             {trIdentifiertypeINDList.map((idTypes) => (
                               <option
                                 key={idTypes.ROW_ID._text}
-                                value={`${idTypes.ROW_ID._text}|${idTypes.IDType._text}`}
-                                // value={idTypes.ROW_ID._text}
-                                // IDType={idTypes.IDType._text}
+                                value={idTypes.ROW_ID._text}
+                                data-id-type={idTypes.IDType._text}
                               >
                                 {idTypes.IDType._text}
                               </option>
@@ -5191,7 +5316,7 @@ const PersonalInformation = (userDetail) => {
                       {errors.bankname && (
                         <p style={{ color: "red" }}>{errors.bankname}</p>
                       )}
-                      <label htmlFor="alias">Alias</label>
+                      {/* <label htmlFor="alias">Alias</label>
                       <input
                         type="text"
                         id="alias"
@@ -5200,7 +5325,7 @@ const PersonalInformation = (userDetail) => {
                         value={formData.alias} // Update this based on your response or formData
                         onChange={handleInputChange}
                         required
-                      />
+                      /> */}
 
                       <label htmlFor="bankacctype">Account Type*:</label>
                       <select
@@ -5211,9 +5336,9 @@ const PersonalInformation = (userDetail) => {
                         required
                       >
                         <option value="">Select Account Type</option>
-                        <option value="call">Call</option>
-                        <option value="fixed">Fixed</option>
-                        <option value="current">Current</option>
+                        <option value="1">Call</option>
+                        <option value="2">Fixed</option>
+                        <option value="3">Current</option>
                       </select>
                       {errors.bankacctype && (
                         <p style={{ color: "red" }}>{errors.bankacctype}</p>

@@ -86,8 +86,14 @@ export const getMonthsFirstDate = (date) => {
 };
 
 export const dateFormat = (date) => {
+  // Check if the date is valid before attempting to format it
+  if (!date || !moment(date).isValid()) {
+    return ""; // Return an empty string for invalid or empty dates
+  }
+
   return moment(date).format("DD/MM/YYYY");
 };
+
 
 export const dateTimeFormat = (date) => {
   return moment(date).format("DD/MM/YYYY hh:mm A");
