@@ -1430,7 +1430,7 @@ const PersonalInformation = (userDetail) => {
       CS_CNTRY_OF_INC: formData.countryIncorporation,
       CS_LICENSE_TYPE: formData.licenseType,
       CS_ID_NUMBER:
-        response?.DocumentNumber?.content || formData.idNumber || "",
+        formData.licensenumber || response?.DocumentNumber?.content || "",
       CS_ISSUE_DATE:
         dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
       CS_EXPIRY_DATE:
@@ -1448,7 +1448,7 @@ const PersonalInformation = (userDetail) => {
       CS_MANAGEMENT_COMPANY: formData.managementCompany,
       CS_BS_ACTICITY: formData.businessActivity,
       CS_OP_CNTRY: formData.countriesOfOperation,
-      CS_OTHER_DETAILS: "",
+      CS_OTHER_DETAILS: formData.licensingAuthorityDetails,
       CS_CNTRY_OF_SOF: formData.sourceOfFundsCountry,
       CS_RESIDENCY_STATUS: formData.residencyStatus,
       CS_LICENSE_CATEGORY: formData.licenseCategory,
@@ -1973,7 +1973,7 @@ const PersonalInformation = (userDetail) => {
       UserName,
       Password,
       CS_CORE_SYS_ID: coreSYSID,
-      SH_Date_of_INC: formData.sharedateofincorp,
+      SH_Date_of_INC: dateFormat(formData.sharedateofincorp),
       SH_Name: formData.legalname,
       SH_INC_Country: formData.sharecountrincorporation,
       SH_TYPE: formData.sharetype,
@@ -2968,7 +2968,7 @@ const PersonalInformation = (userDetail) => {
                   <p style={{ color: "red" }}>{errors.city}</p>
                 )} */}
 
-                  <label htmlFor="alias">Alias</label>
+                  {/* <label htmlFor="alias">Alias</label>
                   <input
                     type="text"
                     id="alias"
@@ -2977,7 +2977,7 @@ const PersonalInformation = (userDetail) => {
                     value={formData.alias}
                     onChange={handleInputChange}
                     required
-                  />
+                  /> */}
                   {/* {!formData.alias && (
                   <p style={{ color: "red" }}>{errors.alias}</p>
                 )} */}
@@ -4257,7 +4257,7 @@ const PersonalInformation = (userDetail) => {
                               <label htmlFor="sharelegalpercentage">
                                 % Shareholding
                               </label>
-                              <input
+                              <inputd
                                 type="number"
                                 id="sharelegalpercentage"
                                 name="sharelegalpercentage"
@@ -4308,7 +4308,7 @@ const PersonalInformation = (userDetail) => {
                               {/* {errors.ubofullname && (
                           <p style={{ color: "red" }}>{errors.ubofullname}</p>
                         )} */}
-                              <label htmlFor="alias">Alias</label>
+                              {/* <label htmlFor="alias">Alias</label>
                               <input
                                 type="text"
                                 id="alias"
@@ -4317,7 +4317,7 @@ const PersonalInformation = (userDetail) => {
                                 value={formData.alias}
                                 onChange={handleInputChange}
                                 required
-                              />
+                              /> */}
                               <label htmlFor="ubocountryOfResidence">
                                 Country of Residence*:
                               </label>
@@ -4597,7 +4597,7 @@ const PersonalInformation = (userDetail) => {
                                     marginRight: "10px",
                                   }}
                                 >
-                                  <label htmlFor="uboidType">ID Type*:</label>
+                                  <label htmlFor="uboidType">ID Type</label>
                                   <select
                                     id="uboidType"
                                     name="uboidType"
@@ -4631,9 +4631,7 @@ const PersonalInformation = (userDetail) => {
                                     marginRight: "10px",
                                   }}
                                 >
-                                  <label htmlFor="uboidNumber">
-                                    ID Number*:
-                                  </label>
+                                  <label htmlFor="uboidNumber">Number</label>
                                   <input
                                     type="text"
                                     id="uboidNumber"
@@ -4659,7 +4657,7 @@ const PersonalInformation = (userDetail) => {
                                   }}
                                 >
                                   <label htmlFor="uboidExpiryDate">
-                                    ID Expiry*:
+                                    ID Expiry
                                   </label>
                                   <input
                                     type="date"
@@ -4680,7 +4678,7 @@ const PersonalInformation = (userDetail) => {
                                 {/* ID Place of Issue Dropdown */}
                                 <div style={{ flex: "1 1 25%" }}>
                                   <label htmlFor="uboidPlaceOfIssue">
-                                    ID Place of Issue*:
+                                    ID Place of Issue
                                   </label>
                                   <select
                                     id="uboidPlaceOfIssue"
@@ -4741,16 +4739,6 @@ const PersonalInformation = (userDetail) => {
                                   {errors.trustname}
                                 </p>
                               )}
-                              {/* <label htmlFor="alias">Alias</label>
-                              <input
-                                type="text"
-                                id="alias"
-                                name="alias"
-                                placeholder="Enter Alias"
-                                value={formData.alias}
-                                onChange={handleInputChange}
-                                required
-                              /> */}
                               <label htmlFor="shtrustregistered">
                                 Trust Registered
                               </label>
