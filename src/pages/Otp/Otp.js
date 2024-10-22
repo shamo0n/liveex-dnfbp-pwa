@@ -87,7 +87,7 @@ const Otp = () => {
               <input
                 key={index}
                 id={`otp-${index}`}
-                type="text"
+                type="number"
                 value={value}
                 onChange={(e) => handleChange(e.target.value, index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}

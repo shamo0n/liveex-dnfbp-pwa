@@ -208,20 +208,119 @@ html, body {
   border-radius: 12px;
 }
 
+/* General mobile responsiveness adjustments */
 @media (max-width: 768px) {
-  .upload-content {
-    max-width: 100px;
+  /* Adjust the main container for smaller screens */
+  .company-info-container {
+    width: 100%; /* Utilize full width on mobile */
+    margin: 10px auto; /* Ensure proper spacing on top and bottom */
+    padding: 15px; /* Reduced padding for a more compact fit */
+  }
+
+  /* Form fields adjustments for better mobile fit */
+  .step label,
+  .step h3 {
+    font-size: 14px; /* Smaller font size for mobile */
+  }
+
+  .step input,
+  .step select {
+    padding: 10px; /* Reduced padding for a tighter look */
+    font-size: 14px; /* Smaller input font size for mobile */
+  }
+
+  /* Stack buttons vertically on mobile devices */
+  .button-container {
+    flex-direction: column; /* Stack buttons on top of each other */
+    align-items: stretch; /* Make sure buttons take full width */
+  }
+/* Set the input fields to be full-width for mobile devices */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+select {
+  width: 100%; /* Make inputs full-width on smaller screens */
+  padding: 10px; /* Adjust padding for a compact layout */
+  margin: 5px 0; /* Add margin for spacing between fields */
+  box-sizing: border-box; /* Ensure padding doesn't affect the width */
+}
+
+/* Specific styling for the % Shareholding input field */
+#sharelegalpercentage {
+  width: 100%; /* Full-width on mobile devices */
+  padding: 10px; /* Consistent padding for a cleaner look */
+  margin: 5px 0; /* Ensure spacing between fields */
+  border: 1px solid #ccc; /* Add a border for a defined look */
+  border-radius: 4px; /* Smooth corners */
+}
+
+/* General styling for labels to align them properly */
+label {
+  display: block; /* Ensure labels are on their own line */
+  margin-bottom: 5px; /* Add spacing between label and input */
+  font-size: 14px; /* Smaller font size for mobile readability */
+}
+  .next-button,
+  .prev-button,
+  .save-customer-btn,
+  .complete-button {
+    background-color: #DF4E4E;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  /* Adjust the logo and image size for small screens */
+  .company-logo {
+    width: 60px; /* Smaller logo on mobile */
+    margin-right: 10px; /* Adjust spacing */
   }
 
   .id-preview {
-    max-width: 100%;
-    height: auto;
+    max-width: 90%; /* Scale down image preview for mobile */
+    height: auto; /* Keep aspect ratio */
+  }
+
+  /* Upload content adjustments to fit smaller screens */
+  .upload-content {
+    max-width: 100px; /* Limit width for smaller devices */
+    padding: 10px; /* Reduce padding to save space */
+  }
+
+ 
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    font-size: 1rem; /* Reduce heading size */
+    padding: 8px 12px; /* Less padding for mobile */
+  }
+
+  .section-heading .arrow {
+    font-size: 1.2rem; /* Slightly smaller arrow for mobile */
   }
 }
 
+/* Ensure that checkboxes align properly on mobile */
+.checkbox-container {
+  flex-direction: row; /* Align checkbox with its label horizontally */
+  align-items: center; /* Center-align items */
+  margin-bottom: 5px; /* Reduce space for compact layout */
+}
+
+input[type="checkbox"] {
+  margin-right: 10px; /* Space between checkbox and label */
+}
+
+
 .section-heading {
-  background-color: #f0f0f0; /* Light background color */
-  color: #333; /* Dark text color for contrast */
+  background-color: #f0f0f0;
+  color: #333;
   padding: 10px 20px;
   border-radius: 8px;
   font-size: 1.2rem;
@@ -229,24 +328,27 @@ html, body {
   text-align: left;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex; /* Flexbox for proper alignment */
+  justify-content: space-between; /* Space between text and arrow */
+  align-items: center; /* Center arrow vertically */
 }
 
 .section-heading:hover {
-  background-color: rgb(223, 78, 78); /* Accent color on hover */
-  color: #fff; /* White text on hover */
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+  background-color: rgb(223, 78, 78);
+  color: #fff;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .section-heading .arrow {
-  float: right;
-  font-size: 1.5rem; /* Bigger arrow for visibility */
+  font-size: 1.5rem;
   transition: transform 0.3s ease;
 }
 
 .section-heading.collapsed .arrow {
-  transform: rotate(-90deg); /* Rotate arrow when collapsed */
+  transform: rotate(-90deg); /* Rotate the arrow when collapsed */
 }
+
 
 .checkbox-container {
   display: flex;

@@ -72,7 +72,8 @@ export const SENT_MAILAPI = (body, myCallback) => {
 export const SAVE_CUSTOMER_INDIVIDUALAPI = (body, myCallback) => {
   console.log("body.CS_DATE_OF_BIRTH", body.CS_DATE_OF_BIRTH);
   console.log("body.CS_ISSUE_DATE", body.CS_ISSUE_DATE);
-  console.log("body.CS_EXPIRY_DATE", body.CS_EXPIRY_DATE);
+  console.log("body.CS_PROFESSION", body.CS_PROFESSION);
+  console.log("typeof.CS_PROFESSION", typeof body.CS_PROFESSION);
 
   const xmlFunction = `<SAVE_CUSTOMER_INDIVIDUAL xmlns="http://tmsapi.org/">
       <Obj_Login>

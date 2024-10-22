@@ -32,6 +32,7 @@ import { dateFormat } from "../../utils/util";
 import axios from "axios";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
+import { colors } from "../../stores/Helpers/UserHelper";
 
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
@@ -861,11 +862,13 @@ const PersonalInformation = (userDetail) => {
     if (step === 1) {
       // Validation for Step 1
       if (!formData.customerType) {
+        setLoading(false);
         newErrors.customerType = "Customer Type is required";
       }
     } else if (step === 2) {
       // Validation for Step 2
       if (!formData.idType || formData.idType === "") {
+        setLoading(false);
         newErrors.idType = "ID Type is required";
       }
     } else if (step === 3) {
@@ -874,30 +877,41 @@ const PersonalInformation = (userDetail) => {
       if (formData.idTypeName === "Emirates ID") {
         // Check for front and back images for Emirates ID
         if (!selectedIDFrontCroppedImage && !selectedIDBackImage) {
+          setLoading(false);
           newErrors.idFrontStep3 =
             "Please upload the front of " + formData.idTypeName + ".";
         }
         if (!selectedIDBackImage) {
+          setLoading(false);
+
           newErrors.idBackStep3 =
             "Please upload the back of " + formData.idTypeName + ".";
         }
       } else if (formData.idTypeName === "GCC National ID") {
         // Check for front and back images for GCC National ID
         if (!selectedIDFrontCroppedImage && !selectedIDBackImage) {
+          setLoading(false);
+
           newErrors.idFrontStep3 =
             "Please upload the front of " + formData.idTypeName + ".";
         }
         if (!selectedIDBackImage) {
+          setLoading(false);
+
           newErrors.idBackStep3 =
             "Please upload the back of " + formData.idTypeName + ".";
         }
       } else {
         // For other ID types (e.g., passports), check for the front image only
         if (!selectedIDFrontCroppedImage) {
+          setLoading(false);
+
           newErrors.passportFrontStep3 =
             "Please upload the front of " + formData.idTypeName + ".";
         }
         if (!selectedIDFrontCroppedImage) {
+          setLoading(false);
+
           newErrors.idFrontStep3 =
             "Please upload the front of " + formData.idTypeName + ".";
         }
@@ -906,14 +920,20 @@ const PersonalInformation = (userDetail) => {
       if (formData.customerType === "natural") {
         // Validation for Natural Persons
         if (!formData.firstName && !response?.LastName?.content) {
+          setLoading(false);
+
           newErrors.firstName = "First Name is required";
         }
 
         if (!formData.lastName && !response?.FirstName?.content) {
+          setLoading(false);
+
           newErrors.lastName = "Last Name is required";
         }
 
         if (!formData.profession || formData.profession === "") {
+          setLoading(false);
+
           newErrors.profession = "Profession is required";
         }
 
@@ -921,51 +941,75 @@ const PersonalInformation = (userDetail) => {
           (!formData.nationality && !response?.Nationality?.content) ||
           formData.nationality === ""
         ) {
+          setLoading(false);
+
           newErrors.nationality = "Nationality is required";
         }
 
         if (!formData.idType || formData.idType === "") {
+          setLoading(false);
+
           newErrors.idType = "ID Type is required";
         }
 
         if (!formData.idNumber && !response?.DocumentNumber?.content) {
+          setLoading(false);
+
           newErrors.idNumber = "ID Number is required.";
         }
 
         if (!formData.countryOfBirth || formData.countryOfBirth === "") {
+          setLoading(false);
+
           newErrors.countryOfBirth = "Country of Birth is required";
         }
 
         if (!formData.occupation || formData.occupation === "") {
+          setLoading(false);
+
           newErrors.occupation = "Occupation is required";
         }
 
         if (!formData.sourceOfWealth || formData.sourceOfWealth === "") {
+          setLoading(false);
+
           newErrors.sourceOfWealth = "Source of Wealth is required";
         }
 
         if (!formData.pep || formData.pep === "") {
+          setLoading(false);
+
           newErrors.pep = "PEP is required";
         }
 
         if (!formData.sourceOfFunds || formData.sourceOfFunds === "") {
+          setLoading(false);
+
           newErrors.sourceOfFunds = "Source of Funds is required";
         }
 
         if (!formData.residencyStatus || formData.residencyStatus === "") {
+          setLoading(false);
+
           newErrors.residencyStatus = "Residency Status is required";
         }
       } else if (formData.customerType === "legal") {
         // Validation for Legal Entities
         if (!formData.legalName || formData.legalName === "") {
+          setLoading(false);
+
           newErrors.legalName = "Legal Name is required";
         }
 
         if (!formData.businessActivity || formData.businessActivity === "") {
+          setLoading(false);
+
           newErrors.businessActivity = "Business Activity is required";
         }
 
         if (!formData.incorporationDate || formData.incorporationDate === "") {
+          setLoading(false);
+
           newErrors.incorporationDate = "Incorporation Date is required";
         }
 
@@ -973,17 +1017,25 @@ const PersonalInformation = (userDetail) => {
           !formData.countryIncorporation ||
           formData.countryIncorporation === ""
         ) {
+          setLoading(false);
+
           newErrors.countryIncorporation =
             "Country of Incorporation is required";
         }
         if (!formData.sourceOfFunds || formData.sourceOfFunds === "") {
+          setLoading(false);
+
           newErrors.sourceOfFunds = "Source of Funds is required";
         }
         if (!formData.licenseType || formData.licenseType === "") {
+          setLoading(false);
+
           newErrors.licenseType = "License Type is required";
         }
 
         if (!formData.licensenumber) {
+          setLoading(false);
+
           newErrors.licensenumber = "License Number is required";
         }
 
@@ -991,6 +1043,8 @@ const PersonalInformation = (userDetail) => {
           !formData.sourceOfFundsCountry ||
           formData.sourceOfFundsCountry === ""
         ) {
+          setLoading(false);
+
           newErrors.sourceOfFundsCountry =
             "Source of Funds Country is required";
         }
@@ -999,13 +1053,18 @@ const PersonalInformation = (userDetail) => {
           !formData.countriesOfOperation ||
           formData.countriesOfOperation === ""
         ) {
+          setLoading(false);
           newErrors.countriesOfOperation =
             "Countries of Operation are required";
         }
         if (!formData.residencyStatus || formData.residencyStatus === "") {
+          setLoading(false);
+
           newErrors.residencyStatus = "Residency Status is required";
         }
         if (!formData.licenseCategory || formData.licenseCategory === "") {
+          setLoading(false);
+
           newErrors.licenseCategory = "License Category is required";
         }
       }
@@ -1014,34 +1073,50 @@ const PersonalInformation = (userDetail) => {
       if (formData.entityType === "NATURAL PERSON") {
         // Perform validation for NATURAL PERSON
         if (!formData.fullname) {
+          setLoading(false);
+
           newErrors.fullname = "Full Name is required";
         }
 
         if (formData.sharerescountry === "") {
+          setLoading(false);
+
           newErrors.sharerescountry = "Country of Residence is required";
         }
 
         if (!formData.sharenationality) {
+          setLoading(false);
+
           newErrors.sharenationality = "Nationality is required";
         }
 
         if (formData.sharedateofbirth === "") {
+          setLoading(false);
+
           newErrors.sharedateofbirth = "Date of Birth is required";
         }
 
         if (formData.sharenaturalphonenumber === "") {
+          setLoading(false);
+
           newErrors.sharenaturalphonenumber = "Phone is required";
         }
 
         if (!formData.sharesourceoffunds) {
+          setLoading(false);
+
           newErrors.sharesourceoffunds = "Source of Funds is required";
         }
 
         if (!formData.shareoccupation) {
+          setLoading(false);
+
           newErrors.shareoccupation = "Occupation is required";
         }
 
         if (formData.sharepep === "") {
+          setLoading(false);
+
           newErrors.sharepep = "PEP is required";
         }
 
@@ -1050,41 +1125,60 @@ const PersonalInformation = (userDetail) => {
         // }
       } else if (formData.entityType === "LEGAL ENTITIES") {
         if (!formData.legalname) {
+          setLoading(false);
+
           newErrors.legalname = "Legal Name is required";
         }
 
         if (formData.sharedateofincorp === "") {
+          setLoading(false);
+
           newErrors.sharedateofincorp = "Date of Incorporation is required";
         }
 
         if (formData.sharecountrincorporation === "") {
+          setLoading(false);
+
           newErrors.sharecountrincorporation =
             "Country of Incorporation is required";
         }
         if (!formData.sharelicensetype) {
+          setLoading(false);
+
           newErrors.sharelicensetype = "License Type is required";
         }
         if (formData.sharelicensenumber === "") {
+          setLoading(false);
+
           newErrors.sharelicensenumber = "License Number is required";
         }
 
         if (formData.sharebusinessactivity === "") {
+          setLoading(false);
+
           newErrors.sharebusinessactivity = "Business Activity is required";
         }
 
         if (formData.shareoperationcountry === "") {
+          setLoading(false);
+
           newErrors.shareoperationcountry =
             "Countries of Operation is required";
         }
         if (!formData.sharesourceoffunds) {
+          setLoading(false);
+
           newErrors.sharesourceoffunds = "Source of Funds is required";
         }
 
         if (formData.sharecountrysourceoffunds === "") {
+          setLoading(false);
+
           newErrors.sharecountrysourceoffunds =
             "Countries of source of funds is required";
         }
         if (formData.sharelegalphonenumber === "") {
+          setLoading(false);
           newErrors.sharelegalphonenumber = "Phone is required";
         }
 
@@ -1093,6 +1187,7 @@ const PersonalInformation = (userDetail) => {
         // }
       } else if (formData.entityType === "TRUST") {
         if (!formData.trustname) {
+          setLoading(false);
           newErrors.trustname = "Trust Name is required";
         }
       }
@@ -1107,25 +1202,37 @@ const PersonalInformation = (userDetail) => {
 
     // Validate Director fields
     if (!formData.drfirstname) {
+      setLoading(false);
       newErrors.drfirstname = "Director's First Name is required";
     }
     if (!formData.drlastname) {
+      setLoading(false);
       newErrors.drlastname = "Director's Last Name is required";
     }
     if (!formData.drcountryofresidence) {
+      setLoading(false);
+
       newErrors.drcountryofresidence =
         "Director's Country of Residence is required";
     }
     if (!formData.drnationality) {
+      setLoading(false);
+
       newErrors.drnationality = "Director's Nationality is required";
     }
     if (!formData.drdateofbirth) {
+      setLoading(false);
+
       newErrors.drdateofbirth = "Director's Date of Birth is required";
     }
     if (!formData.drphone) {
+      setLoading(false);
+
       newErrors.drphone = "Director's Phone number is required";
     }
     if (!formData.drcity) {
+      setLoading(false);
+
       newErrors.drcity = "Director's City is required";
     }
 
@@ -1140,33 +1247,53 @@ const PersonalInformation = (userDetail) => {
 
     // Validate Bank Shareholder fields
     if (!formData.bankname) {
+      setLoading(false);
+
       newErrors.bankname = "Bank Name is required";
     }
     if (formData.bankacctype === "") {
+      setLoading(false);
+
       newErrors.bankacctype = "Account Type is required";
     }
     if (!formData.bankcurrency) {
+      setLoading(false);
+
       newErrors.bankcurrency = "Currency is required";
     }
     if (!formData.bankaccdetails) {
+      setLoading(false);
+
       newErrors.bankaccdetails = "Bank Account Detail is required";
     }
     if (formData.bankaccnumber === "") {
+      setLoading(false);
+
       newErrors.bankaccnumber = "Account Number is required";
     }
     if (!formData.bankiban) {
+      setLoading(false);
+
       newErrors.bankiban = "IBAN is required";
     }
     if (formData.bankswift === "") {
+      setLoading(false);
+
       newErrors.bankswift = "SWIFT/BIC is required";
     }
     if (!formData.bankmodesignatory) {
+      setLoading(false);
+
       newErrors.bankmodesignatory = "Mode of Signatory is required";
     }
     if (formData.bankinernetbanking === "") {
+      setLoading(false);
+
       newErrors.bankinernetbanking = "Internet Banking is required";
     }
-    if (formData.banksignatories === "") {
+    if (!formData.banksignatories || formData.banksignatories === "") {
+      setLoading(false);
+
       newErrors.banksignatories = "Bank Signature is required";
     }
 
@@ -1211,6 +1338,7 @@ const PersonalInformation = (userDetail) => {
     console.log("Current Step:", step);
     console.log("formData:", formData);
     console.log("formData.entityType:", formData.entityType);
+    setLoading(true);
 
     // Perform validation for the current step
     const isValid = validateFields();
@@ -1238,6 +1366,7 @@ const PersonalInformation = (userDetail) => {
     }
   };
   const handleDirectors = () => {
+    setLoading(true);
     // Perform validation for the current step
     const isValid = validateDirectorShareholderFields();
 
@@ -1249,6 +1378,7 @@ const PersonalInformation = (userDetail) => {
     console.log("Current Step:", step);
     console.log("formData:", formData);
     console.log("formData.entityType:", formData.entityType);
+    setLoading(true);
 
     // Perform validation for the current step
     const isValid = validateBankShareholderFields();
@@ -1396,11 +1526,11 @@ const PersonalInformation = (userDetail) => {
   };
 
   const handleCheckboxInputChange = (e) => {
-    const { name, type, value, checked } = e.target;
+    const { name, type, checked } = e.target;
 
     setFormData({
       ...formData,
-      [name]: type === "checkbox" ? checked : value, // Use checked for checkboxes
+      [name]: type === "checkbox" ? (checked ? 1 : 0) : e.target.value, // Convert true/false to 1/0 for checkboxes
     });
   };
 
@@ -1444,7 +1574,7 @@ const PersonalInformation = (userDetail) => {
       CS_ADDRESS: formData.registeredOfficeAddress,
       CS_CITY: formData.city,
       CS_TRN_NUMBER: formData.trn,
-      CS_ADDRESS_EXPIRY_DATE: formData.addressExpiryDate,
+      CS_ADDRESS_EXPIRY_DATE: dateFormat(formData.addressExpiryDate),
       CS_MANAGEMENT_COMPANY: formData.managementCompany,
       CS_BS_ACTICITY: formData.businessActivity,
       CS_OP_CNTRY: formData.countriesOfOperation,
@@ -2780,6 +2910,9 @@ const PersonalInformation = (userDetail) => {
                             name="isDualNationality"
                             checked={formData.isDualNationality}
                             onChange={handleCheckboxInputChange}
+                            style={{
+                              accentColor: colors.MAIN_COLOR,
+                            }}
                           />
                         </div>
                       </div>
@@ -3396,6 +3529,8 @@ const PersonalInformation = (userDetail) => {
                           display: "flex",
                           flexDirection: "row",
                           marginTop: "10px",
+                          alignSelf: "center",
+                          justifyContent: "center",
                         }}
                       >
                         {entityType.map((entity) => (
@@ -3414,8 +3549,16 @@ const PersonalInformation = (userDetail) => {
                                 formData.entityType === entity.EntityName._text
                               }
                               onChange={handleInputChange}
+                              style={{
+                                accentColor: colors.MAIN_COLOR, // Change the radio button color here
+                              }}
                             />
                             <label
+                              style={{
+                                fontSize: 10,
+                                minWidth: 30,
+                                fontWeight: "bold",
+                              }}
                               htmlFor={entity.EntityName._text
                                 .toLowerCase()
                                 .replace(/\s+/g, "")}
@@ -3762,172 +3905,97 @@ const PersonalInformation = (userDetail) => {
                                 ))}
                               </select>
 
-                              {/* <div style={{ display: "flex", gap: "20px" }}>
-                                <div
-                                  style={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    alignItems: "flex-start",
-                                  }}
-                                >
-                                  <label htmlFor="isDirector">
-                                    Is Director?
-                                  </label>
-                                  <input
-                                    type="checkbox"
-                                    id="isDirector"
-                                    name="isDirector"
-                                    checked={formData.isDirector}
-                                    onChange={handleCheckboxInputChange}
-                                    style={{ marginTop: "8px" }} // Optional spacing
-                                  />
-                                </div>
-
-                                <div
-                                  style={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    alignItems: "flex-start",
-                                  }}
-                                >
-                                  <label htmlFor="isUBO">Is UBO?</label>
-                                  <input
-                                    type="checkbox"
-                                    id="isUBO"
-                                    name="isUBO"
-                                    checked={formData.isUBO}
-                                    onChange={handleCheckboxInputChange}
-                                    style={{ marginTop: "8px" }} // Optional spacing
-                                  />
-                                </div>
-                              </div> */}
-                              <div
+                              <label htmlFor="idType">ID Type</label>
+                              <select
+                                id="idType"
+                                name="idType"
+                                value={formData.idType}
+                                onChange={handleInputChange}
+                                required
                                 style={{
-                                  display: "flex",
-                                  flexWrap: "wrap",
-                                  alignItems: "center",
-                                  marginBottom: "20px",
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
                                 }}
                               >
-                                {/* ID Type Dropdown */}
-                                <div
-                                  style={{
-                                    flex: "1 1 25%",
-                                    marginRight: "10px",
-                                  }}
-                                >
-                                  <label htmlFor="idType">ID Type</label>
-                                  <select
-                                    id="idType"
-                                    name="idType"
-                                    value={formData.idType}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
+                                <option value="">Select ID Type</option>
+                                {trIdentifiertypeINDList.map((idTypes) => (
+                                  <option
+                                    key={idTypes.ROW_ID._text}
+                                    value={idTypes.ROW_ID._text}
+                                    data-id-type={idTypes.IDType._text}
                                   >
-                                    <option value="">Select ID Type</option>
-                                    {trIdentifiertypeINDList.map((idTypes) => (
-                                      <option
-                                        key={idTypes.ROW_ID._text}
-                                        value={idTypes.ROW_ID._text}
-                                        data-id-type={idTypes.IDType._text}
-                                      >
-                                        {idTypes.IDType._text}
-                                      </option>
-                                    ))}
+                                    {idTypes.IDType._text}
+                                  </option>
+                                ))}
 
-                                    {/* Add more ID types as needed */}
-                                  </select>
-                                </div>
+                                {/* Add more ID types as needed */}
+                              </select>
 
-                                {/* Number Input Field */}
-                                <div
-                                  style={{
-                                    flex: "1 1 25%",
-                                    marginRight: "10px",
-                                  }}
-                                >
-                                  <label htmlFor="Number">Number</label>
-                                  <input
-                                    type="text"
-                                    id="Number"
-                                    name="Number"
-                                    placeholder="Enter Number"
-                                    value={formData.Number}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
-                                  />
-                                </div>
+                              <label htmlFor="Number">Number</label>
+                              <input
+                                type="text"
+                                id="Number"
+                                name="Number"
+                                placeholder="Enter Number"
+                                value={formData.Number}
+                                onChange={handleInputChange}
+                                required
+                                style={{
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
+                                }}
+                              />
 
-                                {/* ID Expiry Datepicker */}
-                                <div
-                                  style={{
-                                    flex: "1 1 25%",
-                                    marginRight: "10px",
-                                  }}
-                                >
-                                  <label htmlFor="idExpiryDate">
-                                    ID Expiry
-                                  </label>
-                                  <input
-                                    type="date"
-                                    id="idExpiryDate"
-                                    name="idExpiryDate"
-                                    value={formData.idExpiryDate}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
-                                  />
-                                </div>
+                              {/* ID Expiry Datepicker */}
 
-                                {/* ID Place of Issue Dropdown */}
-                                <div style={{ flex: "1 1 25%" }}>
-                                  <label htmlFor="idPlaceOfIssue">
-                                    ID Place of Issue
-                                  </label>
-                                  <select
-                                    id="idPlaceOfIssue"
-                                    name="idPlaceOfIssue"
-                                    value={formData.idPlaceOfIssue}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
+                              <label htmlFor="idExpiryDate">ID Expiry</label>
+                              <input
+                                type="date"
+                                id="idExpiryDate"
+                                name="idExpiryDate"
+                                value={formData.idExpiryDate}
+                                onChange={handleInputChange}
+                                required
+                                style={{
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
+                                }}
+                              />
+
+                              {/* ID Place of Issue Dropdown */}
+
+                              <label htmlFor="idPlaceOfIssue">
+                                ID Place of Issue
+                              </label>
+                              <select
+                                id="idPlaceOfIssue"
+                                name="idPlaceOfIssue"
+                                value={formData.idPlaceOfIssue}
+                                onChange={handleInputChange}
+                                required
+                                style={{
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
+                                }}
+                              >
+                                <option value="">Select Place of Issue</option>
+                                {countryList.map((countries) => (
+                                  <option
+                                    key={countries.CountryID._text}
+                                    value={countries.CUBF._text}
                                   >
-                                    <option value="">
-                                      Select Place of Issue
-                                    </option>
-                                    {countryList.map((countries) => (
-                                      <option
-                                        key={countries.CountryID._text}
-                                        value={countries.CUBF._text}
-                                      >
-                                        {countries.CountryName._text}
-                                      </option>
-                                    ))}
-                                  </select>
-                                </div>
-                              </div>
+                                    {countries.CountryName._text}
+                                  </option>
+                                ))}
+                              </select>
                             </>
                           )}
                         </>
@@ -3951,16 +4019,6 @@ const PersonalInformation = (userDetail) => {
                                   {errors.legalname}
                                 </p>
                               )}
-                              {/* <label htmlFor="alias">Alias</label>
-                              <input
-                                type="text"
-                                id="alias"
-                                name="alias"
-                                placeholder="Enter Alias"
-                                value={formData.alias}
-                                onChange={handleInputChange}
-                                required
-                              /> */}
                               <label htmlFor="sharedateofincorp">
                                 Date of Incorporation*:
                               </label>
@@ -4073,10 +4131,7 @@ const PersonalInformation = (userDetail) => {
                                 onChange={handleInputChange}
                                 required
                               />
-                              <label
-                                htmlFor="shareexpirydate"
-                                style={{ marginLeft: "20px" }}
-                              >
+                              <label htmlFor="shareexpirydate">
                                 Expiry Date
                               </label>
                               <input
@@ -4185,7 +4240,6 @@ const PersonalInformation = (userDetail) => {
                                 onChange={handleInputChange}
                                 required
                               />
-
                               <label htmlFor="sharecountrysourceoffunds">
                                 Countries of Source of Funds*:
                               </label>
@@ -4236,7 +4290,6 @@ const PersonalInformation = (userDetail) => {
                                 // disabled
                                 required
                               />
-
                               {errors.sharelegalphonenumber && (
                                 <p style={{ color: "red" }}>
                                   {errors.sharelegalphonenumber}
@@ -4253,11 +4306,10 @@ const PersonalInformation = (userDetail) => {
                                 value={formData.shareotherdetails}
                                 onChange={handleInputChange}
                               />
-
                               <label htmlFor="sharelegalpercentage">
-                                % Shareholding
+                                % Shareholding*:
                               </label>
-                              <inputd
+                              <input
                                 type="number"
                                 id="sharelegalpercentage"
                                 name="sharelegalpercentage"
@@ -4305,19 +4357,6 @@ const PersonalInformation = (userDetail) => {
                                 onChange={handleInputChange}
                                 required
                               />
-                              {/* {errors.ubofullname && (
-                          <p style={{ color: "red" }}>{errors.ubofullname}</p>
-                        )} */}
-                              {/* <label htmlFor="alias">Alias</label>
-                              <input
-                                type="text"
-                                id="alias"
-                                name="alias"
-                                placeholder="Enter Alias"
-                                value={formData.alias}
-                                onChange={handleInputChange}
-                                required
-                              /> */}
                               <label htmlFor="ubocountryOfResidence">
                                 Country of Residence*:
                               </label>
@@ -4582,131 +4621,99 @@ const PersonalInformation = (userDetail) => {
                                 ))}
                               </select>
 
-                              <div
+                              {/* ID Type Dropdown */}
+
+                              <label htmlFor="uboidType">ID Type</label>
+                              <select
+                                id="uboidType"
+                                name="uboidType"
+                                value={formData.uboidType}
+                                onChange={handleInputChange}
+                                required
                                 style={{
-                                  display: "flex",
-                                  flexWrap: "wrap",
-                                  alignItems: "center",
-                                  marginBottom: "20px",
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
                                 }}
                               >
-                                {/* ID Type Dropdown */}
-                                <div
-                                  style={{
-                                    flex: "1 1 25%",
-                                    marginRight: "10px",
-                                  }}
-                                >
-                                  <label htmlFor="uboidType">ID Type</label>
-                                  <select
-                                    id="uboidType"
-                                    name="uboidType"
-                                    value={formData.uboidType}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
+                                <option value="">Select ID Type</option>
+                                {trIdentifiertypeINDList.map((idTypes) => (
+                                  <option
+                                    key={idTypes.ROW_ID._text}
+                                    value={idTypes.ROW_ID._text}
+                                    data-id-type={idTypes.IDType._text}
                                   >
-                                    <option value="">Select ID Type</option>
-                                    {trIdentifiertypeINDList.map((idTypes) => (
-                                      <option
-                                        key={idTypes.ROW_ID._text}
-                                        value={idTypes.ROW_ID._text}
-                                        data-id-type={idTypes.IDType._text}
-                                      >
-                                        {idTypes.IDType._text}
-                                      </option>
-                                    ))}
-                                  </select>
-                                </div>
+                                    {idTypes.IDType._text}
+                                  </option>
+                                ))}
+                              </select>
 
-                                {/* Number Input Field */}
-                                <div
-                                  style={{
-                                    flex: "1 1 25%",
-                                    marginRight: "10px",
-                                  }}
-                                >
-                                  <label htmlFor="uboidNumber">Number</label>
-                                  <input
-                                    type="text"
-                                    id="uboidNumber"
-                                    name="uboidNumber"
-                                    placeholder="Enter ID Number"
-                                    value={formData.uboidNumber}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
-                                  />
-                                </div>
+                              {/* Number Input Field */}
 
-                                {/* ID Expiry Datepicker */}
-                                <div
-                                  style={{
-                                    flex: "1 1 25%",
-                                    marginRight: "10px",
-                                  }}
-                                >
-                                  <label htmlFor="uboidExpiryDate">
-                                    ID Expiry
-                                  </label>
-                                  <input
-                                    type="date"
-                                    id="uboidExpiryDate"
-                                    name="uboidExpiryDate"
-                                    value={formData.uboidExpiryDate}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
-                                  />
-                                </div>
+                              <label htmlFor="uboidNumber">Number</label>
+                              <input
+                                type="text"
+                                id="uboidNumber"
+                                name="uboidNumber"
+                                placeholder="Enter ID Number"
+                                value={formData.uboidNumber}
+                                onChange={handleInputChange}
+                                required
+                                style={{
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
+                                }}
+                              />
 
-                                {/* ID Place of Issue Dropdown */}
-                                <div style={{ flex: "1 1 25%" }}>
-                                  <label htmlFor="uboidPlaceOfIssue">
-                                    ID Place of Issue
-                                  </label>
-                                  <select
-                                    id="uboidPlaceOfIssue"
-                                    name="uboidPlaceOfIssue"
-                                    value={formData.uboidPlaceOfIssue}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }}
+                              {/* ID Expiry Datepicker */}
+
+                              <label htmlFor="uboidExpiryDate">ID Expiry</label>
+                              <input
+                                type="date"
+                                id="uboidExpiryDate"
+                                name="uboidExpiryDate"
+                                value={formData.uboidExpiryDate}
+                                onChange={handleInputChange}
+                                required
+                                style={{
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
+                                }}
+                              />
+
+                              {/* ID Place of Issue Dropdown */}
+                              <label htmlFor="uboidPlaceOfIssue">
+                                ID Place of Issue
+                              </label>
+                              <select
+                                id="uboidPlaceOfIssue"
+                                name="uboidPlaceOfIssue"
+                                value={formData.uboidPlaceOfIssue}
+                                onChange={handleInputChange}
+                                required
+                                style={{
+                                  width: "100%",
+                                  padding: "8px",
+                                  border: "1px solid #ccc",
+                                  borderRadius: "4px",
+                                }}
+                              >
+                                <option value="">Select Place of Issue</option>
+                                {countryList.map((countries) => (
+                                  <option
+                                    key={countries.CountryID._text}
+                                    value={countries.CUBF._text}
                                   >
-                                    <option value="">
-                                      Select Place of Issue
-                                    </option>
-                                    {countryList.map((countries) => (
-                                      <option
-                                        key={countries.CountryID._text}
-                                        value={countries.CUBF._text}
-                                      >
-                                        {countries.CountryName._text}
-                                      </option>
-                                    ))}
-                                  </select>
-                                </div>
-                              </div>
+                                    {countries.CountryName._text}
+                                  </option>
+                                ))}
+                              </select>
+
                               {/* <button
                           type="button"
                           className="save-customer-btn"
@@ -4901,16 +4908,6 @@ const PersonalInformation = (userDetail) => {
                       {errors.drfirstname && (
                         <p style={{ color: "red" }}>{errors.drfirstname}</p>
                       )}
-                      {/* <label htmlFor="alias">Alias</label>
-                      <input
-                        type="text"
-                        id="alias"
-                        name="alias"
-                        placeholder="Enter Alias"
-                        value={formData.alias}
-                        onChange={handleInputChange}
-                        required
-                      /> */}
                       <label htmlFor="drlastname">Last Name*:</label>
                       <input
                         type="text"
@@ -5109,7 +5106,10 @@ const PersonalInformation = (userDetail) => {
                             name="drisdirector"
                             checked={formData.drisdirector}
                             onChange={handleCheckboxInputChange}
-                            style={{ marginTop: "8px" }} // Optional spacing
+                            style={{
+                              marginTop: "8px",
+                              accentColor: colors.MAIN_COLOR,
+                            }} // Optional spacing
                           />
                         </div>
 
@@ -5129,7 +5129,10 @@ const PersonalInformation = (userDetail) => {
                             name="drisrepresent"
                             checked={formData.drisrepresent}
                             onChange={handleCheckboxInputChange}
-                            style={{ marginTop: "8px" }} // Optional spacing
+                            style={{
+                              marginTop: "8px",
+                              accentColor: colors.MAIN_COLOR,
+                            }} // Optional spacing
                           />
                         </div>
                       </div>
@@ -5162,112 +5165,95 @@ const PersonalInformation = (userDetail) => {
                         ))}
                       </select>
 
-                      <div
+                      {/* ID Type Dropdown */}
+                      <label htmlFor="dridtype">ID Type</label>
+                      <select
+                        id="dridtype"
+                        name="dridtype"
+                        value={formData.dridtype}
+                        onChange={handleInputChange}
+                        required
                         style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          alignItems: "center",
-                          marginBottom: "20px",
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #ccc",
+                          borderRadius: "4px",
                         }}
                       >
-                        {/* ID Type Dropdown */}
-                        <div style={{ flex: "1 1 25%", marginRight: "10px" }}>
-                          <label htmlFor="dridtype">ID Type</label>
-                          <select
-                            id="dridtype"
-                            name="dridtype"
-                            value={formData.dridtype}
-                            onChange={handleInputChange}
-                            required
-                            style={{
-                              width: "100%",
-                              padding: "8px",
-                              border: "1px solid #ccc",
-                              borderRadius: "4px",
-                            }}
+                        <option value="">Select ID Type</option>
+                        {trIdentifiertypeINDList.map((idTypes) => (
+                          <option
+                            key={idTypes.ROW_ID._text}
+                            value={idTypes.ROW_ID._text}
+                            data-id-type={idTypes.IDType._text}
                           >
-                            <option value="">Select ID Type</option>
-                            {trIdentifiertypeINDList.map((idTypes) => (
-                              <option
-                                key={idTypes.ROW_ID._text}
-                                value={idTypes.ROW_ID._text}
-                                data-id-type={idTypes.IDType._text}
-                              >
-                                {idTypes.IDType._text}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                            {idTypes.IDType._text}
+                          </option>
+                        ))}
+                      </select>
 
-                        {/* Number Input Field */}
-                        <div style={{ flex: "1 1 25%", marginRight: "10px" }}>
-                          <label htmlFor="dridnumber">Number</label>
-                          <input
-                            type="text"
-                            id="dridnumber"
-                            name="dridnumber"
-                            placeholder="Enter ID Number"
-                            value={formData.dridnumber}
-                            onChange={handleInputChange}
-                            required
-                            style={{
-                              width: "100%",
-                              padding: "8px",
-                              border: "1px solid #ccc",
-                              borderRadius: "4px",
-                            }}
-                          />
-                        </div>
+                      {/* Number Input Field */}
+                      <label htmlFor="dridnumber">Number</label>
+                      <input
+                        type="text"
+                        id="dridnumber"
+                        name="dridnumber"
+                        placeholder="Enter ID Number"
+                        value={formData.dridnumber}
+                        onChange={handleInputChange}
+                        required
+                        style={{
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #ccc",
+                          borderRadius: "4px",
+                        }}
+                      />
 
-                        {/* ID Expiry Datepicker */}
-                        <div style={{ flex: "1 1 25%", marginRight: "10px" }}>
-                          <label htmlFor="dridexpirydate">ID Expiry</label>
-                          <input
-                            type="date"
-                            id="dridexpirydate"
-                            name="dridexpirydate"
-                            value={formData.dridexpirydate}
-                            onChange={handleInputChange}
-                            required
-                            style={{
-                              width: "100%",
-                              padding: "8px",
-                              border: "1px solid #ccc",
-                              borderRadius: "4px",
-                            }}
-                          />
-                        </div>
+                      {/* ID Expiry Datepicker */}
+                      <label htmlFor="dridexpirydate">ID Expiry</label>
+                      <input
+                        type="date"
+                        id="dridexpirydate"
+                        name="dridexpirydate"
+                        value={formData.dridexpirydate}
+                        onChange={handleInputChange}
+                        required
+                        style={{
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #ccc",
+                          borderRadius: "4px",
+                        }}
+                      />
 
-                        {/* ID Place of Issue Dropdown */}
-                        <div style={{ flex: "1 1 25%" }}>
-                          <label htmlFor="dridplaceofissue">
-                            ID Place of Issue
-                          </label>
-                          <select
-                            id="dridplaceofissue"
-                            name="dridplaceofissue"
-                            value={formData.dridplaceofissue}
-                            onChange={handleInputChange}
-                            required
-                            style={{
-                              width: "100%",
-                              padding: "8px",
-                              border: "1px solid #ccc",
-                              borderRadius: "4px",
-                            }}
+                      {/* ID Place of Issue Dropdown */}
+                      <label htmlFor="dridplaceofissue">
+                        ID Place of Issue
+                      </label>
+                      <select
+                        id="dridplaceofissue"
+                        name="dridplaceofissue"
+                        value={formData.dridplaceofissue}
+                        onChange={handleInputChange}
+                        required
+                        style={{
+                          width: "100%",
+                          padding: "8px",
+                          border: "1px solid #ccc",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        <option value="">Select Place of Issue</option>
+                        {countryList.map((countries) => (
+                          <option
+                            key={countries.CountryID._text}
+                            value={countries.CUBF._text}
                           >
-                            <option value="">Select Place of Issue</option>
-                            {countryList.map((countries) => (
-                              <option
-                                key={countries.CountryID._text}
-                                value={countries.CUBF._text}
-                              >
-                                {countries.CountryName._text}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
+                            {countries.CountryName._text}
+                          </option>
+                        ))}
+                      </select>
                       <button
                         type="button"
                         className="save-customer-btn"
@@ -5304,16 +5290,6 @@ const PersonalInformation = (userDetail) => {
                       {errors.bankname && (
                         <p style={{ color: "red" }}>{errors.bankname}</p>
                       )}
-                      {/* <label htmlFor="alias">Alias</label>
-                      <input
-                        type="text"
-                        id="alias"
-                        name="alias"
-                        placeholder="Enter Alias"
-                        value={formData.alias} // Update this based on your response or formData
-                        onChange={handleInputChange}
-                        required
-                      /> */}
 
                       <label htmlFor="bankacctype">Account Type*:</label>
                       <select
