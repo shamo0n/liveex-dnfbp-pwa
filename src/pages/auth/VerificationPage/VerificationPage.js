@@ -226,51 +226,73 @@ const VerificationPage = () => {
   return (
     <div className="verification-container">
       {loading && <LoadingSpinner />}
-      <div className="verification-card">
-        <h2 className="verification-header">Verify Your Account</h2>
-        <p className="verification-subheader">
-          Please enter your email and phone number to verify.
-        </p>
-        <form className="verification-form" onSubmit={handleVerify}>
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              className="form-control"
-              value={userInput.email}
-              onChange={(e) =>
-                setUserInput({ ...userInput, email: e.target.value })
-              }
-              required
-              placeholder="Enter your email"
-            />
-          </div>
+      <div className="verification-content">
+        {/* Left side card (existing form) */}
+        <div className="verification-card">
+          <h4 className="verification-subheader">
+            Fast, Simple, and Secure Onboarding
+          </h4>
 
-          <div className="form-group">
-            <label htmlFor="phoneNumber">Phone Number</label>
-            <input
-              type="tel"
-              id="phoneNumber"
-              className="form-control"
-              value={userInput.phoneNumber}
-              onChange={(e) =>
-                setUserInput({ ...userInput, phoneNumber: e.target.value })
-              }
-              required
-              placeholder="Enter your phone number"
-            />
-          </div>
+          <form className="verification-form" onSubmit={handleVerify}>
+            <h2 className="verification-header">Verify Your Account</h2>
+            <p className="verification-subheader">
+              Please enter your email and phone number to verify.
+            </p>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                className="form-control"
+                value={userInput.email}
+                onChange={(e) =>
+                  setUserInput({ ...userInput, email: e.target.value })
+                }
+                required
+                placeholder="Enter your email"
+              />
+            </div>
 
-          {errorMessage && <p className="error-message">{errorMessage}</p>}
-          {successMessage && (
-            <p className="success-message">{successMessage}</p>
-          )}
+            <div className="form-group">
+              <label htmlFor="phoneNumber">Phone Number</label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                className="form-control"
+                value={userInput.phoneNumber}
+                onChange={(e) =>
+                  setUserInput({ ...userInput, phoneNumber: e.target.value })
+                }
+                required
+                placeholder="Enter your phone number"
+              />
+            </div>
 
-          <button type="submit" className="submit-button">
-            Submit
-          </button>
-        </form>
+            {errorMessage && <p className="error-message">{errorMessage}</p>}
+            {successMessage && (
+              <p className="success-message">{successMessage}</p>
+            )}
+
+            <button type="submit" className="submit-button">
+              <img
+                src={require("../../../assets/images/submitbtn.png")}
+                alt="Submit"
+                className="submit-button-img"
+              />
+            </button>
+          </form>
+        </div>
+
+        {/* Right side card (welcome card) */}
+        <div className="welcome-card">
+          <h2 className="welcome-text">Welcome to</h2>
+          <h1 className="app-name">DIGITAL ONBOARDING</h1>
+          <img
+            src={require("../../../assets/images/onboardimg.png")}
+            alt="Welcome Image"
+            className="welcome-image"
+          />
+        </div>
       </div>
       <Toaster position="top-center" />
     </div>

@@ -9,10 +9,30 @@
     width: 100%;
     padding: 10px;
     border-radius: 5px;
+    color:#F8F8FF ;
     border: 1px solid #ccc;
     margin-top: 5px;
 }
-
+input.form-control::placeholder {
+    color: #F8F8FF;
+    opacity: 1;
+  }
+  input.form-control::-webkit-input-placeholder {
+    color: #F8F8FF;
+  }
+  
+  input.form-control:-moz-placeholder {
+    color: #F8F8FF;  
+  }
+  
+  input.form-control::-moz-placeholder {
+    color: #F8F8FF;  
+  }
+  
+  input.form-control:-ms-input-placeholder {
+    color: #F8F8FF;  
+  }
+  
 .btn {
     margin-top: 10px;
 }

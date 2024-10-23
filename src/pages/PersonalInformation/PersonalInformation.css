@@ -1,8 +1,9 @@
 /* Root style for layout and background */
 html, body {
+
   height: 100%;
-  width: 100%; /* Make sure body takes the full viewport height */
-  background: linear-gradient(to bottom right, #f5e7e7 30%, #eca4a4 90%);
+  width: 100%; 
+  background-image: url('../../assets/images/background1.png'); 
   background-attachment: fixed; /* Fix the background in place */
   background-size: cover; /* Ensure the background covers the entire viewport */
   background-repeat: no-repeat; /* Prevent the background from repeating */

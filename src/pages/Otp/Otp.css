@@ -51,17 +51,4 @@ h2 {
   outline: none;
 }
 
-.submit-button {
-  background-color: rgb(223, 78, 78);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  font-size: 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
 
-.submit-button:hover {
-  background-color: rgb(193, 58, 58); /* Darker shade for hover effect */
-}

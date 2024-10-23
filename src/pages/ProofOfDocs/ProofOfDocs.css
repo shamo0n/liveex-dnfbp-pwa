@@ -5,13 +5,7 @@
 }
 
 .form-select,
-.form-control {
-    width: 100%;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    margin-top: 5px;
-}
+
 
 .btn {
     margin-top: 10px;
