@@ -3,187 +3,87 @@
   background-size: auto;
   background-position: center;
   background-repeat: no-repeat;
-  height: 100vh;
-  /* width: 100vw; */
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 20px;
 }
 
-
-/* Two Column Container */
 .verification-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1100px;
   gap: 20px;
-  flex-wrap: wrap; /* Ensure flexibility on smaller screens */
 }
 
-/* Verification Card Styling (Left Side) */
+/* Verification Card */
 .verification-card {
   background: linear-gradient(180deg, #DB8DC1 0%, #701E7D 100%);
   padding: 40px;
   border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  height: 622px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  max-width: 580px;
+  min-height: 622px;
   width: 100%;
-  max-width: 600px;
-  /* text-align: center; */
-  transition: all 0.3s ease;
-}
-
-.verification-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
-}
-
-.verification-header {
-  font-size: 48px;
-  font-weight: 700;
-  font-family: 'Andada Pro';
-  color: #F8F8FF;
-  margin-bottom: 15px;
-  letter-spacing: 1px;
-}
-
-.verification-subheader {
-  font-size: 24px;
-  color: #F8F8FF;
-  text-align: center;
-  margin-bottom: 30px;
-  line-height: 1.6;
-}
-
-.verification-form {
   display: flex;
   flex-direction: column;
-  height: 383.31px;
-  width: 521px;
+  align-items: center;
+  text-align: center;
 }
-
-/* Form Groups */
-.form-group {
-  width: 100%;
-  margin-bottom: 25px;
-  position: relative;
-}
-
-.form-group label {
-  font-weight: 600;
-  color:#F8F8FF ;
-  margin-bottom: 10px;
-  display: block;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.form-group input.form-control {
-  height: 31px;
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #F8F8FF;
-  border-radius: 6px;
-  font-size: 15px;
-  background: transparent;
-  outline: none;
-}
-
-input.form-control::placeholder {
-  color: #F8F8FF;
-  opacity: 1;
-}
-input.form-control::-webkit-input-placeholder {
+.verification-wrapper{
   color: #F8F8FF;
 }
+/* Hide embedded welcome text, image, and DIGITAL ONBOARDING name on desktop */
+.verification-card .welcome-text,
+.verification-card .welcome-image,
+.verification-card .app-name {
+  display: none; /* Hide by default */
+  color: #F8F8FF;
 
-input.form-control:-moz-placeholder {
-  color: #F8F8FF;  
-}
-
-input.form-control::-moz-placeholder {
-  color: #F8F8FF;  
-}
-
-input.form-control:-ms-input-placeholder {
-  color: #F8F8FF;  
-}
-
-.form-group input.form-control:focus {
-  border-color: #701E7D;
 }
 
 /* Button Styling */
 .submit-button {
-  background: none; /* Remove default button background */
-  border: none;     /* Remove default button border */
-  padding: 0;       /* Remove padding to fit the image */
-  cursor: pointer;  /* Change cursor to pointer */
-  transition: transform 0.3s ease; /* Smooth transition for hover effects */
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
 .submit-button-img {
-  width: 189.5px;      /* Adjust the width to fit your layout */
-  height: 55.31px;     /* Ensure the image scales properly */
-  transition: transform 0.3s ease; /* Smooth transition for image effect */
+  width: 180px;
+  height: 50px;
+  transition: transform 0.3s ease;
 }
 
-/* Hover Effects */
 .submit-button:hover .submit-button-img {
-  transform: scale(1.05); /* Scale the image slightly on hover */
-  opacity: 0.9;           /* Slightly reduce the opacity on hover for a subtle effect */
+  transform: scale(1.05);
+  opacity: 0.9;
 }
 
-/* Active State */
 .submit-button:active .submit-button-img {
-  transform: scale(1); /* Return to original size when clicked */
+  transform: scale(1);
 }
-
 
 .submit-button:disabled {
   background: #ccc;
   cursor: not-allowed;
 }
-
-/* Error and Success Messages */
-.error-message,
-.success-message {
-  font-size: 15px;
-  font-weight: 500;
-  margin-top: 15px;
-  text-align: left;
+.form-control::placeholder {
+  color: #F8F8FF !important; /* Ensures color is applied */
+  opacity: 1;
 }
-
-.error-message {
-  color: red;
-}
-
-.success-message {
-  color: green;
-}
-
-/* Welcome Card Styling (Right Side) */
-.welcome-card {
+/* Welcome Card */
+.welcome-card.desktop-visible {
   background-color: transparent;
-  padding: 40px;
-  /* border-radius: 20px; */
-  /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); */
   width: 100%;
-  max-width: 420px;
+  max-width: 380px;
   text-align: center;
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.welcome-card:hover {
-  /* transform: translateY(-5px); */
-  /* box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3); */
+  padding: 20px;
 }
 
 .welcome-image {
@@ -192,63 +92,159 @@ input.form-control:-ms-input-placeholder {
   margin-bottom: 20px;
 }
 
-.welcome-text {
-  width: 150px;
-  font-size: 40px;
-  font-weight: 700;
-  font-family: 'Almendra';
-  line-height: 36px;
-  text-align: center;
-  color: #67406E;
-  margin-bottom: 10px;
+.app-name {
+  font-size: clamp(24px, 5vw, 48px); /* Adjusts font size based on screen size */
+  font-weight: 400;
+  color: #701E7D;
+  margin-bottom: 20px;
+  white-space: nowrap; /* Prevents wrapping */
+  overflow: visible; /* Ensures text is fully visible */
 }
 
-.app-name {
-  font-size: 52px;
-  font-weight: 400;
-  font-family: 'Almendra';
-  line-height: 50px;
-  text-align: center;
-  color: #701E7D;
-  white-space: nowrap;  /* Prevent text from wrapping to the next line */
-  overflow: hidden;     /* Prevent overflow in case the container is too small */
-  text-overflow: ellipsis;
+
+
+/* Form Styling */
+.verification-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+
+}
+.form-group {
+text-align: justify;
+color: #F8F8FF;
+}
+.form-group input.form-control {
+  padding: 12px;
+  font-size: 16px;
+  background: transparent;
+  color: #F8F8FF;
 }
 
 /* Responsive Styling */
 @media (max-width: 768px) {
-  .verification-container {
-    padding: 10px;
-  }
-
+  /* Stack cards vertically on mobile */
   .verification-content {
     flex-direction: column;
     align-items: center;
+    width: 100%;
   }
 
-  .verification-card,
-  .welcome-card {
+  .verification-card {
+    padding: 20px;
     max-width: 100%;
-    margin-bottom: 20px;
   }
 
-  .verification-header {
+  /* Show welcome text, image, and DIGITAL ONBOARDING name inside left card on mobile */
+  .verification-card .welcome-text,
+  .verification-card .welcome-image,
+  .verification-card .app-name {
+    display: block; /* Show on mobile */
+    margin-bottom: 15px;
+    color: #F8F8FF;
+  }
+
+  .welcome-card.mobile-visible {
+    display: flex;                
+    flex-direction: column;       
+    align-items: center;         
+    justify-content: center;      
+    margin-bottom: 15px;
+}
+
+
+  .welcome-card.desktop-visible {
+    display: none;
+  }
+
+  /* Adjust Welcome Text and Image Sizes */
+  .welcome-text {
     font-size: 22px;
+  }
+
+  .app-name {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .welcome-image {
+    max-width: 140px;
+    margin-bottom: 10px;
+  }
+
+  /* Adjust Form Sizes */
+  .verification-header {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #F8F8FF;
   }
 
   .verification-subheader {
     font-size: 14px;
+    margin-bottom: 25px;
+    color: #F8F8FF;
+
   }
 
-  .submit-button {
-    font-size: 16px;
+  .form-group input.form-control {
+    padding: 12px;
+    font-size: 14px;
+    background: transparent;
+    color: #F8F8FF;
+  }
+
+  .submit-button-img {
+    width: 150px;
+  }
+
+  /* Add spacing between form groups */
+  .form-group {
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+  .form-control::placeholder {
+    color: #F8F8FF !important; /* Ensures color is applied */
+    opacity: 1;
+  }
+}
+
+/* iPhone SE Specific Adjustments */
+@media (max-width: 375px) {
+  .verification-container {
+    padding: 5px;
+  }
+
+  .verification-card {
+    padding: 15px;
+  }
+
+  .submit-button-img {
+    width: 130px;
+    height: 45px;
   }
 
   .welcome-text {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .app-name {
-    font-size: 26px;
+    font-size: 22px;
+  }
+
+  .welcome-image {
+    max-width: 100px;
+  }
+
+  .verification-header {
+    font-size: 16px;
+  }
+
+  .verification-subheader {
+    font-size: 12px;
+  }
+  .form-control::placeholder {
+    color: #F8F8FF !important; /* Ensures color is applied */
+    opacity: 1;
   }
 }

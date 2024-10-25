@@ -262,6 +262,7 @@ label {
   display: block; /* Ensure labels are on their own line */
   margin-bottom: 5px; /* Add spacing between label and input */
   font-size: 14px; /* Smaller font size for mobile readability */
+  color: #F8F8FF;
 }
   .next-button,
   .prev-button,

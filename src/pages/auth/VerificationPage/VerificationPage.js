@@ -229,15 +229,29 @@ const VerificationPage = () => {
       <div className="verification-content">
         {/* Left side card (existing form) */}
         <div className="verification-card">
-          <h4 className="verification-subheader">
-            Fast, Simple, and Secure Onboarding
-          </h4>
+          {/* Embedded Welcome Content for mobile */}
+          <div className="welcome-card mobile-visible">
+            <h2 className="welcome-text">Welcome to</h2>
+            <h1 className="app-name">DIGITAL ONBOARDING</h1>
+            <img
+              src={require("../../../assets/images/onboardimg.png")}
+              alt="Welcome Image"
+              className="welcome-image"
+            />
+          </div>
 
+          {/* Verification Form */}
           <form className="verification-form" onSubmit={handleVerify}>
-            <h2 className="verification-header">Verify Your Account</h2>
-            <p className="verification-subheader">
-              Please enter your email and phone number to verify.
-            </p>
+            <div className="verification-wrapper">
+              <p className="verification-subheader">
+                Fast, Simple, and Secure Onboarding
+              </p>
+              <h2 className="verification-header">Verify Your Account</h2>
+              <p className="verification-subheader">
+                Please enter your email and phone number to verify.
+              </p>
+            </div>
+
             <div className="form-group">
               <label htmlFor="email">Email</label>
               <input
@@ -273,7 +287,11 @@ const VerificationPage = () => {
               <p className="success-message">{successMessage}</p>
             )}
 
-            <button type="submit" className="submit-button">
+            <button
+              type="submit"
+              className="submit-button"
+              aria-label="Submit form to verify account"
+            >
               <img
                 src={require("../../../assets/images/submitbtn.png")}
                 alt="Submit"
@@ -283,8 +301,8 @@ const VerificationPage = () => {
           </form>
         </div>
 
-        {/* Right side card (welcome card) */}
-        <div className="welcome-card">
+        {/* Right side card (welcome card) - Only visible on desktop */}
+        <div className="welcome-card desktop-visible">
           <h2 className="welcome-text">Welcome to</h2>
           <h1 className="app-name">DIGITAL ONBOARDING</h1>
           <img
