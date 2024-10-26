@@ -25,9 +25,9 @@
   padding: 40px;
   border-radius: 20px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-  max-width: 580px;
+  /* max-width: 580px; */
   min-height: 622px;
-  width: 100%;
+  width: 45%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -80,8 +80,8 @@
 /* Welcome Card */
 .welcome-card.desktop-visible {
   background-color: transparent;
-  width: 100%;
-  max-width: 380px;
+  width: 45%;
+  /* max-width: 380px; */
   text-align: center;
   padding: 20px;
 }
@@ -93,12 +93,15 @@
 }
 
 .app-name {
-  font-size: clamp(24px, 5vw, 48px); /* Adjusts font size based on screen size */
+  font-size: clamp(24px, 5vw, 48px); 
   font-weight: 400;
+  font-family: 'Concert One';
+  line-height: 34px;
+  text-align: center;
   color: #701E7D;
   margin-bottom: 20px;
-  white-space: nowrap; /* Prevents wrapping */
-  overflow: visible; /* Ensures text is fully visible */
+  white-space: nowrap; 
+  overflow: visible; 
 }
 
 
@@ -120,6 +123,11 @@ color: #F8F8FF;
   font-size: 16px;
   background: transparent;
   color: #F8F8FF;
+}
+@media (min-width: 769px) {
+  .verification-form {
+    gap: 30px; /* Adjust the gap size as needed */
+  }
 }
 
 /* Responsive Styling */

@@ -5,9 +5,8 @@
     justify-content: center;
     height: 100vh;
     text-align: center;
-    background-color: #f8d7da; /* Light red background for error */
+    background-color: transparent; /* Light red background for error */
     color: #721c24; /* Dark red text */
-    border: 1px solid #f5c6cb; /* Border matching the background color */
     padding: 20px;
     border-radius: 5px; /* Slightly rounded corners */
   }
