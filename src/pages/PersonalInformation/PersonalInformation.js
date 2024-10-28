@@ -2508,9 +2508,17 @@ const PersonalInformation = (userDetail) => {
         <div className="steps-container">
           <div className="progress-indicator">
             <div className={`step-circle ${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`step-line ${step >= 2 ? "active" : ""}`}></div>
+
             <div className={`step-circle ${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`step-line ${step >= 3 ? "active" : ""}`}></div>
+
             <div className={`step-circle ${step >= 3 ? "active" : ""}`}>3</div>
+            <div className={`step-line ${step >= 4 ? "active" : ""}`}></div>
+
             <div className={`step-circle ${step >= 4 ? "active" : ""}`}>4</div>
+            <div className={`step-line ${step >= 5 ? "active" : ""}`}></div>
+
             <div className={`step-circle ${step >= 5 ? "active" : ""}`}>5</div>
           </div>
 

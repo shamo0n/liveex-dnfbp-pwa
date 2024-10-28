@@ -62,12 +62,25 @@ html, body {
 .steps-container {
   margin-bottom: 20px;
 }
+/* Step Line Styling */
+.step-line {
+  width: 100px; /* Adjust length of line as needed */
+  height: 4px;
+  background-color: #ddd;
+  transition: background-color 0.3s ease;
+  margin: 0 -10px; /* Adjust for spacing between steps */
+}
 
+.step-line.active {
+  background-color: #DF4E4E; /* Active color */
+}
 /* Progress Indicator */
 .progress-indicator {
   display: flex;
   justify-content: space-between;
   margin-bottom: 20px;
+  align-items: center;
+  gap: 20px;
 }
 
 .step-circle {
@@ -160,6 +173,7 @@ html, body {
   font-size: 16px;
   border-radius: 6px;
   cursor: pointer;
+  margin: inherit;
 }
 
 /* Add hover effects for buttons */
