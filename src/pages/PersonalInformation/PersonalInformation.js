@@ -2490,7 +2490,7 @@ const PersonalInformation = (userDetail) => {
     }
   };
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="Main-wrapper" style={{ padding: "20px" }}>
       <div className="company-info-container">
         {loading && <LoadingSpinner />}
         <div className="company-header">
@@ -2504,6 +2504,13 @@ const PersonalInformation = (userDetail) => {
           <h2 className="company-name">
             {details?.companyName || "Company Name"}
           </h2>
+        </div>
+        <div className="getingstarted-header">
+          <h2 className="getingstarted-name">Get Started</h2>
+          <p className="getingstarted-text">
+            Onboard Now In Five Easy Steps Fill Required Information step by
+            step and submit.
+          </p>
         </div>
         <div className="steps-container">
           <div className="progress-indicator">
@@ -2524,20 +2531,55 @@ const PersonalInformation = (userDetail) => {
 
           {step === 1 && (
             <div className="step">
-              <h3>Select Customer Type</h3>
+              <h3>Customer Type?</h3>
               {/* Customer Type Selection */}
-              <label htmlFor="customerType">Customer Type*:</label>
-              <select
-                id="customerType"
-                name="customerType"
-                value={formData.customerType}
-                onChange={handleInputChange}
-                required
-              >
-                <option value="">Select Customer Type</option>
-                <option value="natural">Natural Person</option>
-                <option value="legal">Legal Entities</option>
-              </select>
+              <label htmlFor="customerType">
+                Please Select the Customer type which you want.
+              </label>
+              <div className="customer-type-toggle">
+                <input
+                  type="radio"
+                  id="natural"
+                  name="customerType"
+                  value="natural"
+                  checked={formData.customerType === "natural"}
+                  onChange={handleInputChange}
+                  className="radio-input"
+                />
+                <label htmlFor="natural" className="toggle-option">
+                  <img
+                    src={
+                      formData.customerType === "natural"
+                        ? require("../../assets/images/selectednatural.png")
+                        : require("../../assets/images/unselectednatural.png")
+                    }
+                    alt="Natural Person"
+                    className="toggle-image"
+                  />
+                </label>
+
+                <input
+                  type="radio"
+                  id="legal"
+                  name="customerType"
+                  value="legal"
+                  checked={formData.customerType === "legal"}
+                  onChange={handleInputChange}
+                  className="radio-input"
+                />
+                <label htmlFor="legal" className="toggle-option">
+                  <img
+                    src={
+                      formData.customerType === "legal"
+                        ? require("../../assets/images/selectedlegal.png")
+                        : require("../../assets/images/unselectedlegal.png")
+                    }
+                    alt="Legal Entities"
+                    className="toggle-image"
+                  />
+                </label>
+              </div>
+
               {errors.customerType && (
                 <p style={{ color: "red" }}>{errors.customerType}</p>
               )}
@@ -2545,8 +2587,10 @@ const PersonalInformation = (userDetail) => {
           )}
           {step === 2 && (
             <div className="step">
-              <h3>Select ID Type</h3>
-              <label htmlFor="idType">ID Type*:</label>
+              <h3>ID Type ?</h3>
+              <label htmlFor="idType">
+                Please Select the ID type which you want.
+              </label>
               {formData.customerType === "natural" ? (
                 <select
                   id="idType"
@@ -2596,7 +2640,7 @@ const PersonalInformation = (userDetail) => {
               <>
                 {formData.customerType === "natural" ? (
                   <div className="row justify-content-center">
-                    <h3>Select {formData.idTypeName}</h3>
+                    <h3>{formData.idTypeName}</h3>
                     {formData.idTypeName !== "Passport" ? (
                       <>
                         <div className="col-md-4">
@@ -2614,8 +2658,16 @@ const PersonalInformation = (userDetail) => {
                                   disabled={!!selectedIDFrontCroppedImage}
                                 />
                                 <div className="upload-content">
-                                  <StyledFaIdCard />
-                                  <h5 className="my-3">Front</h5>
+                                  <img
+                                    src={
+                                      selectedIDFrontCroppedImage
+                                        ? require("../../assets/images/selectedidfront.png")
+                                        : require("../../assets/images/unselectedidfront.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                  {/* <h5 className="my-3">Front</h5> */}
                                 </div>
                               </UploadLabel>
                             </UploadContainer>
@@ -2626,7 +2678,7 @@ const PersonalInformation = (userDetail) => {
                                 className="id-preview"
                               />
                             )}
-                            {errors.idFrontStep3 && (
+                            {!selectedIDFrontCroppedImage && (
                               <p style={{ color: "red" }}>
                                 {errors.idFrontStep3}
                               </p>
@@ -2654,8 +2706,16 @@ const PersonalInformation = (userDetail) => {
                                   disabled={!!selectedIDBackImage}
                                 />
                                 <div className="upload-content">
-                                  <StyledFaIdCard />
-                                  <h5 className="my-3">Back</h5>
+                                  <img
+                                    src={
+                                      selectedIDBackImage
+                                        ? require("../../assets/images/selectedidback.png")
+                                        : require("../../assets/images/unselectedidback.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                  {/* <h5 className="my-3">Back</h5> */}
                                 </div>
                               </UploadLabel>
                             </UploadContainer>
@@ -2666,7 +2726,7 @@ const PersonalInformation = (userDetail) => {
                                 className="id-preview"
                               />
                             )}
-                            {errors.idBackStep3 && (
+                            {!selectedIDBackImage && (
                               <p style={{ color: "red" }}>
                                 {errors.idBackStep3}
                               </p>
@@ -2694,8 +2754,15 @@ const PersonalInformation = (userDetail) => {
                                   disabled={!!selectedIDFrontCroppedImage}
                                 />
                                 <div className="upload-content">
-                                  <StyledFaIdCard />
-                                  <h5 className="my-3">Front</h5>
+                                  <img
+                                    src={
+                                      selectedIDBackImage
+                                        ? require("../../assets/images/selectedfront.png")
+                                        : require("../../assets/images/unselectedfront.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
                                 </div>
                               </UploadLabel>
                             </UploadContainer>
@@ -2706,7 +2773,7 @@ const PersonalInformation = (userDetail) => {
                                 className="id-preview"
                               />
                             )}
-                            {errors.idFrontStep3 && (
+                            {!selectedIDFrontCroppedImage && (
                               <p style={{ color: "red" }}>
                                 {errors.idFrontStep3}
                               </p>
@@ -2718,7 +2785,7 @@ const PersonalInformation = (userDetail) => {
                   </div>
                 ) : (
                   <div className="row justify-content-center">
-                    <h3>Select {formData.idTypeName}</h3>
+                    <h3>{formData.idTypeName}</h3>
                     <div className="col-md-4">
                       <div className="card-body text-center">
                         <UploadContainer>
@@ -2737,15 +2804,21 @@ const PersonalInformation = (userDetail) => {
                               disabled={!!selectedIDFrontCroppedImage}
                             />
                             <div className="upload-content">
-                              <StyledFaIdCard />
-                              <h5 className="my-3">Upload PDF</h5>
+                              <img
+                                src={
+                                  selectedIDFrontCroppedImage
+                                    ? require("../../assets/images/selectedpdf.png")
+                                    : require("../../assets/images/unselectedpdf.png")
+                                }
+                                alt="ID Front Icon"
+                                className="icon-image"
+                              />
+                              {/* <h5 className="my-3">Upload PDF</h5> */}
                             </div>
                           </UploadLabel>
                         </UploadContainer>
                         {selectedIDFrontCroppedImage && (
-                          <p className="id-preview">
-                            {formData.idTypeName} uploaded.
-                          </p> // Adjusted to show a message instead of an image
+                          <p className="">{formData.idTypeName} uploaded.</p> // Adjusted to show a message instead of an image
                         )}
                         {/* {selectedIDFrontCroppedImage && (
                           <img
@@ -2779,736 +2852,821 @@ const PersonalInformation = (userDetail) => {
                   {isCustomerInfoCollapsed ? "▼" : "▲"}
                 </span>
               </h3>
-              {!isCustomerInfoCollapsed && (
-                <>
-                  <label htmlFor="coreSysId">Core System ID*:</label>
-                  <input
-                    type="text"
-                    id="coreSysId"
-                    name="csCoreSysID"
-                    placeholder="Core System ID"
-                    value={coreSYSID}
-                    disabled
-                    required
-                  />
-                  {formData.customerType === "natural" && (
-                    <>
-                      <label htmlFor="firstName">First Name*:</label>
-                      <input
-                        type="text"
-                        id="firstName"
-                        name="firstName"
-                        placeholder="Enter First Name"
-                        value={
-                          formData.firstName || // Give priority to user-entered data
-                          response?.LastName?.content || // Fallback to response data if no user input
-                          ""
-                        }
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {!formData.firstName && !response?.LastName?.content && (
-                        <p style={{ color: "red" }}>{errors.firstName}</p>
-                      )}
-
-                      <label htmlFor="lastName">Last Name*:</label>
-                      <input
-                        type="text"
-                        id="lastName"
-                        name="lastName"
-                        placeholder="Enter Last Name"
-                        value={
-                          formData.lastName || // Give priority to user-entered data
-                          response?.FirstName?.content || // Fallback to response data if no user input
-                          ""
-                        }
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {!formData.lastName &&
-                        errors.lastName &&
-                        !response?.FirstName?.content && (
-                          <p style={{ color: "red" }}>{errors.lastName}</p>
-                        )}
-
-                      <label htmlFor="dateOfBirth">Date of Birth:</label>
-                      <input
-                        type="date"
-                        id="dateOfBirth"
-                        name="dateOfBirth"
-                        value={
-                          formData.dateOfBirth || // Prioritize user input
-                          (response?.DateOfBirth?.content
-                            ? formatDate(response?.DateOfBirth?.content)
-                            : "") // Fallback to response data if user input is not available
-                        }
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.dateOfBirth &&
-                        !response?.DateOfBirth?.content && (
-                          <p style={{ color: "red" }}>{errors.dateOfBirth}</p>
-                        )}
-
-                      <label htmlFor="profession">Profession*:</label>
-                      <select
-                        id="profession"
-                        name="profession"
-                        value={formData.profession}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Profession</option>
-                        {professionList.map((profession) => (
-                          <option
-                            key={profession.CustTypeID_Child_SUB._text}
-                            value={profession.CustTypeID_Child_SUB._text}
-                          >
-                            {profession.CustTypeName_Child_SUB._text}
-                          </option>
-                        ))}
-                      </select>
-                      {!formData.profession && (
-                        <p style={{ color: "red" }}>{errors.profession}</p>
-                      )}
-
-                      <label htmlFor="nationality">Nationality*:</label>
-                      <select
-                        id="nationality"
-                        name="nationality"
-                        value={
-                          formData.nationality || // Prioritize user-entered data
-                          (response?.Nationality?.content
-                            ? formatDate(response?.Nationality?.content)
-                            : "") // Fallback to response data if no user input
-                        }
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Nationality</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.nationality &&
-                        !formData.nationality && // Ensure there's no user-entered value
-                        !response?.Nationality?.content && ( // Ensure no response data is available
-                          <p style={{ color: "red" }}>{errors.nationality}</p>
-                        )}
-
-                      <div style={{ display: "flex", gap: "20px" }}>
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "flex-start",
-                          }}
-                        >
-                          <label htmlFor="isDualNationality">
-                            Is Dual Nationality?
-                          </label>
-                          <input
-                            type="checkbox"
-                            id="isDualNationality"
-                            name="isDualNationality"
-                            checked={formData.isDualNationality}
-                            onChange={handleCheckboxInputChange}
-                            style={{
-                              accentColor: colors.MAIN_COLOR,
-                            }}
-                          />
+              <div className="form-container">
+                {!isCustomerInfoCollapsed && (
+                  <>
+                    <label htmlFor="coreSysId">Core System ID*:</label>
+                    <input
+                      type="text"
+                      id="coreSysId"
+                      name="csCoreSysID"
+                      placeholder="Core System ID"
+                      value={coreSYSID}
+                      disabled
+                      required
+                    />
+                    {formData.customerType === "natural" && (
+                      <>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="firstName">First Name*:</label>
+                            <input
+                              type="text"
+                              id="firstName"
+                              name="firstName"
+                              placeholder="Enter First Name"
+                              value={
+                                formData.firstName || // Give priority to user-entered data
+                                response?.LastName?.content || // Fallback to response data if no user input
+                                ""
+                              }
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {!formData.firstName &&
+                              !response?.LastName?.content && (
+                                <p style={{ color: "red" }}>
+                                  {errors.firstName}
+                                </p>
+                              )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="lastName">Last Name*:</label>
+                            <input
+                              type="text"
+                              id="lastName"
+                              name="lastName"
+                              placeholder="Enter Last Name"
+                              value={
+                                formData.lastName || // Give priority to user-entered data
+                                response?.FirstName?.content || // Fallback to response data if no user input
+                                ""
+                              }
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {!formData.lastName &&
+                              errors.lastName &&
+                              !response?.FirstName?.content && (
+                                <p style={{ color: "red" }}>
+                                  {errors.lastName}
+                                </p>
+                              )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="dateOfBirth">Date of Birth:</label>
+                            <input
+                              type="date"
+                              id="dateOfBirth"
+                              name="dateOfBirth"
+                              value={
+                                formData.dateOfBirth || // Prioritize user input
+                                (response?.DateOfBirth?.content
+                                  ? formatDate(response?.DateOfBirth?.content)
+                                  : "") // Fallback to response data if user input is not available
+                              }
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {errors.dateOfBirth &&
+                              !response?.DateOfBirth?.content && (
+                                <p style={{ color: "red" }}>
+                                  {errors.dateOfBirth}
+                                </p>
+                              )}
+                          </div>
                         </div>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="profession">Profession*:</label>
+                            <select
+                              id="profession"
+                              name="profession"
+                              value={formData.profession}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Profession</option>
+                              {professionList.map((profession) => (
+                                <option
+                                  key={profession.CustTypeID_Child_SUB._text}
+                                  value={profession.CustTypeID_Child_SUB._text}
+                                >
+                                  {profession.CustTypeName_Child_SUB._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.profession && (
+                              <p style={{ color: "red" }}>
+                                {errors.profession}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="nationality">Nationality*:</label>
+                            <select
+                              id="nationality"
+                              name="nationality"
+                              value={
+                                formData.nationality || // Prioritize user-entered data
+                                (response?.Nationality?.content
+                                  ? formatDate(response?.Nationality?.content)
+                                  : "") // Fallback to response data if no user input
+                              }
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Nationality</option>
+                              {countryList.map((countries) => (
+                                <option
+                                  key={countries.CountryID._text}
+                                  value={countries.CUBF._text}
+                                >
+                                  {countries.CountryName._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.nationality && // Ensure there's no user-entered value
+                              !response?.Nationality?.content && ( // Ensure no response data is available
+                                <p style={{ color: "red" }}>
+                                  {errors.nationality}
+                                </p>
+                              )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="idType">ID Type*:</label>
+                            <select
+                              id="idType"
+                              name="idType"
+                              value={formData.idType}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select ID Type</option>
+                              {trIdentifiertypeINDList.map((idTypes) => (
+                                <option
+                                  key={idTypes.ROW_ID._text}
+                                  value={idTypes.ROW_ID._text}
+                                  data-id-type={idTypes.IDType._text}
+                                >
+                                  {idTypes.IDType._text}
+                                </option>
+                              ))}
+                            </select>
+                            {errors.idType && (
+                              <p style={{ color: "red" }}>{errors.idType}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="form-field">
+                          <div style={{ display: "flex", gap: "20px" }}>
+                            <div
+                              style={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "flex-start",
+                              }}
+                            >
+                              <label htmlFor="isDualNationality">
+                                Is Dual Nationality?
+                              </label>
+                              <input
+                                type="checkbox"
+                                id="isDualNationality"
+                                name="isDualNationality"
+                                checked={formData.isDualNationality}
+                                onChange={handleCheckboxInputChange}
+                                style={{
+                                  accentColor: colors.MAIN_COLOR,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        {formData.isDualNationality && (
+                          <>
+                            <label htmlFor="dualnationality">
+                              Dual Nationality
+                            </label>
+                            <select
+                              id="dualnationality"
+                              name="dualnationality"
+                              value={formData.dualnationality}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Dual Nationality</option>
+                              {countryList.map((countries) => (
+                                <option
+                                  key={countries.CountryID._text}
+                                  value={countries.CUBF._text}
+                                >
+                                  {countries.CountryName._text}
+                                </option>
+                              ))}
+                            </select>
+                          </>
+                        )}
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="idNumber">ID Number*:</label>
+                            <input
+                              type="text"
+                              id="idNumber"
+                              name="idNumber"
+                              placeholder="Enter ID Number"
+                              value={
+                                formData.idNumber || // Prioritize user-entered data first
+                                response?.DocumentNumber?.content || // Use response data if available
+                                "" // Fallback to an empty string if neither is present
+                              }
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {!formData.idNumber &&
+                              !response?.DocumentNumber?.content &&
+                              errors.idNumber && (
+                                <p style={{ color: "red" }}>
+                                  {errors.idNumber}
+                                </p>
+                              )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="address">Address</label>
+                            <input
+                              type="text"
+                              id="address"
+                              name="address"
+                              placeholder="Enter Address"
+                              value={formData.address || ""}
+                              onChange={handleInputChange}
+                              required
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="countryOfBirth">
+                              Country of Birth*:
+                            </label>
+                            <select
+                              id="countryOfBirth"
+                              name="countryOfBirth"
+                              value={formData.countryOfBirth}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Country of Birth</option>
+                              {countryList.map((countries) => (
+                                <option
+                                  key={countries.CountryID._text}
+                                  value={countries.CUBF._text}
+                                >
+                                  {countries.CountryName._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.countryOfBirth && (
+                              <p style={{ color: "red" }}>
+                                {errors.countryOfBirth}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="occupation">Occupation*:</label>
+                            <select
+                              id="occupation"
+                              name="occupation"
+                              value={formData.occupation}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Occupation</option>
+                              {occupationList.map((occupation) => (
+                                <option
+                                  key={occupation.CustTypeID_Child_SUB._text}
+                                  value={occupation.CustTypeID_Child_SUB._text}
+                                >
+                                  {occupation.CustTypeName_Child_SUB._text}
+                                </option>
+                              ))}
+                            </select>
+                            {errors.occupation && !formData.occupation && (
+                              <p style={{ color: "red" }}>
+                                {errors.occupation}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="sourceOfWealth">
+                              Source of Wealth*:
+                            </label>
+                            <select
+                              id="sourceOfWealth"
+                              name="sourceOfWealth"
+                              value={formData.sourceOfWealth}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Source of Wealth</option>
+                              {sourceOfWealthList.map((sourceOfWealth) => (
+                                <option
+                                  key={sourceOfWealth.ID._text}
+                                  value={sourceOfWealth.ID._text}
+                                >
+                                  {sourceOfWealth.VALUE._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.sourceOfWealth && (
+                              <p style={{ color: "red" }}>
+                                {errors.sourceOfWealth}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="pep">PEP *:</label>
+                            <select
+                              id="pep"
+                              name="pep"
+                              value={formData.pep}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Is the person a PEP?</option>
+                              {pepList.map((peplist) => (
+                                <option
+                                  key={peplist.VALUE._text}
+                                  value={peplist.VALUE._text}
+                                >
+                                  {peplist.VALUE._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.pep && (
+                              <p style={{ color: "red" }}>{errors.pep}</p>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                    <div className="form-row">
+                      <div className="form-field">
+                        <label htmlFor="city">City</label>
+                        <input
+                          type="text"
+                          id="city"
+                          name="city"
+                          placeholder="Enter City"
+                          value={formData.city}
+                          onChange={handleInputChange}
+                          required
+                        />
                       </div>
-                      {formData.isDualNationality && (
-                        <>
-                          <label htmlFor="dualnationality">
-                            Dual Nationality
-                          </label>
-                          <select
-                            id="dualnationality"
-                            name="dualnationality"
-                            value={formData.dualnationality}
-                            onChange={handleInputChange}
-                            required
+                      <div className="form-field">
+                        <label htmlFor="customerEmail">Email</label>
+                        <input
+                          type="email"
+                          id="customerEmail"
+                          name="customerEmail"
+                          placeholder="Enter Email"
+                          value={CSEmail}
+                          disabled
+                          required
+                        />
+                      </div>
+                      <div className="form-field">
+                        <label htmlFor="issueDate">Issue Date</label>
+                        <input
+                          type="date"
+                          id="issueDate"
+                          name="issueDate"
+                          value={
+                            formData.issueDate || // Prioritize user input
+                            (response?.DateOfIssue?.content
+                              ? convertToDateInputFormat(
+                                  response?.DateOfIssue?.content
+                                )
+                              : "") // Fallback to response data if user input is not available
+                          }
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="form-row">
+                      <div className="form-field">
+                        <label htmlFor="expiryDate">Expiry Date</label>
+                        <input
+                          type="date"
+                          id="expiryDate"
+                          name="expiryDate"
+                          value={
+                            formData.expiryDate || // Prioritize user input
+                            (response?.DateOfExpiration?.content
+                              ? convertToDateInputFormat(
+                                  response?.DateOfExpiration?.content
+                                )
+                              : "") // Fallback to response data if user input is not available
+                          }
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </div>
+                      <div className="form-field">
+                        <label htmlFor="customerPhone">Phone*:</label>
+                        <input
+                          type="tel"
+                          id="customerPhone"
+                          name="customerPhone"
+                          placeholder="Enter Phone Number"
+                          value={phoneNumber}
+                          disabled
+                          required
+                        />
+                        {!phoneNumber && (
+                          <p style={{ color: "red" }}>{errors.customerPhone}</p>
+                        )}
+                      </div>
+                      <div className="form-field">
+                        <label htmlFor="sourceOfFunds">Source of Funds*:</label>
+                        <select
+                          id="sourceOfFunds"
+                          name="sourceOfFunds"
+                          value={formData.sourceOfFunds}
+                          onChange={handleInputChange}
+                          required
+                        >
+                          <option value="">Select Source of Funds</option>
+                          {sourceOfFundList.map((sofFundslist) => (
+                            <option
+                              key={sofFundslist.id_source._text}
+                              value={sofFundslist.id_source._text}
+                            >
+                              {sofFundslist.Account_Classification._text}
+                            </option>
+                          ))}
+                        </select>
+                        {!formData.sourceOfFunds && (
+                          <p style={{ color: "red" }}>{errors.sourceOfFunds}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="residencyStatus">
+                        Residency Status*:
+                      </label>
+                      <select
+                        id="residencyStatus"
+                        name="residencyStatus"
+                        value={formData.residencyStatus}
+                        onChange={handleInputChange}
+                        required
+                      >
+                        <option value="">Select Residency Status</option>
+                        {residencystatusList.map((residencylist) => (
+                          <option
+                            key={residencylist.residencyID._text}
+                            value={residencylist.residencyID._text}
                           >
-                            <option value="">Select Dual Nationality</option>
-                            {countryList.map((countries) => (
-                              <option
-                                key={countries.CountryID._text}
-                                value={countries.CUBF._text}
-                              >
-                                {countries.CountryName._text}
+                            {residencylist.residencyName._text}
+                          </option>
+                        ))}
+                      </select>
+                      {errors.residencyStatus && !formData.residencyStatus && (
+                        <p style={{ color: "red" }}>{errors.residencyStatus}</p>
+                      )}
+                    </div>
+                    {formData.customerType === "legal" && (
+                      <>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="legalName">Legal Name*:</label>
+                            <input
+                              type="text"
+                              id="legalName"
+                              name="legalName"
+                              placeholder="Enter Legal Name"
+                              value={formData.legalName}
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {!formData.legalName && (
+                              <p style={{ color: "red" }}>{errors.legalName}</p>
+                            )}
+                          </div>
+
+                          <div className="form-field">
+                            <label htmlFor="businessActivity">
+                              Business Activity*:
+                            </label>
+                            <select
+                              id="businessActivity"
+                              name="businessActivity"
+                              value={formData.businessActivity}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Business Activity</option>
+                              {businessActivityList.map((bussinessActivity) => (
+                                <option
+                                  key={bussinessActivity.CustTypeID._text}
+                                  value={
+                                    bussinessActivity.CustTypeID_Child_SUB._text
+                                  }
+                                >
+                                  {
+                                    bussinessActivity.CustTypeName_Child_SUB
+                                      ._text
+                                  }
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.businessActivity && (
+                              <p style={{ color: "red" }}>
+                                {errors.businessActivity}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="incorporationDate">
+                              Date of Incorporation*:
+                            </label>
+                            <input
+                              type="date"
+                              id="incorporationDate"
+                              name="incorporationDate"
+                              value={formData.incorporationDate}
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {!formData.incorporationDate && (
+                              <p style={{ color: "red" }}>
+                                {errors.incorporationDate}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="countryIncorporation">
+                              Country of Incorporation*:
+                            </label>
+                            <select
+                              id="countryIncorporation"
+                              name="countryIncorporation"
+                              value={formData.countryIncorporation}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Country</option>
+
+                              {countryList.map((countries) => (
+                                <option
+                                  key={countries.CountryID._text}
+                                  value={countries.CUBF._text}
+                                >
+                                  {countries.CountryName._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.countryIncorporation && (
+                              <p style={{ color: "red" }}>
+                                {errors.countryIncorporation}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="licenseType">License Type*:</label>
+                            <select
+                              id="licenseType"
+                              name="licenseType"
+                              value={formData.licenseType}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select License Type</option>
+                              {identifierType.map((shLicenseType) => (
+                                <option
+                                  key={shLicenseType.ROW_ID._text}
+                                  value={shLicenseType.ROW_ID._text}
+                                >
+                                  {shLicenseType.IDType._text}
+                                </option>
+                              ))}
+                            </select>
+
+                            {!formData.licenseType && (
+                              <p style={{ color: "red" }}>
+                                {errors.licenseType}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="licensenumber">
+                              License Number*:
+                            </label>
+                            <input
+                              type="text"
+                              id="licensenumber"
+                              name="licensenumber"
+                              placeholder="Enter License Number"
+                              value={
+                                formData.licensenumber || // Prioritize user-entered data first
+                                response?.DocumentNumber?.content || // Use response data if available
+                                "" // Fallback to an empty string if neither is present
+                              }
+                              onChange={handleInputChange}
+                              required
+                            />
+                            {!formData.licensenumber &&
+                              !response?.DocumentNumber?.content &&
+                              errors.licensenumber && (
+                                <p style={{ color: "red" }}>
+                                  {errors.licensenumber}
+                                </p>
+                              )}
+                          </div>
+                        </div>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="registeredOfficeAddress">
+                              Registered Office Address:
+                            </label>
+                            <input
+                              type="text"
+                              id="registeredOfficeAddress"
+                              name="registeredOfficeAddress"
+                              placeholder="Enter Registered Office Address"
+                              value={formData.registeredOfficeAddress}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="sourceOfFundsCountry">
+                              Source of Funds Country*:
+                            </label>
+                            <select
+                              id="sourceOfFundsCountry"
+                              name="sourceOfFundsCountry"
+                              value={formData.sourceOfFundsCountry}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">
+                                Select Country of Source of Funds
                               </option>
-                            ))}
-                          </select>
-                        </>
-                      )}
-
-                      <label htmlFor="idType">ID Type*:</label>
-                      <select
-                        id="idType"
-                        name="idType"
-                        value={formData.idType}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select ID Type</option>
-                        {trIdentifiertypeINDList.map((idTypes) => (
-                          <option
-                            key={idTypes.ROW_ID._text}
-                            value={idTypes.ROW_ID._text}
-                            data-id-type={idTypes.IDType._text}
-                          >
-                            {idTypes.IDType._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.idType && (
-                        <p style={{ color: "red" }}>{errors.idType}</p>
-                      )}
-
-                      <label htmlFor="idNumber">ID Number*:</label>
-                      <input
-                        type="text"
-                        id="idNumber"
-                        name="idNumber"
-                        placeholder="Enter ID Number"
-                        value={
-                          formData.idNumber || // Prioritize user-entered data first
-                          response?.DocumentNumber?.content || // Use response data if available
-                          "" // Fallback to an empty string if neither is present
-                        }
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {!formData.idNumber &&
-                        !response?.DocumentNumber?.content &&
-                        errors.idNumber && (
-                          <p style={{ color: "red" }}>{errors.idNumber}</p>
-                        )}
-
-                      <label htmlFor="address">Address</label>
-                      <input
-                        type="text"
-                        id="address"
-                        name="address"
-                        placeholder="Enter Address"
-                        value={formData.address || ""}
-                        onChange={handleInputChange}
-                        required
-                      />
-
-                      <label htmlFor="countryOfBirth">Country of Birth*:</label>
-                      <select
-                        id="countryOfBirth"
-                        name="countryOfBirth"
-                        value={formData.countryOfBirth}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Country of Birth</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {!formData.countryOfBirth && (
-                        <p style={{ color: "red" }}>{errors.countryOfBirth}</p>
-                      )}
-
-                      <label htmlFor="occupation">Occupation*:</label>
-                      <select
-                        id="occupation"
-                        name="occupation"
-                        value={formData.occupation}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Occupation</option>
-                        {occupationList.map((occupation) => (
-                          <option
-                            key={occupation.CustTypeID_Child_SUB._text}
-                            value={occupation.CustTypeID_Child_SUB._text}
-                          >
-                            {occupation.CustTypeName_Child_SUB._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.occupation && !formData.occupation && (
-                        <p style={{ color: "red" }}>{errors.occupation}</p>
-                      )}
-
-                      <label htmlFor="sourceOfWealth">Source of Wealth*:</label>
-                      <select
-                        id="sourceOfWealth"
-                        name="sourceOfWealth"
-                        value={formData.sourceOfWealth}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Source of Wealth</option>
-                        {sourceOfWealthList.map((sourceOfWealth) => (
-                          <option
-                            key={sourceOfWealth.ID._text}
-                            value={sourceOfWealth.ID._text}
-                          >
-                            {sourceOfWealth.VALUE._text}
-                          </option>
-                        ))}
-                      </select>
-                      {!formData.sourceOfWealth && (
-                        <p style={{ color: "red" }}>{errors.sourceOfWealth}</p>
-                      )}
-
-                      <label htmlFor="pep">
-                        Politically Exposed Person (PEP)*:
-                      </label>
-                      <select
-                        id="pep"
-                        name="pep"
-                        value={formData.pep}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Is the person a PEP?</option>
-                        {pepList.map((peplist) => (
-                          <option
-                            key={peplist.VALUE._text}
-                            value={peplist.VALUE._text}
-                          >
-                            {peplist.VALUE._text}
-                          </option>
-                        ))}
-                      </select>
-                      {!formData.pep && (
-                        <p style={{ color: "red" }}>{errors.pep}</p>
-                      )}
-                    </>
-                  )}
-
-                  <label htmlFor="city">City</label>
-                  <input
-                    type="text"
-                    id="city"
-                    name="city"
-                    placeholder="Enter City"
-                    value={formData.city}
-                    onChange={handleInputChange}
-                    required
-                  />
-                  {/* {!formData.city && (
-                  <p style={{ color: "red" }}>{errors.city}</p>
-                )} */}
-
-                  {/* <label htmlFor="alias">Alias</label>
-                  <input
-                    type="text"
-                    id="alias"
-                    name="alias"
-                    placeholder="Enter Alias"
-                    value={formData.alias}
-                    onChange={handleInputChange}
-                    required
-                  /> */}
-                  {/* {!formData.alias && (
-                  <p style={{ color: "red" }}>{errors.alias}</p>
-                )} */}
-
-                  <label htmlFor="customerEmail">Email</label>
-                  <input
-                    type="email"
-                    id="customerEmail"
-                    name="customerEmail"
-                    placeholder="Enter Email"
-                    value={CSEmail}
-                    disabled
-                    required
-                  />
-                  <label htmlFor="issueDate">Issue Date</label>
-                  <input
-                    type="date"
-                    id="issueDate"
-                    name="issueDate"
-                    value={
-                      formData.issueDate || // Prioritize user input
-                      (response?.DateOfIssue?.content
-                        ? convertToDateInputFormat(
-                            response?.DateOfIssue?.content
-                          )
-                        : "") // Fallback to response data if user input is not available
-                    }
-                    onChange={handleInputChange}
-                    required
-                  />
-
-                  <label htmlFor="expiryDate">Expiry Date</label>
-                  <input
-                    type="date"
-                    id="expiryDate"
-                    name="expiryDate"
-                    value={
-                      formData.expiryDate || // Prioritize user input
-                      (response?.DateOfExpiration?.content
-                        ? convertToDateInputFormat(
-                            response?.DateOfExpiration?.content
-                          )
-                        : "") // Fallback to response data if user input is not available
-                    }
-                    onChange={handleInputChange}
-                    required
-                  />
-                  <label htmlFor="customerPhone">Phone*:</label>
-                  <input
-                    type="tel"
-                    id="customerPhone"
-                    name="customerPhone"
-                    placeholder="Enter Phone Number"
-                    value={phoneNumber}
-                    disabled
-                    required
-                  />
-                  {!phoneNumber && (
-                    <p style={{ color: "red" }}>{errors.customerPhone}</p>
-                  )}
-
-                  <label htmlFor="sourceOfFunds">Source of Funds*:</label>
-                  <select
-                    id="sourceOfFunds"
-                    name="sourceOfFunds"
-                    value={formData.sourceOfFunds}
-                    onChange={handleInputChange}
-                    required
-                  >
-                    <option value="">Select Source of Funds</option>
-                    {sourceOfFundList.map((sofFundslist) => (
-                      <option
-                        key={sofFundslist.id_source._text}
-                        value={sofFundslist.id_source._text}
-                      >
-                        {sofFundslist.Account_Classification._text}
-                      </option>
-                    ))}
-                  </select>
-                  {!formData.sourceOfFunds && (
-                    <p style={{ color: "red" }}>{errors.sourceOfFunds}</p>
-                  )}
-
-                  <label htmlFor="residencyStatus">Residency Status*:</label>
-                  <select
-                    id="residencyStatus"
-                    name="residencyStatus"
-                    value={formData.residencyStatus}
-                    onChange={handleInputChange}
-                    required
-                  >
-                    <option value="">Select Residency Status</option>
-                    {residencystatusList.map((residencylist) => (
-                      <option
-                        key={residencylist.residencyID._text}
-                        value={residencylist.residencyID._text}
-                      >
-                        {residencylist.residencyName._text}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.residencyStatus && !formData.residencyStatus && (
-                    <p style={{ color: "red" }}>{errors.residencyStatus}</p>
-                  )}
-
-                  {formData.customerType === "legal" && (
-                    <>
-                      <label htmlFor="legalName">Legal Name*:</label>
-                      <input
-                        type="text"
-                        id="legalName"
-                        name="legalName"
-                        placeholder="Enter Legal Name"
-                        value={formData.legalName}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {!formData.legalName && (
-                        <p style={{ color: "red" }}>{errors.legalName}</p>
-                      )}
-
-                      <label htmlFor="businessActivity">
-                        Business Activity*:
-                      </label>
-                      <select
-                        id="businessActivity"
-                        name="businessActivity"
-                        value={formData.businessActivity}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Business Activity</option>
-                        {businessActivityList.map((bussinessActivity) => (
-                          <option
-                            key={bussinessActivity.CustTypeID._text}
-                            value={bussinessActivity.CustTypeID_Child_SUB._text}
-                          >
-                            {bussinessActivity.CustTypeName_Child_SUB._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.businessActivity && (
-                        <p style={{ color: "red" }}>
-                          {errors.businessActivity}
-                        </p>
-                      )}
-
-                      <label htmlFor="incorporationDate">
-                        Date of Incorporation*:
-                      </label>
-                      <input
-                        type="date"
-                        id="incorporationDate"
-                        name="incorporationDate"
-                        value={formData.incorporationDate}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.incorporationDate && (
-                        <p style={{ color: "red" }}>
-                          {errors.incorporationDate}
-                        </p>
-                      )}
-
-                      <label htmlFor="countryIncorporation">
-                        Country of Incorporation*:
-                      </label>
-                      <select
-                        id="countryIncorporation"
-                        name="countryIncorporation"
-                        value={formData.countryIncorporation}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Country</option>
-
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.countryIncorporation && (
-                        <p style={{ color: "red" }}>
-                          {errors.countryIncorporation}
-                        </p>
-                      )}
-
-                      <label htmlFor="licenseType">License Type*:</label>
-                      <select
-                        id="licenseType"
-                        name="licenseType"
-                        value={formData.licenseType}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select License Type</option>
-                        {identifierType.map((shLicenseType) => (
-                          <option
-                            key={shLicenseType.ROW_ID._text}
-                            value={shLicenseType.ROW_ID._text}
-                          >
-                            {shLicenseType.IDType._text}
-                          </option>
-                        ))}
-                      </select>
-
-                      {errors.licenseType && (
-                        <p style={{ color: "red" }}>{errors.licenseType}</p>
-                      )}
-                      <label htmlFor="licensenumber">License Number*:</label>
-                      <input
-                        type="text"
-                        id="licensenumber"
-                        name="licensenumber"
-                        placeholder="Enter License Number"
-                        value={
-                          formData.licensenumber || // Prioritize user-entered data first
-                          response?.DocumentNumber?.content || // Use response data if available
-                          "" // Fallback to an empty string if neither is present
-                        }
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {!formData.licensenumber &&
-                        !response?.DocumentNumber?.content &&
-                        errors.licensenumber && (
-                          <p style={{ color: "red" }}>{errors.licensenumber}</p>
-                        )}
-
-                      <label htmlFor="registeredOfficeAddress">
-                        Registered Office Address:
-                      </label>
-                      <input
-                        type="text"
-                        id="registeredOfficeAddress"
-                        name="registeredOfficeAddress"
-                        placeholder="Enter Registered Office Address"
-                        value={formData.registeredOfficeAddress}
-                        onChange={handleInputChange}
-                      />
-
-                      <label htmlFor="sourceOfFundsCountry">
-                        Source of Funds Country*:
-                      </label>
-                      <select
-                        id="sourceOfFundsCountry"
-                        name="sourceOfFundsCountry"
-                        value={formData.sourceOfFundsCountry}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">
-                          Select Country of Source of Funds
-                        </option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.sourceOfFundsCountry && (
-                        <p style={{ color: "red" }}>
-                          {errors.sourceOfFundsCountry}
-                        </p>
-                      )}
-
-                      <label htmlFor="managementCompany">
-                        Management Company:
-                      </label>
-                      <input
-                        type="text"
-                        id="managementCompany"
-                        name="managementCompany"
-                        placeholder="Enter Management Company"
-                        value={formData.managementCompany}
-                        onChange={handleInputChange}
-                      />
-
-                      <label htmlFor="countriesOfOperation">
-                        Countries of Operation*:
-                      </label>
-                      <select
-                        id="countriesOfOperation"
-                        name="countriesOfOperation"
-                        value={formData.countriesOfOperation}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Country</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.countriesOfOperation && (
-                        <p style={{ color: "red" }}>
-                          {errors.countriesOfOperation}
-                        </p>
-                      )}
-
-                      <label htmlFor="jurisdiction">Jurisdiction:</label>
-                      <select
-                        id="jurisdiction"
-                        name="jurisdiction"
-                        value={formData.jurisdiction}
-                        onChange={handleInputChange}
-                      >
-                        <option value="">Select Jurisdiction</option>
-                        {jurisdictionList.map((jurisdictionlist) => (
-                          <option
-                            key={jurisdictionlist.JurisdictionID._text}
-                            value={jurisdictionlist.JurisdictionID._text}
-                          >
-                            {jurisdictionlist.JurisdictionName._text}
-                          </option>
-                        ))}
-                      </select>
-
-                      <label htmlFor="trn">TRN (Tax Registration Number)</label>
-                      <input
-                        type="text"
-                        id="trn"
-                        name="trn"
-                        placeholder="Enter TRN"
-                        value={formData.trn}
-                        onChange={handleInputChange}
-                      />
-
-                      <label htmlFor="licenseCategory">
-                        License Category*:
-                      </label>
-                      <select
-                        id="licenseCategory"
-                        name="licenseCategory"
-                        value={formData.licenseCategory}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select License Category</option>
-                        {licenseCategoryList.map((licenseCateg) => (
-                          <option
-                            key={licenseCateg.CustTypeID_Child._text}
-                            value={licenseCateg.CustTypeID_Child._text}
-                          >
-                            {licenseCateg.CustTypeName_Child._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.licenseCategory && !formData.licenseCategory && (
-                        <p style={{ color: "red" }}>{errors.licenseCategory}</p>
-                      )}
-
-                      <label htmlFor="licensingAuthorityDetails">
-                        Licensing Authority Details
-                      </label>
-                      <input
-                        type="text"
-                        id="licensingAuthorityDetails"
-                        name="licensingAuthorityDetails"
-                        placeholder="Enter Licensing Authority Details"
-                        value={formData.licensingAuthorityDetails}
-                        onChange={handleInputChange}
-                        required
-                      />
-
-                      <label htmlFor="addressExpiryDate">
-                        Address Expiry Date
-                      </label>
-                      <input
-                        type="date"
-                        id="addressExpiryDate"
-                        name="addressExpiryDate"
-                        value={formData.addressExpiryDate}
-                        onChange={handleInputChange}
-                      />
-                    </>
-                  )}
-                </>
-              )}{" "}
+                              {countryList.map((countries) => (
+                                <option
+                                  key={countries.CountryID._text}
+                                  value={countries.CUBF._text}
+                                >
+                                  {countries.CountryName._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.sourceOfFundsCountry && (
+                              <p style={{ color: "red" }}>
+                                {errors.sourceOfFundsCountry}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="managementCompany">
+                              Management Company:
+                            </label>
+                            <input
+                              type="text"
+                              id="managementCompany"
+                              name="managementCompany"
+                              placeholder="Enter Management Company"
+                              value={formData.managementCompany}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="countriesOfOperation">
+                              Countries of Operation*:
+                            </label>
+                            <select
+                              id="countriesOfOperation"
+                              name="countriesOfOperation"
+                              value={formData.countriesOfOperation}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select Country</option>
+                              {countryList.map((countries) => (
+                                <option
+                                  key={countries.CountryID._text}
+                                  value={countries.CUBF._text}
+                                >
+                                  {countries.CountryName._text}
+                                </option>
+                              ))}
+                            </select>
+                            {!formData.countriesOfOperation && (
+                              <p style={{ color: "red" }}>
+                                {errors.countriesOfOperation}
+                              </p>
+                            )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="jurisdiction">Jurisdiction:</label>
+                            <select
+                              id="jurisdiction"
+                              name="jurisdiction"
+                              value={formData.jurisdiction}
+                              onChange={handleInputChange}
+                            >
+                              <option value="">Select Jurisdiction</option>
+                              {jurisdictionList.map((jurisdictionlist) => (
+                                <option
+                                  key={jurisdictionlist.JurisdictionID._text}
+                                  value={jurisdictionlist.JurisdictionID._text}
+                                >
+                                  {jurisdictionlist.JurisdictionName._text}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="trn">
+                              TRN (Tax Registration Number)
+                            </label>
+                            <input
+                              type="text"
+                              id="trn"
+                              name="trn"
+                              placeholder="Enter TRN"
+                              value={formData.trn}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-row">
+                          <div className="form-field">
+                            <label htmlFor="licenseCategory">
+                              License Category*:
+                            </label>
+                            <select
+                              id="licenseCategory"
+                              name="licenseCategory"
+                              value={formData.licenseCategory}
+                              onChange={handleInputChange}
+                              required
+                            >
+                              <option value="">Select License Category</option>
+                              {licenseCategoryList.map((licenseCateg) => (
+                                <option
+                                  key={licenseCateg.CustTypeID_Child._text}
+                                  value={licenseCateg.CustTypeID_Child._text}
+                                >
+                                  {licenseCateg.CustTypeName_Child._text}
+                                </option>
+                              ))}
+                            </select>
+                            {errors.licenseCategory &&
+                              !formData.licenseCategory && (
+                                <p style={{ color: "red" }}>
+                                  {errors.licenseCategory}
+                                </p>
+                              )}
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="licensingAuthorityDetails">
+                              Licensing Authority Details
+                            </label>
+                            <input
+                              type="text"
+                              id="licensingAuthorityDetails"
+                              name="licensingAuthorityDetails"
+                              placeholder="Enter Licensing Authority Details"
+                              value={formData.licensingAuthorityDetails}
+                              onChange={handleInputChange}
+                              required
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label htmlFor="addressExpiryDate">
+                              Address Expiry Date
+                            </label>
+                            <input
+                              type="date"
+                              id="addressExpiryDate"
+                              name="addressExpiryDate"
+                              value={formData.addressExpiryDate}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </>
+                )}{" "}
+              </div>{" "}
             </div>
           )}
 
@@ -3580,430 +3738,472 @@ const PersonalInformation = (userDetail) => {
                         <>
                           {!isShareholderDetCollapsed && (
                             <>
-                              <label htmlFor="fullname">Full Name*:</label>
-                              <input
-                                type="text"
-                                id="fullname"
-                                name="fullname"
-                                placeholder="Enter Full Name"
-                                value={formData.fullname}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              {errors.fullname && (
-                                <p style={{ color: "red" }}>
-                                  {errors.fullname}
-                                </p>
-                              )}
-                              {/* <label htmlFor="alias">Alias</label>
-                              <input
-                                type="text"
-                                id="alias"
-                                name="alias"
-                                placeholder="Enter Alias"
-                                value={formData.alias}
-                                onChange={handleInputChange}
-                                required
-                              /> */}
-
-                              <label htmlFor="sharerescountry">
-                                Country of Residence*:
-                              </label>
-                              <select
-                                id="sharerescountry"
-                                name="sharerescountry"
-                                value={formData.sharerescountry}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Country</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="fullname">Full Name*:</label>
+                                  <input
+                                    type="text"
+                                    id="fullname"
+                                    name="fullname"
+                                    placeholder="Enter Full Name"
+                                    value={formData.fullname}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                  {!formData.fullname && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.fullname}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharerescountry">
+                                    Country of Residence*:
+                                  </label>
+                                  <select
+                                    id="sharerescountry"
+                                    name="sharerescountry"
+                                    value={formData.sharerescountry}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharerescountry && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharerescountry}
-                                </p>
-                              )}
-                              <label htmlFor="sharenationality">
-                                Nationality*:
-                              </label>
-                              <select
-                                id="sharenationality"
-                                name="sharenationality"
-                                value={formData.sharenationality || ""}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Nationality</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">Select Country</option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharerescountry && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharerescountry}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharenationality">
+                                    Nationality*:
+                                  </label>
+                                  <select
+                                    id="sharenationality"
+                                    name="sharenationality"
+                                    value={formData.sharenationality || ""}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharenationality && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharenationality}
-                                </p>
-                              )}
-
-                              <label htmlFor="sharedateofbirth">
-                                Date of Birth*:
-                              </label>
-                              <input
-                                type="date"
-                                id="sharedateofbirth"
-                                name="sharedateofbirth"
-                                value={formData.sharedateofbirth}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              {errors.sharedateofbirth && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharedateofbirth}
-                                </p>
-                              )}
-                              <label htmlFor="shareplaceofbirth">
-                                Place of Birth
-                              </label>
-                              <select
-                                id="shareplaceofbirth"
-                                name="shareplaceofbirth"
-                                value={formData.shareplaceofbirth}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Place of Birth</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">Select Nationality</option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharenationality && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharenationality}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharedateofbirth">
+                                    Date of Birth*:
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="sharedateofbirth"
+                                    name="sharedateofbirth"
+                                    value={formData.sharedateofbirth}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                  {!formData.sharedateofbirth && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharedateofbirth}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shareplaceofbirth">
+                                    Place of Birth
+                                  </label>
+                                  <select
+                                    id="shareplaceofbirth"
+                                    name="shareplaceofbirth"
+                                    value={formData.shareplaceofbirth}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.shareplaceofbirth && (
-                                <p style={{ color: "red" }}>
-                                  {errors.shareplaceofbirth}
-                                </p>
-                              )}
-                              <label htmlFor="sharenaturalphonenumber">
-                                Phone*:
-                              </label>
-                              <input
-                                type="tel"
-                                id="sharenaturalphonenumber"
-                                name="sharenaturalphonenumber"
-                                placeholder="Enter Phone Number"
-                                value={formData.sharenaturalphonenumber}
-                                onChange={handleInputChange}
-                                // disabled
-                                required
-                              />
-                              {errors.sharenaturalphonenumber && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharenaturalphonenumber}
-                                </p>
-                              )}
-                              <label htmlFor="shareemail">Email</label>
-                              <input
-                                type="email"
-                                id="shareemail"
-                                name="shareemail"
-                                placeholder="Enter Email"
-                                value={formData.shareemail}
-                                onChange={handleInputChange}
-                                // disabled
-                                required
-                              />
-
-                              <label htmlFor="shareaddress">Address</label>
-                              <input
-                                type="text"
-                                id="shareaddress"
-                                name="shareaddress"
-                                placeholder="Enter Address"
-                                value={formData.shareaddress}
-                                onChange={handleInputChange}
-                                required
-                              />
-
-                              <label htmlFor="sharesourceoffunds">
-                                Source of Funds*:
-                              </label>
-                              <select
-                                id="sharesourceoffunds"
-                                name="sharesourceoffunds"
-                                value={formData.sharesourceoffunds}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Source of Funds</option>
-                                {sourceOfFundList.map((sofFundslist) => (
-                                  <option
-                                    key={sofFundslist.id_source._text}
-                                    value={sofFundslist.id_source._text}
-                                    Account_Classification={
-                                      sofFundslist.Account_Classification._text
-                                    }
+                                    <option value="">
+                                      Select Place of Birth
+                                    </option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {errors.shareplaceofbirth && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.shareplaceofbirth}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharenaturalphonenumber">
+                                    Phone*:
+                                  </label>
+                                  <input
+                                    type="tel"
+                                    id="sharenaturalphonenumber"
+                                    name="sharenaturalphonenumber"
+                                    placeholder="Enter Phone Number"
+                                    value={formData.sharenaturalphonenumber}
+                                    onChange={handleInputChange}
+                                    // disabled
+                                    required
+                                  />
+                                  {!formData.sharenaturalphonenumber && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharenaturalphonenumber}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shareemail">Email</label>
+                                  <input
+                                    type="email"
+                                    id="shareemail"
+                                    name="shareemail"
+                                    placeholder="Enter Email"
+                                    value={formData.shareemail}
+                                    onChange={handleInputChange}
+                                    // disabled
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shareaddress">Address</label>
+                                  <input
+                                    type="text"
+                                    id="shareaddress"
+                                    name="shareaddress"
+                                    placeholder="Enter Address"
+                                    value={formData.shareaddress}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharesourceoffunds">
+                                    Source of Funds*:
+                                  </label>
+                                  <select
+                                    id="sharesourceoffunds"
+                                    name="sharesourceoffunds"
+                                    value={formData.sharesourceoffunds}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {sofFundslist.Account_Classification._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharesourceoffunds && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharesourceoffunds}
-                                </p>
-                              )}
-                              <label htmlFor="sharesourceofwealth">
-                                Source of Wealth
-                              </label>
-                              <select
-                                id="sharesourceofwealth"
-                                name="sharesourceofwealth"
-                                value={formData.sharesourceofwealth}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">
-                                  Select Source of Wealth
-                                </option>
-                                {sourceOfWealthList.map((sourceOfWealth) => (
-                                  <option
-                                    key={sourceOfWealth.ID._text}
-                                    value={sourceOfWealth.ID._text}
-                                    isActive={sourceOfWealth.isActive._text}
+                                    <option value="">
+                                      Select Source of Funds
+                                    </option>
+                                    {sourceOfFundList.map((sofFundslist) => (
+                                      <option
+                                        key={sofFundslist.id_source._text}
+                                        value={sofFundslist.id_source._text}
+                                        Account_Classification={
+                                          sofFundslist.Account_Classification
+                                            ._text
+                                        }
+                                      >
+                                        {
+                                          sofFundslist.Account_Classification
+                                            ._text
+                                        }
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharesourceoffunds && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharesourceoffunds}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharesourceofwealth">
+                                    Source of Wealth
+                                  </label>
+                                  <select
+                                    id="sharesourceofwealth"
+                                    name="sharesourceofwealth"
+                                    value={formData.sharesourceofwealth}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {sourceOfWealth.VALUE._text}
-                                  </option>
-                                ))}
-                              </select>
-
-                              <label htmlFor="shareoccupation">
-                                Occupation*:
-                              </label>
-                              <select
-                                id="shareoccupation"
-                                name="shareoccupation"
-                                value={formData.shareoccupation}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Occupation</option>
-                                {occupationList.map((occupation) => (
-                                  <option
-                                    key={occupation.CustTypeID_Child_SUB._text}
-                                    value={
-                                      occupation.CustTypeID_Child_SUB._text
-                                    }
-                                    CustTypeName_Child_SUB={
-                                      occupation.CustTypeName_Child_SUB._text
-                                    }
+                                    <option value="">
+                                      Select Source of Wealth
+                                    </option>
+                                    {sourceOfWealthList.map(
+                                      (sourceOfWealth) => (
+                                        <option
+                                          key={sourceOfWealth.ID._text}
+                                          value={sourceOfWealth.ID._text}
+                                          isActive={
+                                            sourceOfWealth.isActive._text
+                                          }
+                                        >
+                                          {sourceOfWealth.VALUE._text}
+                                        </option>
+                                      )
+                                    )}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shareoccupation">
+                                    Occupation*:
+                                  </label>
+                                  <select
+                                    id="shareoccupation"
+                                    name="shareoccupation"
+                                    value={formData.shareoccupation}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {occupation.CustTypeName_Child_SUB._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.shareoccupation && (
-                                <p style={{ color: "red" }}>
-                                  {errors.shareoccupation}
-                                </p>
-                              )}
-                              <label htmlFor="sharedexpectedincome">
-                                Expected Income Range Annually
-                              </label>
-                              <input
-                                type="number"
-                                id="sharedexpectedincome"
-                                name="sharedexpectedincome"
-                                placeholder="Enter expected income (e.g., 50000)"
-                                value={formData.sharedexpectedincome}
-                                onChange={handleInputChange}
-                                required
-                              />
-
-                              <label htmlFor="sharepep">
-                                Politically Exposed Person (PEP)*:
-                              </label>
-                              <select
-                                id="sharepep"
-                                name="sharepep"
-                                value={formData.sharepep}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Is the person a PEP?</option>
-                                {pepList.map((peplist) => (
-                                  <option
-                                    key={peplist.ID._text}
-                                    value={peplist.VALUE._text}
+                                    <option value="">Select Occupation</option>
+                                    {occupationList.map((occupation) => (
+                                      <option
+                                        key={
+                                          occupation.CustTypeID_Child_SUB._text
+                                        }
+                                        value={
+                                          occupation.CustTypeID_Child_SUB._text
+                                        }
+                                        CustTypeName_Child_SUB={
+                                          occupation.CustTypeName_Child_SUB
+                                            ._text
+                                        }
+                                      >
+                                        {
+                                          occupation.CustTypeName_Child_SUB
+                                            ._text
+                                        }
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.shareoccupation && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.shareoccupation}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharedexpectedincome">
+                                    Expected Income Range Annually
+                                  </label>
+                                  <input
+                                    type="number"
+                                    id="sharedexpectedincome"
+                                    name="sharedexpectedincome"
+                                    placeholder="Enter expected income (e.g., 50000)"
+                                    value={formData.sharedexpectedincome}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharepep">PEP *:</label>
+                                  <select
+                                    id="sharepep"
+                                    name="sharepep"
+                                    value={formData.sharepep}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {peplist.VALUE._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharepep && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharepep}
-                                </p>
-                              )}
-                              <label htmlFor="sharenaturalpercentage">
-                                % Shareholding
-                              </label>
-                              <input
-                                type="number"
-                                id="sharenaturalpercentage"
-                                name="sharenaturalpercentage"
-                                placeholder="Enter % Shareholding (e.g., -10)"
-                                value={formData.sharenaturalpercentage}
-                                onChange={(e) => {
-                                  const value = Number(e.target.value); // Allow negative values
-                                  setFormData({
-                                    ...formData,
-                                    sharenaturalpercentage: value,
-                                  });
-                                }}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  margin: "5px 0",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }} // Basic styling
-                              />
-                              <label htmlFor="sharedualnationality">
-                                Dual Nationality
-                              </label>
-                              <select
-                                id="sharedualnationality"
-                                name="sharedualnationality"
-                                value={formData.sharedualnationality}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  margin: "5px 0",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }} // Basic styling
-                              >
-                                <option value="">Select a Country</option>
-
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">
+                                      Is the person a PEP?
+                                    </option>
+                                    {pepList.map((peplist) => (
+                                      <option
+                                        key={peplist.ID._text}
+                                        value={peplist.VALUE._text}
+                                      >
+                                        {peplist.VALUE._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharepep && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharepep}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharenaturalpercentage">
+                                    % Shareholding
+                                  </label>
+                                  <input
+                                    type="number"
+                                    id="sharenaturalpercentage"
+                                    name="sharenaturalpercentage"
+                                    placeholder="Enter % Shareholding (e.g., -10)"
+                                    value={formData.sharenaturalpercentage}
+                                    onChange={(e) => {
+                                      const value = Number(e.target.value); // Allow negative values
+                                      setFormData({
+                                        ...formData,
+                                        sharenaturalpercentage: value,
+                                      });
+                                    }}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      margin: "5px 0",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }} // Basic styling
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharedualnationality">
+                                    Dual Nationality
+                                  </label>
+                                  <select
+                                    id="sharedualnationality"
+                                    name="sharedualnationality"
+                                    value={formData.sharedualnationality}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      margin: "5px 0",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }} // Basic styling
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
+                                    <option value="">Select a Country</option>
 
-                              <label htmlFor="idType">ID Type</label>
-                              <select
-                                id="idType"
-                                name="idType"
-                                value={formData.idType}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              >
-                                <option value="">Select ID Type</option>
-                                {trIdentifiertypeINDList.map((idTypes) => (
-                                  <option
-                                    key={idTypes.ROW_ID._text}
-                                    value={idTypes.ROW_ID._text}
-                                    data-id-type={idTypes.IDType._text}
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="idType">ID Type</label>
+                                  <select
+                                    id="idType"
+                                    name="idType"
+                                    value={formData.idType}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
                                   >
-                                    {idTypes.IDType._text}
-                                  </option>
-                                ))}
+                                    <option value="">Select ID Type</option>
+                                    {trIdentifiertypeINDList.map((idTypes) => (
+                                      <option
+                                        key={idTypes.ROW_ID._text}
+                                        value={idTypes.ROW_ID._text}
+                                        data-id-type={idTypes.IDType._text}
+                                      >
+                                        {idTypes.IDType._text}
+                                      </option>
+                                    ))}
 
-                                {/* Add more ID types as needed */}
-                              </select>
+                                    {/* Add more ID types as needed */}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="Number">Number</label>
+                                  <input
+                                    type="text"
+                                    id="Number"
+                                    name="Number"
+                                    placeholder="Enter Number"
+                                    value={formData.Number}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  {/* ID Expiry Datepicker */}
 
-                              <label htmlFor="Number">Number</label>
-                              <input
-                                type="text"
-                                id="Number"
-                                name="Number"
-                                placeholder="Enter Number"
-                                value={formData.Number}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              />
+                                  <label htmlFor="idExpiryDate">
+                                    ID Expiry
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="idExpiryDate"
+                                    name="idExpiryDate"
+                                    value={formData.idExpiryDate}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  {/* ID Place of Issue Dropdown */}
 
-                              {/* ID Expiry Datepicker */}
-
-                              <label htmlFor="idExpiryDate">ID Expiry</label>
-                              <input
-                                type="date"
-                                id="idExpiryDate"
-                                name="idExpiryDate"
-                                value={formData.idExpiryDate}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              />
-
-                              {/* ID Place of Issue Dropdown */}
-
-                              <label htmlFor="idPlaceOfIssue">
-                                ID Place of Issue
-                              </label>
-                              <select
-                                id="idPlaceOfIssue"
-                                name="idPlaceOfIssue"
-                                value={formData.idPlaceOfIssue}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              >
-                                <option value="">Select Place of Issue</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                  <label htmlFor="idPlaceOfIssue">
+                                    ID Place of Issue
+                                  </label>
+                                  <select
+                                    id="idPlaceOfIssue"
+                                    name="idPlaceOfIssue"
+                                    value={formData.idPlaceOfIssue}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
+                                    <option value="">
+                                      Select Place of Issue
+                                    </option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
                             </>
                           )}
                         </>
@@ -4012,333 +4212,405 @@ const PersonalInformation = (userDetail) => {
                         <>
                           {!isShareholderDetCollapsed && (
                             <>
-                              <label htmlFor="legalname">Legal Name*:</label>
-                              <input
-                                type="text"
-                                id="legalname"
-                                name="legalname"
-                                placeholder="Enter Legal Name"
-                                value={formData.legalname}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              {errors.legalname && (
-                                <p style={{ color: "red" }}>
-                                  {errors.legalname}
-                                </p>
-                              )}
-                              <label htmlFor="sharedateofincorp">
-                                Date of Incorporation*:
-                              </label>
-                              <input
-                                type="date"
-                                id="sharedateofincorp"
-                                name="sharedateofincorp"
-                                value={formData.sharedateofincorp}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              {errors.sharedateofincorp && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharedateofincorp}
-                                </p>
-                              )}
-                              <label htmlFor="sharecountrincorporation">
-                                Country of Incorporation*:
-                              </label>
-                              <select
-                                id="sharecountrincorporation"
-                                name="sharecountrincorporation"
-                                value={formData.sharecountrincorporation}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Country</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
-                                    CountryName={countries.CountryName._text}
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="legalname">
+                                    Legal Name*:
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="legalname"
+                                    name="legalname"
+                                    placeholder="Enter Legal Name"
+                                    value={formData.legalname}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                  {!formData.legalname && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.legalname}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharedateofincorp">
+                                    Date of Incorporation*:
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="sharedateofincorp"
+                                    name="sharedateofincorp"
+                                    value={formData.sharedateofincorp}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                  {!formData.sharedateofincorp && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharedateofincorp}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharecountrincorporation">
+                                    Country of Incorporation*:
+                                  </label>
+                                  <select
+                                    id="sharecountrincorporation"
+                                    name="sharecountrincorporation"
+                                    value={formData.sharecountrincorporation}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharecountrincorporation && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharecountrincorporation}
-                                </p>
-                              )}
-                              <label htmlFor="sharetype">Type</label>
-                              <select
-                                id="sharetype"
-                                name="sharetype"
-                                value={formData.sharetype}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Type</option>
-                                {shareholderTypeList.map((shType) => (
-                                  <option
-                                    key={shType.LOV_ID._text}
-                                    value={shType.LOV_ID._text}
+                                    <option value="">Select Country</option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                        CountryName={
+                                          countries.CountryName._text
+                                        }
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharecountrincorporation && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharecountrincorporation}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="sharetype">Type</label>
+                                  <select
+                                    id="sharetype"
+                                    name="sharetype"
+                                    value={formData.sharetype}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {shType.Title._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="sharelicensetype">
-                                License Type*:
-                              </label>
-                              <select
-                                id="sharelicensetype"
-                                name="sharelicensetype"
-                                value={formData.sharelicensetype}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select License Type</option>
-                                {identifierType.map((shLicenseType) => (
-                                  <option
-                                    key={shLicenseType.ROW_ID._text}
-                                    value={shLicenseType.ROW_ID._text}
-                                    IDType={shLicenseType.IDType._text}
+                                    <option value="">Select Type</option>
+                                    {shareholderTypeList.map((shType) => (
+                                      <option
+                                        key={shType.LOV_ID._text}
+                                        value={shType.LOV_ID._text}
+                                      >
+                                        {shType.Title._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharelicensetype">
+                                    License Type*:
+                                  </label>
+                                  <select
+                                    id="sharelicensetype"
+                                    name="sharelicensetype"
+                                    value={formData.sharelicensetype}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {shLicenseType.IDType._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharelicensetype && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharelicensetype}
-                                </p>
-                              )}
-                              <label htmlFor="sharelicensenumber">
-                                License Number*:
-                              </label>
-                              <input
-                                type="text"
-                                id="sharelicensenumber"
-                                name="sharelicensenumber"
-                                placeholder="Enter License Number"
-                                value={formData.sharelicensenumber}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              {errors.sharelicensenumber && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharelicensenumber}
-                                </p>
-                              )}
-                              <label htmlFor="sharissuedate">Issue Date</label>
-                              <input
-                                type="date"
-                                id="sharissuedate"
-                                name="sharissuedate"
-                                value={formData.sharissuedate}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="shareexpirydate">
-                                Expiry Date
-                              </label>
-                              <input
-                                type="date"
-                                id="shareexpirydate"
-                                name="shareexpirydate"
-                                value={formData.shareexpirydate}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="sharebusinessactivity">
-                                Business Activity*:
-                              </label>
-                              <select
-                                id="sharebusinessactivity"
-                                name="sharebusinessactivity"
-                                value={formData.sharebusinessactivity}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">
-                                  Select Business Activity
-                                </option>
-                                {occupationList.map((occupation) => (
-                                  <option
-                                    key={occupation.CustTypeID_Child_SUB._text}
+                                    <option value="">
+                                      Select License Type
+                                    </option>
+                                    {identifierType.map((shLicenseType) => (
+                                      <option
+                                        key={shLicenseType.ROW_ID._text}
+                                        value={shLicenseType.ROW_ID._text}
+                                        IDType={shLicenseType.IDType._text}
+                                      >
+                                        {shLicenseType.IDType._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharelicensetype && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharelicensetype}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharelicensenumber">
+                                    License Number*:
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="sharelicensenumber"
+                                    name="sharelicensenumber"
+                                    placeholder="Enter License Number"
+                                    value={formData.sharelicensenumber}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                  {!formData.sharelicensenumber && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharelicensenumber}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="sharissuedate">
+                                    Issue Date
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="sharissuedate"
+                                    name="sharissuedate"
+                                    value={formData.sharissuedate}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shareexpirydate">
+                                    Expiry Date
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="shareexpirydate"
+                                    name="shareexpirydate"
+                                    value={formData.shareexpirydate}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharebusinessactivity">
+                                    Business Activity*:
+                                  </label>
+                                  <select
+                                    id="sharebusinessactivity"
+                                    name="sharebusinessactivity"
+                                    value={formData.sharebusinessactivity}
+                                    onChange={handleInputChange}
+                                    required
+                                  >
+                                    <option value="">
+                                      Select Business Activity
+                                    </option>
+                                    {occupationList.map((occupation) => (
+                                      <option
+                                        key={
+                                          occupation.CustTypeID_Child_SUB._text
+                                        }
+                                        value={
+                                          occupation.CustTypeID_Child_SUB._text
+                                        }
+                                        CustTypeName_Child_SUB={
+                                          occupation.CustTypeName_Child_SUB
+                                            ._text
+                                        }
+                                      >
+                                        {
+                                          occupation.CustTypeName_Child_SUB
+                                            ._text
+                                        }
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharebusinessactivity && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharebusinessactivity}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="shareoperationcountry">
+                                    Countries of Operation*:
+                                  </label>
+                                  <select
+                                    id="shareoperationcountry"
+                                    name="shareoperationcountry"
+                                    value={formData.shareoperationcountry}
+                                    onChange={handleInputChange}
+                                    required
+                                  >
+                                    <option value="">Select Country</option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                        CountryName={
+                                          countries.CountryName._text
+                                        }
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.shareoperationcountry && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.shareoperationcountry}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharesourceoffunds">
+                                    Source of Funds*:
+                                  </label>
+                                  <select
+                                    id="sharesourceoffunds"
+                                    name="sharesourceoffunds"
+                                    value={formData.sharesourceoffunds}
+                                    onChange={handleInputChange}
+                                    required
+                                  >
+                                    <option value="">
+                                      Select Source of Funds
+                                    </option>
+                                    {sourceOfFundList.map((sofFundslist) => (
+                                      <option
+                                        key={sofFundslist.id_source._text}
+                                        value={sofFundslist.id_source._text}
+                                        Account_Classification={
+                                          sofFundslist.Account_Classification
+                                            ._text
+                                        }
+                                      >
+                                        {
+                                          sofFundslist.Account_Classification
+                                            ._text
+                                        }
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharesourceoffunds && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharesourceoffunds}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shareregisteredofficeaddress">
+                                    Registered Office Address
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="shareregisteredofficeaddress"
+                                    name="shareregisteredofficeaddress"
+                                    placeholder="Enter Registered Office Address"
                                     value={
-                                      occupation.CustTypeID_Child_SUB._text
+                                      formData.shareregisteredofficeaddress
                                     }
-                                    CustTypeName_Child_SUB={
-                                      occupation.CustTypeName_Child_SUB._text
-                                    }
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="sharecountrysourceoffunds">
+                                    Countries of Source of Funds*:
+                                  </label>
+                                  <select
+                                    id="sharecountrysourceoffunds"
+                                    name="sharecountrysourceoffunds"
+                                    value={formData.sharecountrysourceoffunds}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {occupation.CustTypeName_Child_SUB._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharebusinessactivity && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharebusinessactivity}
-                                </p>
-                              )}
-                              <label htmlFor="shareoperationcountry">
-                                Countries of Operation*:
-                              </label>
-                              <select
-                                id="shareoperationcountry"
-                                name="shareoperationcountry"
-                                value={formData.shareoperationcountry}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Country</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
-                                    CountryName={countries.CountryName._text}
-                                  >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.shareoperationcountry && (
-                                <p style={{ color: "red" }}>
-                                  {errors.shareoperationcountry}
-                                </p>
-                              )}
-                              <label htmlFor="sharesourceoffunds">
-                                Source of Funds*:
-                              </label>
-                              <select
-                                id="sharesourceoffunds"
-                                name="sharesourceoffunds"
-                                value={formData.sharesourceoffunds}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Source of Funds</option>
-                                {sourceOfFundList.map((sofFundslist) => (
-                                  <option
-                                    key={sofFundslist.id_source._text}
-                                    value={sofFundslist.id_source._text}
-                                    Account_Classification={
-                                      sofFundslist.Account_Classification._text
-                                    }
-                                  >
-                                    {sofFundslist.Account_Classification._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharesourceoffunds && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharesourceoffunds}
-                                </p>
-                              )}
-                              <label htmlFor="shareregisteredofficeaddress">
-                                Registered Office Address
-                              </label>
-                              <input
-                                type="text"
-                                id="shareregisteredofficeaddress"
-                                name="shareregisteredofficeaddress"
-                                placeholder="Enter Registered Office Address"
-                                value={formData.shareregisteredofficeaddress}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="sharecountrysourceoffunds">
-                                Countries of Source of Funds*:
-                              </label>
-                              <select
-                                id="sharecountrysourceoffunds"
-                                name="sharecountrysourceoffunds"
-                                value={formData.sharecountrysourceoffunds}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Country</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
-                                    CountryName={countries.CountryName._text}
-                                  >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              {errors.sharecountrysourceoffunds && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharecountrysourceoffunds}
-                                </p>
-                              )}
-                              <label htmlFor="sharemail">Email</label>
-                              <input
-                                type="email"
-                                id="sharemail"
-                                name="sharemail"
-                                placeholder="Enter Email"
-                                value={formData.sharemail}
-                                onChange={handleInputChange}
-                                // disabled
-                                required
-                              />
-                              <label htmlFor="sharelegalphonenumber">
-                                Phone*:
-                              </label>
-                              <input
-                                type="tel"
-                                id="sharelegalphonenumber"
-                                name="sharelegalphonenumber"
-                                placeholder="Enter Phone Number"
-                                value={formData.sharelegalphonenumber}
-                                onChange={handleInputChange}
-                                // disabled
-                                required
-                              />
-                              {errors.sharelegalphonenumber && (
-                                <p style={{ color: "red" }}>
-                                  {errors.sharelegalphonenumber}
-                                </p>
-                              )}
-                              <label htmlFor="shareotherdetails">
-                                Other Details
-                              </label>
-                              <input
-                                type="text"
-                                id="shareotherdetails"
-                                name="shareotherdetails"
-                                placeholder="Enter any other details"
-                                value={formData.shareotherdetails}
-                                onChange={handleInputChange}
-                              />
-                              <label htmlFor="sharelegalpercentage">
-                                % Shareholding*:
-                              </label>
-                              <input
-                                type="number"
-                                id="sharelegalpercentage"
-                                name="sharelegalpercentage"
-                                placeholder="Enter % Shareholding (e.g., -10)"
-                                value={formData.sharelegalpercentage}
-                                onChange={(e) => {
-                                  const value = Number(e.target.value); // Allow negative values
-                                  setFormData({
-                                    ...formData,
-                                    sharelegalpercentage: value,
-                                  });
-                                }}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  margin: "5px 0",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }} // Basic styling
-                              />
+                                    <option value="">Select Country</option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                        CountryName={
+                                          countries.CountryName._text
+                                        }
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  {!formData.sharecountrysourceoffunds && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharecountrysourceoffunds}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharemail">Email</label>
+                                  <input
+                                    type="email"
+                                    id="sharemail"
+                                    name="sharemail"
+                                    placeholder="Enter Email"
+                                    value={formData.sharemail}
+                                    onChange={handleInputChange}
+                                    // disabled
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharelegalphonenumber">
+                                    Phone*:
+                                  </label>
+                                  <input
+                                    type="tel"
+                                    id="sharelegalphonenumber"
+                                    name="sharelegalphonenumber"
+                                    placeholder="Enter Phone Number"
+                                    value={formData.sharelegalphonenumber}
+                                    onChange={handleInputChange}
+                                    // disabled
+                                    required
+                                  />
+                                  {!formData.sharelegalphonenumber && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.sharelegalphonenumber}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="shareotherdetails">
+                                    Other Details
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="shareotherdetails"
+                                    name="shareotherdetails"
+                                    placeholder="Enter any other details"
+                                    value={formData.shareotherdetails}
+                                    onChange={handleInputChange}
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="sharelegalpercentage">
+                                    % Shareholding*:
+                                  </label>
+                                  <input
+                                    type="number"
+                                    id="sharelegalpercentage"
+                                    name="sharelegalpercentage"
+                                    placeholder="Enter % Shareholding (e.g., -10)"
+                                    value={formData.sharelegalpercentage}
+                                    onChange={(e) => {
+                                      const value = Number(e.target.value); // Allow negative values
+                                      setFormData({
+                                        ...formData,
+                                        sharelegalpercentage: value,
+                                      });
+                                    }}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      margin: "5px 0",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }} // Basic styling
+                                  />
+                                </div>
+                              </div>
                             </>
                           )}
                           {/* //////////UBO DETAILS//// */}
@@ -4355,380 +4627,440 @@ const PersonalInformation = (userDetail) => {
                           </h3>
                           {!isUBODetCollapsed && (
                             <>
-                              <label htmlFor="ubofullname">Full Name*:</label>
-                              <input
-                                type="text"
-                                id="ubofullname"
-                                name="ubofullname"
-                                placeholder="Enter Full Name"
-                                value={formData.ubofullname}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="ubocountryOfResidence">
-                                Country of Residence*:
-                              </label>
-                              <select
-                                id="ubocountryOfResidence"
-                                name="ubocountryOfResidence"
-                                value={formData.ubocountryOfResidence}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Country</option>
-
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="ubofullname">
+                                    Full Name*:
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="ubofullname"
+                                    name="ubofullname"
+                                    placeholder="Enter Full Name"
+                                    value={formData.ubofullname}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="ubocountryOfResidence">
+                                    Country of Residence*:
+                                  </label>
+                                  <select
+                                    id="ubocountryOfResidence"
+                                    name="ubocountryOfResidence"
+                                    value={formData.ubocountryOfResidence}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="ubonationality">
-                                Nationality*:
-                              </label>
-                              <select
-                                id="ubonationality"
-                                name="ubonationality"
-                                value={formData.ubonationality}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Nationality</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">Select Country</option>
+
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="ubonationality">
+                                    Nationality*:
+                                  </label>
+                                  <select
+                                    id="ubonationality"
+                                    name="ubonationality"
+                                    value={formData.ubonationality}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-
-                              <label htmlFor="ubodateOfBirth">
-                                Date of Birth
-                              </label>
-                              <input
-                                type="date"
-                                id="ubodateOfBirth"
-                                name="ubodateOfBirth"
-                                value={formData.ubodateOfBirth}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="ubocustomerPhone">Phone*:</label>
-                              <input
-                                type="tel"
-                                id="ubocustomerPhone"
-                                name="ubocustomerPhone"
-                                placeholder="Enter Phone Number"
-                                value={formData.ubocustomerPhone}
-                                onChange={handleInputChange}
-                                // disabled
-                                required
-                              />
-                              <label htmlFor="uboplaceOfBirth">
-                                Place of Birth*:
-                              </label>
-                              <select
-                                id="uboplaceOfBirth"
-                                name="uboplaceOfBirth"
-                                value={formData.uboplaceOfBirth}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Place of Birth</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">Select Nationality</option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="ubodateOfBirth">
+                                    Date of Birth
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="ubodateOfBirth"
+                                    name="ubodateOfBirth"
+                                    value={formData.ubodateOfBirth}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="ubocustomerPhone">
+                                    Phone*:
+                                  </label>
+                                  <input
+                                    type="tel"
+                                    id="ubocustomerPhone"
+                                    name="ubocustomerPhone"
+                                    placeholder="Enter Phone Number"
+                                    value={formData.ubocustomerPhone}
+                                    onChange={handleInputChange}
+                                    // disabled
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="uboplaceOfBirth">
+                                    Place of Birth*:
+                                  </label>
+                                  <select
+                                    id="uboplaceOfBirth"
+                                    name="uboplaceOfBirth"
+                                    value={formData.uboplaceOfBirth}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-
-                              <label htmlFor="ubocustomerEmail">Email*:</label>
-                              <input
-                                type="email"
-                                id="ubocustomerEmail"
-                                name="ubocustomerEmail"
-                                placeholder="Enter Email"
-                                value={formData.ubocustomerEmail}
-                                onChange={handleInputChange}
-                                // disabled
-                                required
-                              />
-                              <label htmlFor="uboaddress">Address*</label>
-                              <input
-                                type="text"
-                                id="uboaddress"
-                                name="uboaddress"
-                                placeholder="Enter Address"
-                                value={formData.uboaddress}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="ubosourceOfFunds">
-                                Source of Funds*:
-                              </label>
-                              <select
-                                id="ubosourceOfFunds"
-                                name="ubosourceOfFunds"
-                                value={formData.ubosourceOfFunds}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Source of Funds</option>
-                                {sourceOfFundList.map((sofFundslist) => (
-                                  <option
-                                    key={sofFundslist.id_source._text}
-                                    value={sofFundslist.id_source._text}
+                                    <option value="">
+                                      Select Place of Birth
+                                    </option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="ubocustomerEmail">
+                                    Email*:
+                                  </label>
+                                  <input
+                                    type="email"
+                                    id="ubocustomerEmail"
+                                    name="ubocustomerEmail"
+                                    placeholder="Enter Email"
+                                    value={formData.ubocustomerEmail}
+                                    onChange={handleInputChange}
+                                    // disabled
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="uboaddress">Address*</label>
+                                  <input
+                                    type="text"
+                                    id="uboaddress"
+                                    name="uboaddress"
+                                    placeholder="Enter Address"
+                                    value={formData.uboaddress}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="ubosourceOfFunds">
+                                    Source of Funds*:
+                                  </label>
+                                  <select
+                                    id="ubosourceOfFunds"
+                                    name="ubosourceOfFunds"
+                                    value={formData.ubosourceOfFunds}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {sofFundslist.Account_Classification._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="ubosourceofwealth">
-                                Source of Wealth
-                              </label>
-                              <select
-                                id="ubosourceofwealth"
-                                name="ubosourceofwealth"
-                                value={formData.ubosourceofwealth}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">
-                                  Select Source of Wealth
-                                </option>
-                                {sourceOfWealthList.map((sourceOfWealth) => (
-                                  <option
-                                    key={sourceOfWealth.ID._text}
-                                    value={sourceOfWealth.ID._text}
-                                    isActive={sourceOfWealth.isActive._text}
+                                    <option value="">
+                                      Select Source of Funds
+                                    </option>
+                                    {sourceOfFundList.map((sofFundslist) => (
+                                      <option
+                                        key={sofFundslist.id_source._text}
+                                        value={sofFundslist.id_source._text}
+                                      >
+                                        {
+                                          sofFundslist.Account_Classification
+                                            ._text
+                                        }
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="ubosourceofwealth">
+                                    Source of Wealth
+                                  </label>
+                                  <select
+                                    id="ubosourceofwealth"
+                                    name="ubosourceofwealth"
+                                    value={formData.ubosourceofwealth}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {sourceOfWealth.VALUE._text}
-                                  </option>
-                                ))}
-                              </select>
-
-                              <label htmlFor="ubooccupation">
-                                Occupation*:
-                              </label>
-                              <select
-                                id="ubooccupation"
-                                name="ubooccupation"
-                                value={formData.ubooccupation}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Occupation</option>
-                                {occupationList.map((occupation) => (
-                                  <option
-                                    key={occupation.CustTypeID_Child_SUB._text}
-                                    value={
-                                      occupation.CustTypeID_Child_SUB._text
-                                    }
-                                    CustTypeName_Child_SUB={
-                                      occupation.CustTypeName_Child_SUB._text
-                                    }
+                                    <option value="">
+                                      Select Source of Wealth
+                                    </option>
+                                    {sourceOfWealthList.map(
+                                      (sourceOfWealth) => (
+                                        <option
+                                          key={sourceOfWealth.ID._text}
+                                          value={sourceOfWealth.ID._text}
+                                          isActive={
+                                            sourceOfWealth.isActive._text
+                                          }
+                                        >
+                                          {sourceOfWealth.VALUE._text}
+                                        </option>
+                                      )
+                                    )}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="ubooccupation">
+                                    Occupation*:
+                                  </label>
+                                  <select
+                                    id="ubooccupation"
+                                    name="ubooccupation"
+                                    value={formData.ubooccupation}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {occupation.CustTypeName_Child_SUB._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="uboexpectedincome">
-                                Expected Income Range Annually
-                              </label>
-                              <input
-                                type="number"
-                                id="uboexpectedincome"
-                                name="uboexpectedincome"
-                                placeholder="Enter expected income (e.g., 50000)"
-                                value={formData.uboexpectedincome}
-                                onChange={handleInputChange}
-                                required
-                              />
-
-                              <label htmlFor="ubopep">
-                                Politically Exposed Person (PEP)*:
-                              </label>
-                              <select
-                                id="ubopep"
-                                name="ubopep"
-                                value={formData.ubopep}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Is the person a PEP?</option>
-                                {pepList.map((peplist) => (
-                                  <option
-                                    ID={peplist.ID._text}
-                                    VALUE={peplist.VALUE._text}
-                                    isActive={peplist.isActive._text}
+                                    <option value="">Select Occupation</option>
+                                    {occupationList.map((occupation) => (
+                                      <option
+                                        key={
+                                          occupation.CustTypeID_Child_SUB._text
+                                        }
+                                        value={
+                                          occupation.CustTypeID_Child_SUB._text
+                                        }
+                                        CustTypeName_Child_SUB={
+                                          occupation.CustTypeName_Child_SUB
+                                            ._text
+                                        }
+                                      >
+                                        {
+                                          occupation.CustTypeName_Child_SUB
+                                            ._text
+                                        }
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="uboexpectedincome">
+                                    Expected Income Range Annually
+                                  </label>
+                                  <input
+                                    type="number"
+                                    id="uboexpectedincome"
+                                    name="uboexpectedincome"
+                                    placeholder="Enter expected income (e.g., 50000)"
+                                    value={formData.uboexpectedincome}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="ubopep">PEP *:</label>
+                                  <select
+                                    id="ubopep"
+                                    name="ubopep"
+                                    value={formData.ubopep}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {peplist.VALUE._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="uboshareholding">
-                                % Shareholding*:
-                              </label>
-                              <input
-                                type="number"
-                                id="uboshareholding"
-                                name="uboshareholding"
-                                placeholder="Enter % Shareholding (e.g., -10)"
-                                value={formData.uboshareholding}
-                                onChange={(e) => {
-                                  const value = Number(e.target.value); // Allow negative values
-                                  setFormData({
-                                    ...formData,
-                                    uboshareholding: value,
-                                  });
-                                }}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  margin: "5px 0",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }} // Basic styling
-                              />
-
-                              <label htmlFor="ubodualNationality">
-                                Dual Nationality*:
-                              </label>
-                              <select
-                                id="ubodualNationality"
-                                name="ubodualNationality"
-                                value={formData.ubodualNationality}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  margin: "5px 0",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }} // Basic styling
-                              >
-                                <option value="">Select a Country</option>
-
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">
+                                      Is the person a PEP?
+                                    </option>
+                                    {pepList.map((peplist) => (
+                                      <option
+                                        ID={peplist.ID._text}
+                                        VALUE={peplist.VALUE._text}
+                                        isActive={peplist.isActive._text}
+                                      >
+                                        {peplist.VALUE._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="uboshareholding">
+                                    % Shareholding*:
+                                  </label>
+                                  <input
+                                    type="number"
+                                    id="uboshareholding"
+                                    name="uboshareholding"
+                                    placeholder="Enter % Shareholding (e.g., -10)"
+                                    value={formData.uboshareholding}
+                                    onChange={(e) => {
+                                      const value = Number(e.target.value); // Allow negative values
+                                      setFormData({
+                                        ...formData,
+                                        uboshareholding: value,
+                                      });
+                                    }}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      margin: "5px 0",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }} // Basic styling
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="ubodualNationality">
+                                    Dual Nationality*:
+                                  </label>
+                                  <select
+                                    id="ubodualNationality"
+                                    name="ubodualNationality"
+                                    value={formData.ubodualNationality}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      margin: "5px 0",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }} // Basic styling
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
+                                    <option value="">Select a Country</option>
 
-                              {/* ID Type Dropdown */}
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  {/* ID Type Dropdown */}
 
-                              <label htmlFor="uboidType">ID Type</label>
-                              <select
-                                id="uboidType"
-                                name="uboidType"
-                                value={formData.uboidType}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              >
-                                <option value="">Select ID Type</option>
-                                {trIdentifiertypeINDList.map((idTypes) => (
-                                  <option
-                                    key={idTypes.ROW_ID._text}
-                                    value={idTypes.ROW_ID._text}
-                                    data-id-type={idTypes.IDType._text}
+                                  <label htmlFor="uboidType">ID Type</label>
+                                  <select
+                                    id="uboidType"
+                                    name="uboidType"
+                                    value={formData.uboidType}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
                                   >
-                                    {idTypes.IDType._text}
+                                    <option value="">Select ID Type</option>
+                                    {trIdentifiertypeINDList.map((idTypes) => (
+                                      <option
+                                        key={idTypes.ROW_ID._text}
+                                        value={idTypes.ROW_ID._text}
+                                        data-id-type={idTypes.IDType._text}
+                                      >
+                                        {idTypes.IDType._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  {/* Number Input Field */}
+
+                                  <label htmlFor="uboidNumber">Number</label>
+                                  <input
+                                    type="text"
+                                    id="uboidNumber"
+                                    name="uboidNumber"
+                                    placeholder="Enter ID Number"
+                                    value={formData.uboidNumber}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  {/* ID Expiry Datepicker */}
+
+                                  <label htmlFor="uboidExpiryDate">
+                                    ID Expiry
+                                  </label>
+                                  <input
+                                    type="date"
+                                    id="uboidExpiryDate"
+                                    name="uboidExpiryDate"
+                                    value={formData.uboidExpiryDate}
+                                    onChange={handleInputChange}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                              <div className="form-field">
+                                {/* ID Place of Issue Dropdown */}
+                                <label htmlFor="uboidPlaceOfIssue">
+                                  ID Place of Issue
+                                </label>
+                                <select
+                                  id="uboidPlaceOfIssue"
+                                  name="uboidPlaceOfIssue"
+                                  value={formData.uboidPlaceOfIssue}
+                                  onChange={handleInputChange}
+                                  required
+                                  style={{
+                                    width: "100%",
+                                    padding: "8px",
+                                    border: "1px solid #ccc",
+                                    borderRadius: "4px",
+                                  }}
+                                >
+                                  <option value="">
+                                    Select Place of Issue
                                   </option>
-                                ))}
-                              </select>
-
-                              {/* Number Input Field */}
-
-                              <label htmlFor="uboidNumber">Number</label>
-                              <input
-                                type="text"
-                                id="uboidNumber"
-                                name="uboidNumber"
-                                placeholder="Enter ID Number"
-                                value={formData.uboidNumber}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              />
-
-                              {/* ID Expiry Datepicker */}
-
-                              <label htmlFor="uboidExpiryDate">ID Expiry</label>
-                              <input
-                                type="date"
-                                id="uboidExpiryDate"
-                                name="uboidExpiryDate"
-                                value={formData.uboidExpiryDate}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              />
-
-                              {/* ID Place of Issue Dropdown */}
-                              <label htmlFor="uboidPlaceOfIssue">
-                                ID Place of Issue
-                              </label>
-                              <select
-                                id="uboidPlaceOfIssue"
-                                name="uboidPlaceOfIssue"
-                                value={formData.uboidPlaceOfIssue}
-                                onChange={handleInputChange}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }}
-                              >
-                                <option value="">Select Place of Issue</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
-                                  >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-
-                              {/* <button
-                          type="button"
-                          className="save-customer-btn"
-                          onClick={saveCustomer}
-                        >
-                          Save UBO
-                        </button> */}
+                                  {countryList.map((countries) => (
+                                    <option
+                                      key={countries.CountryID._text}
+                                      value={countries.CUBF._text}
+                                    >
+                                      {countries.CountryName._text}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
                             </>
                           )}{" "}
                         </>
@@ -4737,141 +5069,170 @@ const PersonalInformation = (userDetail) => {
                         <>
                           {!isShareholderDetCollapsed && (
                             <>
-                              <label htmlFor="fullnametrust">
-                                Full Name Of TRUST*:
-                              </label>
-                              <input
-                                type="text"
-                                id="trustname"
-                                name="trustname"
-                                placeholder="Enter Full Name of Trust"
-                                value={formData.trustname}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              {errors.trustname && (
-                                <p style={{ color: "red" }}>
-                                  {errors.trustname}
-                                </p>
-                              )}
-                              <label htmlFor="shtrustregistered">
-                                Trust Registered
-                              </label>
-                              <select
-                                id="shtrustregistered"
-                                name="shtrustregistered"
-                                value={formData.shtrustregistered}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Option</option>
-                                <option value="YES">Yes</option>
-                                <option value="NO">No</option>
-                              </select>
-                              <label htmlFor="shtrusttypeid">
-                                Type of Trust
-                              </label>
-                              <select
-                                id="shtrusttypeid"
-                                name="shtrusttypeid"
-                                value={formData.shtrusttypeid}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Type of Trust</option>
-                                {trustTypeList.map((typetrust) => (
-                                  <option
-                                    key={typetrust.TrustTypeID._text}
-                                    value={typetrust.TrustTypeID._text}
-                                    TrustType={typetrust.TrustType._text}
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="fullnametrust">
+                                    Full Name Of TRUST*:
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="trustname"
+                                    name="trustname"
+                                    placeholder="Enter Full Name of Trust"
+                                    value={formData.trustname}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+
+                                  {!formData.trustname && (
+                                    <p style={{ color: "red" }}>
+                                      {errors.trustname}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shtrustregistered">
+                                    Trust Registered
+                                  </label>
+                                  <select
+                                    id="shtrustregistered"
+                                    name="shtrustregistered"
+                                    value={formData.shtrustregistered}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {typetrust.TrustType._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="shjurisdictionoflaw">
-                                Jurisdiction of Law
-                              </label>
-                              <select
-                                id="shjurisdictionoflaw"
-                                name="shjurisdictionoflaw"
-                                value={formData.shjurisdictionoflaw}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="">Select Jurisdiction</option>
-                                {countryList.map((countries) => (
-                                  <option
-                                    key={countries.CountryID._text}
-                                    value={countries.CUBF._text}
+                                    <option value="">Select Option</option>
+                                    <option value="YES">Yes</option>
+                                    <option value="NO">No</option>
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shtrusttypeid">
+                                    Type of Trust
+                                  </label>
+                                  <select
+                                    id="shtrusttypeid"
+                                    name="shtrusttypeid"
+                                    value={formData.shtrusttypeid}
+                                    onChange={handleInputChange}
+                                    required
                                   >
-                                    {countries.CountryName._text}
-                                  </option>
-                                ))}
-                              </select>
-                              <label htmlFor="shtrustregisteredaddress">
-                                Registered Address
-                              </label>
-                              <input
-                                type="text"
-                                id="shtrustregisteredaddress"
-                                name="shtrustregisteredaddress"
-                                placeholder="Enter Registered Address"
-                                value={formData.shtrustregisteredaddress}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="trustpercentage">
-                                % Shareholding
-                              </label>
-                              <input
-                                type="number"
-                                id="trustpercentage"
-                                name="trustpercentage"
-                                placeholder="Enter % Shareholding (e.g., -10)"
-                                value={formData.trustpercentage}
-                                onChange={(e) => {
-                                  const value = Number(e.target.value); // Allow negative values
-                                  setFormData({
-                                    ...formData,
-                                    trustpercentage: value,
-                                  });
-                                }}
-                                required
-                                style={{
-                                  width: "100%",
-                                  padding: "8px",
-                                  margin: "5px 0",
-                                  border: "1px solid #ccc",
-                                  borderRadius: "4px",
-                                }} // Basic styling
-                              />
-                              <label htmlFor="shnameoftrustee">
-                                Name of Trustee
-                              </label>
-                              <input
-                                type="text"
-                                id="shnameoftrustee"
-                                name="shnameoftrustee"
-                                placeholder="Enter Name of Trustee"
-                                value={formData.shnameoftrustee}
-                                onChange={handleInputChange}
-                                required
-                              />
-                              <label htmlFor="shtrusteetype">
-                                Trustee Type
-                              </label>
-                              <select
-                                id="shtrusteetype"
-                                name="shtrusteetype"
-                                value={formData.shtrusteetype}
-                                onChange={handleInputChange}
-                                required
-                              >
-                                <option value="0">Select Trustee Type</option>
-                                <option value="1">NATURAL PERSON</option>
-                                <option value="2">LEGAL ENTITIES</option>
-                              </select>
+                                    <option value="">
+                                      Select Type of Trust
+                                    </option>
+                                    {trustTypeList.map((typetrust) => (
+                                      <option
+                                        key={typetrust.TrustTypeID._text}
+                                        value={typetrust.TrustTypeID._text}
+                                        TrustType={typetrust.TrustType._text}
+                                      >
+                                        {typetrust.TrustType._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="shjurisdictionoflaw">
+                                    Jurisdiction of Law
+                                  </label>
+                                  <select
+                                    id="shjurisdictionoflaw"
+                                    name="shjurisdictionoflaw"
+                                    value={formData.shjurisdictionoflaw}
+                                    onChange={handleInputChange}
+                                    required
+                                  >
+                                    <option value="">
+                                      Select Jurisdiction
+                                    </option>
+                                    {countryList.map((countries) => (
+                                      <option
+                                        key={countries.CountryID._text}
+                                        value={countries.CUBF._text}
+                                      >
+                                        {countries.CountryName._text}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shtrustregisteredaddress">
+                                    Registered Address
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="shtrustregisteredaddress"
+                                    name="shtrustregisteredaddress"
+                                    placeholder="Enter Registered Address"
+                                    value={formData.shtrustregisteredaddress}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="trustpercentage">
+                                    % Shareholding
+                                  </label>
+                                  <input
+                                    type="number"
+                                    id="trustpercentage"
+                                    name="trustpercentage"
+                                    placeholder="Enter % Shareholding (e.g., -10)"
+                                    value={formData.trustpercentage}
+                                    onChange={(e) => {
+                                      const value = Number(e.target.value); // Allow negative values
+                                      setFormData({
+                                        ...formData,
+                                        trustpercentage: value,
+                                      });
+                                    }}
+                                    required
+                                    style={{
+                                      width: "100%",
+                                      padding: "8px",
+                                      margin: "5px 0",
+                                      border: "1px solid #ccc",
+                                      borderRadius: "4px",
+                                    }} // Basic styling
+                                  />
+                                </div>
+                              </div>
+                              <div className="form-row">
+                                <div className="form-field">
+                                  <label htmlFor="shnameoftrustee">
+                                    Name of Trustee
+                                  </label>
+                                  <input
+                                    type="text"
+                                    id="shnameoftrustee"
+                                    name="shnameoftrustee"
+                                    placeholder="Enter Name of Trustee"
+                                    value={formData.shnameoftrustee}
+                                    onChange={handleInputChange}
+                                    required
+                                  />
+                                </div>
+                                <div className="form-field">
+                                  <label htmlFor="shtrusteetype">
+                                    Trustee Type
+                                  </label>
+                                  <select
+                                    id="shtrusteetype"
+                                    name="shtrusteetype"
+                                    value={formData.shtrusteetype}
+                                    onChange={handleInputChange}
+                                    required
+                                  >
+                                    <option value="0">
+                                      Select Trustee Type
+                                    </option>
+                                    <option value="1">NATURAL PERSON</option>
+                                    <option value="2">LEGAL ENTITIES</option>
+                                  </select>
+                                </div>
+                              </div>
                             </>
                           )}
                         </>
@@ -4903,365 +5264,408 @@ const PersonalInformation = (userDetail) => {
                   </h3>
                   {!isDirectorDetCollapsed && (
                     <>
-                      <label htmlFor="drfirstname">First Name*:</label>
-                      <input
-                        type="text"
-                        id="drfirstname"
-                        name="drfirstname"
-                        placeholder="Enter First Name"
-                        value={formData.drfirstname}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.drfirstname && (
-                        <p style={{ color: "red" }}>{errors.drfirstname}</p>
-                      )}
-                      <label htmlFor="drlastname">Last Name*:</label>
-                      <input
-                        type="text"
-                        id="drlastname"
-                        name="drlastname"
-                        placeholder="Enter Last Name"
-                        value={formData.drlastname}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.drlastname && (
-                        <p style={{ color: "red" }}>{errors.drlastname}</p>
-                      )}
-                      <label htmlFor="drcountryofresidence">
-                        Country of Residence*:
-                      </label>
-                      <select
-                        id="drcountryofresidence"
-                        name="drcountryofresidence"
-                        value={formData.drcountryofresidence}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Country</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.drcountryofresidence && (
-                        <p style={{ color: "red" }}>
-                          {errors.drcountryofresidence}
-                        </p>
-                      )}
-                      <label htmlFor="drnationality">Nationality*:</label>
-                      <select
-                        id="drnationality"
-                        name="drnationality"
-                        value={formData.drnationality}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Nationality</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.drnationality && (
-                        <p style={{ color: "red" }}>{errors.drnationality}</p>
-                      )}
-                      <label htmlFor="drdateofbirth">Date of Birth*:</label>
-                      <input
-                        type="date"
-                        id="drdateofbirth"
-                        name="drdateofbirth"
-                        value={formData.drdateofbirth}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.drdateofbirth && (
-                        <p style={{ color: "red" }}>{errors.drdateofbirth}</p>
-                      )}
-                      <label htmlFor="drphone">Phone*:</label>
-                      <input
-                        type="tel"
-                        id="drphone"
-                        name="drphone"
-                        placeholder="Enter Phone Number"
-                        value={formData.drphone}
-                        onChange={handleInputChange}
-                        // disabled
-                        required
-                      />
-                      {errors.drphone && (
-                        <p style={{ color: "red" }}>{errors.drphone}</p>
-                      )}
-                      <label htmlFor="drplaceofbirth">Place of Birth</label>
-                      <select
-                        id="drplaceofbirth"
-                        name="drplaceofbirth"
-                        value={formData.drplaceofbirth}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Place of Birth</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
-                          >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-
-                      <label htmlFor="dremail">Email</label>
-                      <input
-                        type="email"
-                        id="dremail"
-                        name="dremail"
-                        placeholder="Enter Email"
-                        value={formData.dremail}
-                        onChange={handleInputChange}
-                        // disabled
-                        required
-                      />
-                      <label htmlFor="draddress">Address</label>
-                      <input
-                        type="text"
-                        id="draddress"
-                        name="draddress"
-                        placeholder="Enter Address"
-                        value={formData.draddress}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      <label htmlFor="drcity">City*:</label>
-                      <input
-                        type="text"
-                        id="drcity"
-                        name="drcity"
-                        placeholder="Enter City"
-                        value={formData.drcity}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.drcity && (
-                        <p style={{ color: "red" }}>{errors.drcity}</p>
-                      )}
-                      <label htmlFor="droccupation">Occupation</label>
-                      <select
-                        id="droccupation"
-                        name="droccupation"
-                        value={formData.droccupation}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Select Occupation</option>
-                        {occupationList.map((occupation) => (
-                          <option
-                            key={occupation.CustTypeID_Child_SUB._text}
-                            value={occupation.CustTypeID_Child_SUB._text}
-                            CustTypeName_Child_SUB={
-                              occupation.CustTypeName_Child_SUB._text
-                            }
-                          >
-                            {occupation.CustTypeName_Child_SUB._text}
-                          </option>
-                        ))}
-                      </select>
-
-                      <label htmlFor="drpep">
-                        Politically Exposed Person (PEP)
-                      </label>
-                      <select
-                        id="drpep"
-                        name="drpep"
-                        value={formData.drpep}
-                        onChange={handleInputChange}
-                        required
-                      >
-                        <option value="">Is the person a PEP?</option>
-                        {pepList.map((peplist) => (
-                          <option
-                            ID={peplist.ID._text}
-                            VALUE={peplist.VALUE._text}
-                            isActive={peplist.isActive._text}
-                          >
-                            {peplist.VALUE._text}
-                          </option>
-                        ))}
-                      </select>
-                      <div style={{ display: "flex", gap: "20px" }}>
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "flex-start",
-                          }}
-                        >
-                          <label htmlFor="drisdirector">
-                            Is CEO/Manager Director?
-                          </label>
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label htmlFor="drfirstname">First Name*:</label>
                           <input
-                            type="checkbox"
-                            id="drisdirector"
-                            name="drisdirector"
-                            checked={formData.drisdirector}
-                            onChange={handleCheckboxInputChange}
-                            style={{
-                              marginTop: "8px",
-                              accentColor: colors.MAIN_COLOR,
-                            }} // Optional spacing
+                            type="text"
+                            id="drfirstname"
+                            name="drfirstname"
+                            placeholder="Enter First Name"
+                            value={formData.drfirstname}
+                            onChange={handleInputChange}
+                            required
+                          />
+                          {!formData.drfirstname && (
+                            <p style={{ color: "red" }}>{errors.drfirstname}</p>
+                          )}
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="drlastname">Last Name*:</label>
+                          <input
+                            type="text"
+                            id="drlastname"
+                            name="drlastname"
+                            placeholder="Enter Last Name"
+                            value={formData.drlastname}
+                            onChange={handleInputChange}
+                            required
+                          />
+                          {!formData.drlastname && (
+                            <p style={{ color: "red" }}>{errors.drlastname}</p>
+                          )}
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="drcountryofresidence">
+                            Country of Residence*:
+                          </label>
+                          <select
+                            id="drcountryofresidence"
+                            name="drcountryofresidence"
+                            value={formData.drcountryofresidence}
+                            onChange={handleInputChange}
+                            required
+                          >
+                            <option value="">Select Country</option>
+                            {countryList.map((countries) => (
+                              <option
+                                key={countries.CountryID._text}
+                                value={countries.CUBF._text}
+                              >
+                                {countries.CountryName._text}
+                              </option>
+                            ))}
+                          </select>
+                          {!formData.drcountryofresidence && (
+                            <p style={{ color: "red" }}>
+                              {errors.drcountryofresidence}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label htmlFor="drnationality">Nationality*:</label>
+                          <select
+                            id="drnationality"
+                            name="drnationality"
+                            value={formData.drnationality}
+                            onChange={handleInputChange}
+                            required
+                          >
+                            <option value="">Select Nationality</option>
+                            {countryList.map((countries) => (
+                              <option
+                                key={countries.CountryID._text}
+                                value={countries.CUBF._text}
+                              >
+                                {countries.CountryName._text}
+                              </option>
+                            ))}
+                          </select>
+                          {!formData.drnationality && (
+                            <p style={{ color: "red" }}>
+                              {errors.drnationality}
+                            </p>
+                          )}
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="drdateofbirth">Date of Birth*:</label>
+                          <input
+                            type="date"
+                            id="drdateofbirth"
+                            name="drdateofbirth"
+                            value={formData.drdateofbirth}
+                            onChange={handleInputChange}
+                            required
+                          />
+                          {!formData.drdateofbirth && (
+                            <p style={{ color: "red" }}>
+                              {errors.drdateofbirth}
+                            </p>
+                          )}
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="drphone">Phone*:</label>
+                          <input
+                            type="tel"
+                            id="drphone"
+                            name="drphone"
+                            placeholder="Enter Phone Number"
+                            value={formData.drphone}
+                            onChange={handleInputChange}
+                            // disabled
+                            required
+                          />
+                          {!formData.drphone && (
+                            <p style={{ color: "red" }}>{errors.drphone}</p>
+                          )}
+                        </div>
+                      </div>
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label htmlFor="drplaceofbirth">Place of Birth</label>
+                          <select
+                            id="drplaceofbirth"
+                            name="drplaceofbirth"
+                            value={formData.drplaceofbirth}
+                            onChange={handleInputChange}
+                            required
+                          >
+                            <option value="">Select Place of Birth</option>
+                            {countryList.map((countries) => (
+                              <option
+                                key={countries.CountryID._text}
+                                value={countries.CUBF._text}
+                              >
+                                {countries.CountryName._text}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="dremail">Email</label>
+                          <input
+                            type="email"
+                            id="dremail"
+                            name="dremail"
+                            placeholder="Enter Email"
+                            value={formData.dremail}
+                            onChange={handleInputChange}
+                            // disabled
+                            required
                           />
                         </div>
-
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "flex-start",
-                          }}
-                        >
-                          <label htmlFor="drisrepresent">
-                            Is Representative?
-                          </label>
+                        <div className="form-field">
+                          <label htmlFor="draddress">Address</label>
                           <input
-                            type="checkbox"
-                            id="drisrepresent"
-                            name="drisrepresent"
-                            checked={formData.drisrepresent}
-                            onChange={handleCheckboxInputChange}
-                            style={{
-                              marginTop: "8px",
-                              accentColor: colors.MAIN_COLOR,
-                            }} // Optional spacing
+                            type="text"
+                            id="draddress"
+                            name="draddress"
+                            placeholder="Enter Address"
+                            value={formData.draddress}
+                            onChange={handleInputChange}
+                            required
                           />
                         </div>
                       </div>
-
-                      <label htmlFor="drdualnationality">
-                        Dual Nationality
-                      </label>
-                      <select
-                        id="drdualnationality"
-                        name="drdualnationality"
-                        value={formData.drdualnationality}
-                        onChange={handleInputChange}
-                        required
-                        style={{
-                          width: "100%",
-                          padding: "8px",
-                          margin: "5px 0",
-                          border: "1px solid #ccc",
-                          borderRadius: "4px",
-                        }} // Basic styling
-                      >
-                        <option value="">Select a Country</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label htmlFor="drcity">City*:</label>
+                          <input
+                            type="text"
+                            id="drcity"
+                            name="drcity"
+                            placeholder="Enter City"
+                            value={formData.drcity}
+                            onChange={handleInputChange}
+                            required
+                          />
+                          {!formData.drcity && (
+                            <p style={{ color: "red" }}>{errors.drcity}</p>
+                          )}
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="droccupation">Occupation</label>
+                          <select
+                            id="droccupation"
+                            name="droccupation"
+                            value={formData.droccupation}
+                            onChange={handleInputChange}
+                            required
                           >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
-
-                      {/* ID Type Dropdown */}
-                      <label htmlFor="dridtype">ID Type</label>
-                      <select
-                        id="dridtype"
-                        name="dridtype"
-                        value={formData.dridtype}
-                        onChange={handleInputChange}
-                        required
-                        style={{
-                          width: "100%",
-                          padding: "8px",
-                          border: "1px solid #ccc",
-                          borderRadius: "4px",
-                        }}
-                      >
-                        <option value="">Select ID Type</option>
-                        {trIdentifiertypeINDList.map((idTypes) => (
-                          <option
-                            key={idTypes.ROW_ID._text}
-                            value={idTypes.ROW_ID._text}
-                            data-id-type={idTypes.IDType._text}
+                            <option value="">Select Occupation</option>
+                            {occupationList.map((occupation) => (
+                              <option
+                                key={occupation.CustTypeID_Child_SUB._text}
+                                value={occupation.CustTypeID_Child_SUB._text}
+                                CustTypeName_Child_SUB={
+                                  occupation.CustTypeName_Child_SUB._text
+                                }
+                              >
+                                {occupation.CustTypeName_Child_SUB._text}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="form-field">
+                          <label htmlFor="drpep">PEP</label>
+                          <select
+                            id="drpep"
+                            name="drpep"
+                            value={formData.drpep}
+                            onChange={handleInputChange}
+                            required
                           >
-                            {idTypes.IDType._text}
-                          </option>
-                        ))}
-                      </select>
-
-                      {/* Number Input Field */}
-                      <label htmlFor="dridnumber">Number</label>
-                      <input
-                        type="text"
-                        id="dridnumber"
-                        name="dridnumber"
-                        placeholder="Enter ID Number"
-                        value={formData.dridnumber}
-                        onChange={handleInputChange}
-                        required
-                        style={{
-                          width: "100%",
-                          padding: "8px",
-                          border: "1px solid #ccc",
-                          borderRadius: "4px",
-                        }}
-                      />
-
-                      {/* ID Expiry Datepicker */}
-                      <label htmlFor="dridexpirydate">ID Expiry</label>
-                      <input
-                        type="date"
-                        id="dridexpirydate"
-                        name="dridexpirydate"
-                        value={formData.dridexpirydate}
-                        onChange={handleInputChange}
-                        required
-                        style={{
-                          width: "100%",
-                          padding: "8px",
-                          border: "1px solid #ccc",
-                          borderRadius: "4px",
-                        }}
-                      />
-
-                      {/* ID Place of Issue Dropdown */}
-                      <label htmlFor="dridplaceofissue">
-                        ID Place of Issue
-                      </label>
-                      <select
-                        id="dridplaceofissue"
-                        name="dridplaceofissue"
-                        value={formData.dridplaceofissue}
-                        onChange={handleInputChange}
-                        required
-                        style={{
-                          width: "100%",
-                          padding: "8px",
-                          border: "1px solid #ccc",
-                          borderRadius: "4px",
-                        }}
-                      >
-                        <option value="">Select Place of Issue</option>
-                        {countryList.map((countries) => (
-                          <option
-                            key={countries.CountryID._text}
-                            value={countries.CUBF._text}
+                            <option value="">Is the person a PEP?</option>
+                            {pepList.map((peplist) => (
+                              <option
+                                ID={peplist.ID._text}
+                                VALUE={peplist.VALUE._text}
+                                isActive={peplist.isActive._text}
+                              >
+                                {peplist.VALUE._text}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                      <div className="form-field">
+                        <div style={{ display: "flex", gap: "20px" }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              alignItems: "flex-start",
+                            }}
                           >
-                            {countries.CountryName._text}
-                          </option>
-                        ))}
-                      </select>
+                            <label htmlFor="drisdirector">
+                              Is CEO/Manager Director?
+                            </label>
+                            <input
+                              type="checkbox"
+                              id="drisdirector"
+                              name="drisdirector"
+                              checked={formData.drisdirector}
+                              onChange={handleCheckboxInputChange}
+                              style={{
+                                marginTop: "8px",
+                                accentColor: colors.MAIN_COLOR,
+                              }} // Optional spacing
+                            />
+                          </div>
+
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <label htmlFor="drisrepresent">
+                              Is Representative?
+                            </label>
+                            <input
+                              type="checkbox"
+                              id="drisrepresent"
+                              name="drisrepresent"
+                              checked={formData.drisrepresent}
+                              onChange={handleCheckboxInputChange}
+                              style={{
+                                marginTop: "8px",
+                                accentColor: colors.MAIN_COLOR,
+                              }} // Optional spacing
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="form-row">
+                        <div className="form-field">
+                          <label htmlFor="drdualnationality">
+                            Dual Nationality
+                          </label>
+                          <select
+                            id="drdualnationality"
+                            name="drdualnationality"
+                            value={formData.drdualnationality}
+                            onChange={handleInputChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "8px",
+                              margin: "5px 0",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                            }} // Basic styling
+                          >
+                            <option value="">Select a Country</option>
+                            {countryList.map((countries) => (
+                              <option
+                                key={countries.CountryID._text}
+                                value={countries.CUBF._text}
+                              >
+                                {countries.CountryName._text}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="form-field">
+                          {/* ID Type Dropdown */}
+                          <label htmlFor="dridtype">ID Type</label>
+                          <select
+                            id="dridtype"
+                            name="dridtype"
+                            value={formData.dridtype}
+                            onChange={handleInputChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "8px",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                            }}
+                          >
+                            <option value="">Select ID Type</option>
+                            {trIdentifiertypeINDList.map((idTypes) => (
+                              <option
+                                key={idTypes.ROW_ID._text}
+                                value={idTypes.ROW_ID._text}
+                                data-id-type={idTypes.IDType._text}
+                              >
+                                {idTypes.IDType._text}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                      <div className="form-row">
+                        <div className="form-field">
+                          {/* Number Input Field */}
+                          <label htmlFor="dridnumber">Number</label>
+                          <input
+                            type="text"
+                            id="dridnumber"
+                            name="dridnumber"
+                            placeholder="Enter ID Number"
+                            value={formData.dridnumber}
+                            onChange={handleInputChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "8px",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                            }}
+                          />
+                        </div>
+                        <div className="form-field">
+                          {/* ID Expiry Datepicker */}
+                          <label htmlFor="dridexpirydate">ID Expiry</label>
+                          <input
+                            type="date"
+                            id="dridexpirydate"
+                            name="dridexpirydate"
+                            value={formData.dridexpirydate}
+                            onChange={handleInputChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "8px",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                            }}
+                          />
+                        </div>
+                        <div className="form-field">
+                          {/* ID Place of Issue Dropdown */}
+                          <label htmlFor="dridplaceofissue">
+                            ID Place of Issue
+                          </label>
+                          <select
+                            id="dridplaceofissue"
+                            name="dridplaceofissue"
+                            value={formData.dridplaceofissue}
+                            onChange={handleInputChange}
+                            required
+                            style={{
+                              width: "100%",
+                              padding: "8px",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                            }}
+                          >
+                            <option value="">Select Place of Issue</option>
+                            {countryList.map((countries) => (
+                              <option
+                                key={countries.CountryID._text}
+                                value={countries.CUBF._text}
+                              >
+                                {countries.CountryName._text}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
                       <button
                         type="button"
                         className="save-customer-btn"
@@ -5295,7 +5699,7 @@ const PersonalInformation = (userDetail) => {
                         onChange={handleInputChange}
                         required
                       />
-                      {errors.bankname && (
+                      {!formData.bankname && (
                         <p style={{ color: "red" }}>{errors.bankname}</p>
                       )}
 
@@ -5312,7 +5716,7 @@ const PersonalInformation = (userDetail) => {
                         <option value="2">Fixed</option>
                         <option value="3">Current</option>
                       </select>
-                      {errors.bankacctype && (
+                      {!formData.bankacctype && (
                         <p style={{ color: "red" }}>{errors.bankacctype}</p>
                       )}
                       <label htmlFor="bankcurrency">Currency*:</label>
@@ -5336,7 +5740,7 @@ const PersonalInformation = (userDetail) => {
                           </option>
                         ))}
                       </select>
-                      {errors.bankcurrency && (
+                      {!formData.bankcurrency && (
                         <p style={{ color: "red" }}>{errors.bankcurrency}</p>
                       )}
                       <label htmlFor="bankaccdetails">
@@ -5351,7 +5755,7 @@ const PersonalInformation = (userDetail) => {
                         onChange={handleInputChange}
                         required
                       />
-                      {errors.bankaccdetails && (
+                      {!formData.bankaccdetails && (
                         <p style={{ color: "red" }}>{errors.bankaccdetails}</p>
                       )}
                       <label htmlFor="bankaccnumber">Account Number*:</label>
@@ -5364,7 +5768,7 @@ const PersonalInformation = (userDetail) => {
                         onChange={handleInputChange}
                         required
                       />
-                      {errors.bankaccnumber && (
+                      {!formData.bankaccnumber && (
                         <p style={{ color: "red" }}>{errors.bankaccnumber}</p>
                       )}
                       <label htmlFor="bankiban">IBAN*:</label>
@@ -5377,7 +5781,7 @@ const PersonalInformation = (userDetail) => {
                         onChange={handleInputChange}
                         required
                       />
-                      {errors.bankiban && (
+                      {!formData.bankiban && (
                         <p style={{ color: "red" }}>{errors.bankiban}</p>
                       )}
                       <label htmlFor="bankswift">SWIFT/BIC*:</label>
@@ -5390,7 +5794,7 @@ const PersonalInformation = (userDetail) => {
                         onChange={handleInputChange}
                         required
                       />
-                      {errors.bankswift && (
+                      {!formData.bankswift && (
                         <p style={{ color: "red" }}>{errors.bankswift}</p>
                       )}
                       <label htmlFor="bankmodesignatory">
@@ -5418,7 +5822,7 @@ const PersonalInformation = (userDetail) => {
                           )
                         )}
                       </select>
-                      {errors.bankmodesignatory && (
+                      {!formData.bankmodesignatory && (
                         <p style={{ color: "red" }}>
                           {errors.bankmodesignatory}
                         </p>
@@ -5437,7 +5841,7 @@ const PersonalInformation = (userDetail) => {
                         <option value="YES">Yes</option>
                         <option value="NO">NO</option>
                       </select>
-                      {errors.bankinernetbanking && (
+                      {!formData.bankinernetbanking && (
                         <p style={{ color: "red" }}>
                           {errors.bankinernetbanking}
                         </p>
@@ -5460,7 +5864,7 @@ const PersonalInformation = (userDetail) => {
                           </option>
                         ))}
                       </select>
-                      {errors.banksignatories && (
+                      {!formData.banksignatories && (
                         <p style={{ color: "red" }}>{errors.banksignatories}</p>
                       )}
                       <button
@@ -5488,13 +5892,22 @@ const PersonalInformation = (userDetail) => {
         <div className="button-container">
           {step > 1 && step < 5 && (
             <button className="prev-button" onClick={handlePreviousStep}>
-              Previous
+              <img
+                src={require("../../assets/images/previousbtn.png")} // replace with your image path
+                alt="Previous"
+                className="button-image"
+              />
+              {/* Previous */}
             </button>
           )}
 
           {step < 5 ? (
             <button className="next-button" onClick={handleNextStep}>
-              Next
+              <img
+                src={require("../../assets/images/nextbtn.png")} // replace with your image path
+                alt="Previous"
+                className="button-image"
+              />
             </button>
           ) : (
             <button className="complete-button" onClick={handleComplete}>

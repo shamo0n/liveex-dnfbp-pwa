@@ -23,7 +23,7 @@ const VerificationPage = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const [isIdAvailable, setIsIdAvailable] = useState(true); // State to track if the ID is available
+  const [isIdAvailable, setIsIdAvailable] = useState(null); // Initial state as null to indicate loading
   const { authUser, isLoggedIn, setIsLoggedIn, setAuthUser } = useAuth();
 
   // Email validation function
@@ -37,12 +37,12 @@ const VerificationPage = () => {
     const phoneRegex = /^[0-9]{10}$/;
     return phoneRegex.test(phoneNumber);
   };
+
   useEffect(() => {
     // This effect will only run once when the component mounts
     const newCSCoreSysID = generateCSCoreSysID();
     localStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
 
-    // setCsCoreSysID(newCSCoreSysID); // Set the generated ID in state
     console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
   }, []); // Empty dependency array to run only on mount
 
@@ -52,7 +52,7 @@ const VerificationPage = () => {
       console.log("ID from URL:", id);
       fetchCompanyDetails(id);
     } else {
-      setIsIdAvailable(false); // Set the flag to false if ID is not available
+      setIsIdAvailable(false); // Set flag to false if ID is not available
     }
   }, [id]);
 
@@ -76,6 +76,7 @@ const VerificationPage = () => {
     return `${datePart}-${id}`;
   };
   const OTP = Math.floor(1000 + Math.random() * 9000).toString();
+
   // Handle the company details API call
   const fetchCompanyDetails = async (companyId) => {
     const body = {
@@ -105,15 +106,15 @@ const VerificationPage = () => {
     const { children } = response.responseBody;
     const isErrorMessage = children[1]?.value === "true";
     const message = children[2]?.value || "No message available";
-    console.log("@ERRRORRRRRRRRRR", isErrorMessage);
+    console.log("@ERROR:", isErrorMessage);
     console.log(message);
-    console.log(children);
 
-    if (isErrorMessage === true) {
+    if (isErrorMessage) {
       console.error(`Error: ${message}`);
       setIsIdAvailable(false); // Mark ID as unavailable on error
     } else {
       console.log(`Success: ${message}`);
+      setIsIdAvailable(true); // Mark ID as available on success
       const companyDetails = {
         companyName: children[4]?.value || "N/A",
         companyCode: children[5]?.value || "N/A",
@@ -219,7 +220,8 @@ const VerificationPage = () => {
     }
   };
 
-  if (!isIdAvailable) {
+  if (isIdAvailable === false) {
+    localStorage.clear();
     return <Navigate to="/error" />; // Redirect to error page if ID is not available
   }
 

@@ -1,13 +1,14 @@
 /* Root style for layout and background */
-html, body {
-
+.Main-wrapper {
+  min-height: 100vh;
   height: 100%;
   width: 100%; 
-  background-image: url('../../assets/images/background1.png'); 
+  background-image: url('../../assets/images/backgroundSec.png'); 
   background-attachment: fixed; /* Fix the background in place */
   background-size: cover; /* Ensure the background covers the entire viewport */
   background-repeat: no-repeat; /* Prevent the background from repeating */
   background-position: center; /* Center the background image */
+  box-sizing: border-box;
 }
 /* Container for form */
 .company-info-container {
@@ -15,7 +16,7 @@ html, body {
   margin: auto;
   margin-top: 30px;
   padding: 30px;
-  border-radius: 10px;
+  border-radius: 30px;
   background-color: #fff;
   box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.1);
   transition: 0.3s ease;
@@ -35,7 +36,8 @@ html, body {
   align-items: center;
   margin-bottom: 20px;
   padding-bottom: 15px;
-  border-bottom: 2px solid #f1f1f1;
+  justify-content: center;
+  /* border-bottom: 2px solid #f1f1f1; */
 }
 
 .company-logo {
@@ -49,13 +51,40 @@ html, body {
   margin-bottom: 10px; 
   margin-right: 20px;
   /* border-radius: 50%;
-  border: 2px solid rgb(223, 78, 78); */
+  border: 2px solid #701E7D; */
 }
 
 .company-name {
   font-size: 26px;
   font-weight: 600;
-  color: rgb(223, 78, 78);
+  color: #701E7D;
+}
+.getingstarted-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px; /* Optional padding for spacing */
+}
+
+.getingstarted-name {
+  font-family: Montserrat, sans-serif;
+  color: #701e7d;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px; /* Adjusted for better readability */
+}
+
+.getingstarted-text {
+  font-family: Montserrat, sans-serif;
+  color: #5C5C58;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  text-align: center;
+  max-width: 340px;
+  margin-top: 10px; /* Optional margin for spacing */
 }
 
 /* Steps Container */
@@ -64,15 +93,16 @@ html, body {
 }
 /* Step Line Styling */
 .step-line {
-  width: 100px; /* Adjust length of line as needed */
-  height: 4px;
+  width: 150px; /* Adjust length of line as needed */
+  height: 6px;
+  border-radius: 20px;
   background-color: #ddd;
   transition: background-color 0.3s ease;
   margin: 0 -10px; /* Adjust for spacing between steps */
 }
 
 .step-line.active {
-  background-color: #DF4E4E; /* Active color */
+  background-color: #701E7D; /* Active color */
 }
 /* Progress Indicator */
 .progress-indicator {
@@ -98,19 +128,20 @@ html, body {
 }
 
 .step-circle.active {
-  background-color: #DF4E4E;
+  background-color: #701E7D;
   color: white;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Form fields */
 .step {
-  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
 }
 
 .step h3 {
   font-size: 22px;
-  color: #DF4E4E;
+  color: #701E7D;
   margin-bottom: 15px;
 }
 
@@ -122,18 +153,22 @@ html, body {
 
 .step input,
 .step select {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  margin-bottom: 15px;
-  transition: border 0.3s ease;
+  width: 100%; /* Full width of the container */
+  padding: 12px; /* Padding for comfortable input space */
+  font-size: 16px; /* Font size for readability */
+  border: 1px solid #ddd; /* Light gray border */
+  border-radius: 6px; /* Rounded corners */
+  margin-bottom: 15px; /* Space between fields */
+  box-sizing: border-box; /* Includes padding and border in the element's total width */
+  transition: border-color 0.3s ease; /* Smooth border color transition */
 }
+
+
+
 
 .step input:focus,
 .step select:focus {
-  border-color:#DF4E4E; /* Change border color on focus */
+  border-color:#701E7D; /* Change border color on focus */
   outline: none; /* Remove default outline */
 }
 .step.completion-message {
@@ -153,7 +188,7 @@ html, body {
 }
 
 .message-text .highlight {
-  color: #DF4E4E; /* Professional  color for emphasis */
+  color: #701E7D; /* Professional  color for emphasis */
   font-weight: 600;
 }
 
@@ -163,40 +198,83 @@ html, body {
   justify-content: space-between;
   margin-top: 30px;
 }
-
-.next-button,
-.prev-button {
-  background-color: #DF4E4E;
-  color: white;
+/* Common Button Styling */
+.next-button, .prev-button {
+  width: 50px; /* Adjust the size as needed */
+  height: 50px;
+  background-color: transparent;
   border: none;
-  padding: 12px 24px;
-  font-size: 16px;
-  border-radius: 6px;
   cursor: pointer;
-  margin: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-/* Add hover effects for buttons */
-.next-button:hover,
-.prev-button:hover {
-  background-color: #DF4E4E; /* Darker shade for hover effect */
+/* Hover Effect */
+.next-button:hover, .prev-button:hover {
+  transform: scale(1.1); /* Scale up slightly */
+  opacity: 0.8; /* Reduce opacity slightly */
 }
+
+/* Method 1: Styling for Image Inside Button */
+.prev-button .button-image, .next-button .button-image {
+  width: 100%;
+  height: auto;
+}
+
 
 /* Upload content */
-.upload-content {
-  background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 15px;
-  width: 100%;           /* Fluid width to ensure responsiveness */
-  max-width: 200px;       /* Ensures it doesn’t get too large on big screens */
-  min-width: 130px;       /* Minimum width for smaller screens */
-  margin: 0 auto;
-  transition: box-shadow 0.3s ease;
+.upload-card {
   text-align: center;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 200px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.icon-image {
+  width: 150px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+h5 {
+  margin: 0;
+  font-size: 1em;
+  color: #333;
+}
+
+.id-preview {
+  margin-top: 10px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+.error-text {
+  color: #e74c3c;
+  font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+  .upload-container {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 .upload-content:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); */
 }
 
 .id-preview {
@@ -222,6 +300,67 @@ html, body {
   background-color: white;
   border-radius: 12px;
 }
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 150px; /* Adjust as needed */
+}
+/* Three fields per row on larger screens */
+@media (min-width: 992px) {
+  .form-field {
+    flex: 1 1 calc(33.33% - 15px); /* Increased gap for clarity */
+  }
+}
+
+/* Two fields per row on medium screens */
+@media (max-width: 992px) and (min-width: 600px) {
+  .form-field {
+    flex: 1 1 calc(50% - 15px); /* Two columns with a slightly larger gap */
+  }
+}
+
+/* One field per row on smaller screens */
+@media (max-width: 600px) {
+  .form-field {
+    flex: 1 1 100%; /* Single column for narrow screens */
+  }
+}
+/* Three fields per row on larger screens */
+@media (min-width: 768px) {
+  .form-field {
+    flex: 1 1 calc(33.33% - 10px); /* Three columns with gaps */
+  }
+}
+
+/* Two fields per row on medium screens */
+@media (max-width: 768px) {
+  .form-field {
+    flex: 1 1 calc(50% - 10px); /* Two columns with gaps */
+  }
+}
+
+/* One field per row on smaller screens */
+@media (max-width: 480px) {
+  .form-field {
+    flex: 1 1 100%;
+  }
+}
+
+.error-text {
+  color: red;
+  font-size: 0.85em;
+}
 
 /* General mobile responsiveness adjustments */
 @media (max-width: 768px) {
@@ -244,11 +383,7 @@ html, body {
     font-size: 14px; /* Smaller input font size for mobile */
   }
 
-  /* Stack buttons vertically on mobile devices */
-  .button-container {
-    flex-direction: column; /* Stack buttons on top of each other */
-    align-items: stretch; /* Make sure buttons take full width */
-  }
+ 
 /* Set the input fields to be full-width for mobile devices */
 input[type="text"],
 input[type="number"],
@@ -276,13 +411,12 @@ label {
   display: block; /* Ensure labels are on their own line */
   margin-bottom: 5px; /* Add spacing between label and input */
   font-size: 14px; /* Smaller font size for mobile readability */
-  color: #F8F8FF;
+  /* color: #F8F8FF; */
 }
-  .next-button,
-  .prev-button,
+
   .save-customer-btn,
   .complete-button {
-    background-color: #DF4E4E;
+    background-color: #701E7D;
     color: white;
     border: none;
     padding: 12px 24px;
@@ -351,7 +485,7 @@ input[type="checkbox"] {
 }
 
 .section-heading:hover {
-  background-color: rgb(223, 78, 78);
+  background-color: #701E7D;
   color: #fff;
   box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
 }
@@ -379,7 +513,7 @@ input[type="checkbox"] {
 
 .save-customer-btn {
   padding: 10px 20px;
-  background-color: rgb(223, 78, 78); /* Primary color */
+  background-color: #701E7D; /* Primary color */
   color: #fff; /* White text */
   border: none;
   border-radius: 5px;
@@ -390,7 +524,7 @@ input[type="checkbox"] {
 }
 
 .save-customer-btn:hover {
-  background-color: #DF4E4E  ; /* Darker on hover */
+  background-color: #701E7D  ; /* Darker on hover */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
 }
 
@@ -415,4 +549,33 @@ input[type="checkbox"] {
 
 .complete-button:hover {
   background-color: #45a049; /* Darker green on hover */
+}
+
+
+.customer-type-toggle {
+  display: flex;
+  gap: 20px; /* Spacing between options */
+}
+
+.radio-input {
+  display: none; /* Hide the actual radio input */
+}
+
+.toggle-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  text-align: center;
+}
+
+.toggle-image {
+  width: 148px;
+  height: 139px;
+}
+
+.toggle-option span {
+  margin-top: 8px; /* Spacing between image and label */
+  font-size: 14px;
+  color: #333;
 }

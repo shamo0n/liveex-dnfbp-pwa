@@ -96,7 +96,7 @@ const Otp = () => {
               />
             ))}
           </div>
-          <button type="submit" className="submit-button">
+          <button type="submit" className="verify-button">
             Verify OTP
           </button>
         </form>
