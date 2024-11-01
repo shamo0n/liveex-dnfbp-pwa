@@ -3,7 +3,7 @@ import xmljs from "xml-js";
 var XMLParser = require("react-xml-parser");
 
 export const colors = {
-  MAIN_COLOR: "#701E7D",
+  MAIN_COLOR: "#548CBA",
   // #2395f3' //'#273A9B',
   WHITE: "white",
   TEXT_FIELD_COLOR: "#fff",

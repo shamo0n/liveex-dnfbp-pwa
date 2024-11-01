@@ -2752,7 +2752,7 @@ const PersonalInformation = (userDetail) => {
                                 <div className="upload-content">
                                   <img
                                     src={
-                                      selectedIDBackImage
+                                      selectedIDFrontCroppedImage
                                         ? require("../../assets/images/selectedfront.png")
                                         : require("../../assets/images/unselectedfront.png")
                                     }

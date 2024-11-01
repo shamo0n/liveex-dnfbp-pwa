@@ -23,7 +23,7 @@ const styles = {
     zIndex: 9999, // Ensure it covers other elements
   },
   spinner: {
-    color: "#701E7D",
+    color: "#548CBA",
   },
 };
 

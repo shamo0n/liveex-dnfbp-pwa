@@ -31,7 +31,7 @@
 
 /* Verification Card */
 .verification-card {
-  background: linear-gradient(180deg, #DB8DC1 0%, #701E7D 100%);
+  background: linear-gradient(180deg, #79A9D1 0%, #548CBA 50%, #2D5F8A 100%);
   padding: 40px;
   border-radius: 20px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
@@ -108,7 +108,7 @@
   font-family: 'Concert One';
   line-height: 34px;
   text-align: center;
-  color: #701E7D;
+  color: #548CBA;
   margin-bottom: 20px;
   white-space: nowrap; 
   overflow: visible; 
@@ -135,8 +135,8 @@ color: #F8F8FF;
   color: #F8F8FF;
 }
 .form-control:focus {
-  border-color: #701E7D !important;
-  box-shadow: 0 0 8px rgba(112, 30, 125, 0.5) !important;
+  border-color: #548CBA !important;
+  box-shadow: 0 0 8px rgba(84, 140, 186, 0.403) !important;
   outline: none;
 }
 @media (min-width: 769px) {
