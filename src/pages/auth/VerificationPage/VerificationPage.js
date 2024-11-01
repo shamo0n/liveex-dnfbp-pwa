@@ -41,7 +41,7 @@ const VerificationPage = () => {
   useEffect(() => {
     // This effect will only run once when the component mounts
     const newCSCoreSysID = generateCSCoreSysID();
-    localStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
+    sessionStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
 
     console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
   }, []); // Empty dependency array to run only on mount
@@ -120,9 +120,11 @@ const VerificationPage = () => {
         companyCode: children[5]?.value || "N/A",
         email: children[9]?.value || "N/A",
         phone: children[10]?.value || "N/A",
+        userlogin: children[15]?.value || "N/A",
+        userpwd: children[16]?.value || "N/A",
       };
 
-      localStorage.setItem("companyDetails", JSON.stringify(companyDetails));
+      sessionStorage.setItem("companyDetails", JSON.stringify(companyDetails));
     }
   };
 
@@ -158,13 +160,16 @@ const VerificationPage = () => {
 
   // Send verification email API call
   const sendVerificationEmail = async (email) => {
-    const CompanyCode = "1007"; // Replace with actual company code
-    const UserName = "abdu"; // Replace with actual username
-    const Password = "111"; // Replace with actual password
-    const ClientName = "John Doe"; // Replace with actual client name
+    const details = JSON.parse(sessionStorage.getItem("companyDetails"));
+    console.log("@SENDVERIFICATIONEMAILdetails", details);
+
+    const CompanyCode = details.companyCode;
+    const UserName = details.userlogin;
+    const Password = details.userpwd;
+    const ClientName = details.companyName;
     const Title = "Account Verification";
     const Subject = "Verify Your Account";
-    const Body = ""; // Adjust as needed
+    const Body = "";
     const body = {
       CompanyCode,
       UserName,
@@ -221,8 +226,10 @@ const VerificationPage = () => {
   };
 
   if (isIdAvailable === false) {
-    localStorage.clear();
-    return <Navigate to="/error" />; // Redirect to error page if ID is not available
+    var url = "/error?ID=" + id;
+    sessionStorage.clear();
+
+    return <Navigate to={url} />; // Redirect to error page if ID is not available
   }
 
   return (

@@ -42,7 +42,7 @@ function ProofOfDocs({ userDetail }) {
   ];
 
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
     if (!isLoggedIn) {
       navigate("/login"); // Redirect to login if not logged in
     }

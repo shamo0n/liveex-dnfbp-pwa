@@ -13,8 +13,8 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 let inactivityTimeout;
 
 // Function to clear local storage
-const clearLocalStorage = () => {
-  localStorage.clear();
+const clearsessionStorage = () => {
+  sessionStorage.clear();
 };
 
 // Add event listener for visibility change
@@ -24,12 +24,12 @@ document.addEventListener("visibilitychange", () => {
     clearTimeout(inactivityTimeout);
   } else {
     // Set a timer to clear local storage after a certain period of inactivity
-    // inactivityTimeout = setTimeout(clearLocalStorage, 60000); // 60000 milliseconds = 1 minute
+    // inactivityTimeout = setTimeout(clearsessionStorage, 60000); // 60000 milliseconds = 1 minute
   }
 });
 
 // Clear local storage when the browser is closed
-// window.addEventListener("beforeunload", clearLocalStorage);
+// window.addEventListener("beforeunload", clearsessionStorage);
 
 root.render(
   <React.StrictMode>

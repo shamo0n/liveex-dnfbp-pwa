@@ -36,7 +36,7 @@ function Login() {
       setLoading(false);
       toast.error("Please enter a valid password");
     } else {
-      let tokenInfo = localStorage.getItem("@tokenInfo");
+      let tokenInfo = sessionStorage.getItem("@tokenInfo");
       tokenInfo = tokenInfo ? JSON.parse(tokenInfo) : null;
       console.log(JSON.stringify(userInput));
       const token = (tokenInfo && tokenInfo.token) || "";
@@ -104,31 +104,31 @@ function Login() {
         console.log(USER_DETAIL);
         console.log(USER_DETAIL.StatusId);
         store.dispatch({ type: "USER_DETAIL", USER_DETAIL });
-        localStorage.setItem("Email", USER_DETAIL.Email);
-        localStorage.setItem("ROW_ID_GID", USER_DETAIL.ROW_ID_GID);
-        localStorage.setItem("CUSTOMER_GID", USER_DETAIL.CUSTOMER_GID);
-        localStorage.setItem("COMPANY_GID", USER_DETAIL.COMPANY_GID);
-        localStorage.setItem("AGENT_GID", USER_DETAIL.AGENT_GID);
-        localStorage.setItem("LOGIN_ID", USER_DETAIL.StatusId);
-        localStorage.setItem("CustName", USER_DETAIL.CustName);
-        localStorage.setItem("Phone", USER_DETAIL.Phone);
+        sessionStorage.setItem("Email", USER_DETAIL.Email);
+        sessionStorage.setItem("ROW_ID_GID", USER_DETAIL.ROW_ID_GID);
+        sessionStorage.setItem("CUSTOMER_GID", USER_DETAIL.CUSTOMER_GID);
+        sessionStorage.setItem("COMPANY_GID", USER_DETAIL.COMPANY_GID);
+        sessionStorage.setItem("AGENT_GID", USER_DETAIL.AGENT_GID);
+        sessionStorage.setItem("LOGIN_ID", USER_DETAIL.StatusId);
+        sessionStorage.setItem("CustName", USER_DETAIL.CustName);
+        sessionStorage.setItem("Phone", USER_DETAIL.Phone);
 
-        localStorage.setItem(
+        sessionStorage.setItem(
           "@tokenInfo",
           JSON.stringify({
             token: USER_DETAIL.token,
             os: USER_DETAIL.OSType,
           })
         );
-        localStorage.setItem("isLoggedIn", true); // Store the state in local storage
+        sessionStorage.setItem("isLoggedIn", true); // Store the state in local storage
         // e.preventDefault();
-        const isLoggedIn = localStorage.getItem("isLoggedIn") === true;
+        const isLoggedIn = sessionStorage.getItem("isLoggedIn") === true;
 
         setIsLoggedIn(isLoggedIn);
         setAuthUser({
           Row_ID_GID: USER_DETAIL.Row_ID_GID,
         });
-        // localStorage.setItem("isLoggedin");
+        // sessionStorage.setItem("isLoggedin");
         switch (USER_DETAIL.StatusId) {
           case "2":
             navigate("/otp", {

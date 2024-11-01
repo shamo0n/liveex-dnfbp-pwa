@@ -287,8 +287,8 @@ const PersonalInformation = (userDetail) => {
   if (shouldRedirect) {
     return <Navigate to="/error" />; // Redirect to error page if ID is not available
   }
-  const details = JSON.parse(localStorage.getItem("companyDetails"));
-  const coreSYSID = JSON.parse(localStorage.getItem("csCoreSysID"));
+  const details = JSON.parse(sessionStorage.getItem("companyDetails"));
+  const coreSYSID = JSON.parse(sessionStorage.getItem("csCoreSysID"));
   console.log("Stored  coreSYSID:", coreSYSID);
 
   console.log("Stored Company Details:", details);
@@ -555,32 +555,20 @@ const PersonalInformation = (userDetail) => {
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
           setLoading(false);
+          const fields = pollResult.data?.analyzeResult?.documents[0]?.fields;
           console.log("Final result:", pollResult.data);
+          console.log("Fields:", fields); // Log fields to inspect structure
+
+          // Safely access each field with optional chaining
+          console.log("Date of Birth:", fields?.DateOfBirth?.content || "N/A");
+          console.log("Date of Issue:", fields?.DateOfIssue?.content || "N/A");
           console.log(
-            "Final result:",
-            pollResult.data.analyzeResult.documents[0].fields
+            "Date of Expiration:",
+            fields?.DateOfExpiration?.content || "N/A"
           );
-          console.log(
-            "Final result:",
-            pollResult.data.analyzeResult.documents[0].fields.DateOfBirth
-              .content
-          );
-          console.log(
-            "Final result:",
-            pollResult.data.analyzeResult.documents[0].fields.DateOfIssue
-              .content
-          );
-          console.log(
-            "Final result:",
-            pollResult.data.analyzeResult.documents[0].fields.DateOfExpiration
-              .content
-          );
-          console.log(
-            "Final result:",
-            pollResult.data.analyzeResult.documents[0].fields.Nationality
-              .content
-          );
-          setResponse(pollResult.data.analyzeResult.documents[0].fields); // Store final result
+          console.log("Nationality:", fields?.Nationality?.content || "N/A");
+
+          setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {
           setLoading(false);
 
@@ -2389,6 +2377,7 @@ const PersonalInformation = (userDetail) => {
       if (data?.value) {
         setLoading(false);
         toast.success(ErrorMsg1.value);
+        clearDirectorFields();
         console.log(data.value);
       } else {
         setLoading(false);
@@ -2445,6 +2434,7 @@ const PersonalInformation = (userDetail) => {
       if (data?.value) {
         setLoading(false);
         toast.success(ErrorMsg1.value);
+        clearBankFields();
         console.log(data.value);
       } else {
         setLoading(false);
@@ -2488,6 +2478,12 @@ const PersonalInformation = (userDetail) => {
       // Handle invalid customer type
       console.error("Invalid customer type selected");
     }
+  };
+  const getLastDateOfCurrentMonth = () => {
+    const today = new Date();
+    return new Date(today.getFullYear(), today.getMonth() + 1, 0)
+      .toISOString()
+      .split("T")[0];
   };
   return (
     <div className="Main-wrapper" style={{ padding: "20px" }}>
@@ -3249,6 +3245,7 @@ const PersonalInformation = (userDetail) => {
                                 )
                               : "") // Fallback to response data if user input is not available
                           }
+                          max={getLastDateOfCurrentMonth()}
                           onChange={handleInputChange}
                           required
                         />
@@ -3593,9 +3590,7 @@ const PersonalInformation = (userDetail) => {
                             </select>
                           </div>
                           <div className="form-field">
-                            <label htmlFor="trn">
-                              TRN (Tax Registration Number)
-                            </label>
+                            <label htmlFor="trn">TRN</label>
                             <input
                               type="text"
                               id="trn"
@@ -4363,6 +4358,7 @@ const PersonalInformation = (userDetail) => {
                                     name="sharissuedate"
                                     value={formData.sharissuedate}
                                     onChange={handleInputChange}
+                                    max={getLastDateOfCurrentMonth()}
                                     required
                                   />
                                 </div>
@@ -4507,7 +4503,7 @@ const PersonalInformation = (userDetail) => {
                               <div className="form-row">
                                 <div className="form-field">
                                   <label htmlFor="sharecountrysourceoffunds">
-                                    Countries of Source of Funds*:
+                                    Countries Source of Funds*:
                                   </label>
                                   <select
                                     id="sharecountrysourceoffunds"
@@ -4927,7 +4923,7 @@ const PersonalInformation = (userDetail) => {
                                     }} // Basic styling
                                   />
                                 </div>
-                                <div className="form-field">
+                                {/* <div className="form-field">
                                   <label htmlFor="ubodualNationality">
                                     Dual Nationality*:
                                   </label>
@@ -4956,7 +4952,7 @@ const PersonalInformation = (userDetail) => {
                                       </option>
                                     ))}
                                   </select>
-                                </div>
+                                </div> */}
                               </div>
                               <div className="form-row">
                                 <div className="form-field">
@@ -5671,7 +5667,7 @@ const PersonalInformation = (userDetail) => {
                         className="save-customer-btn"
                         onClick={handleDirectors}
                       >
-                        Save Director
+                        {loading ? "Saving..." : "Save Director"}
                       </button>
                     </>
                   )}{" "}

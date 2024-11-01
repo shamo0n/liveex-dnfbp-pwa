@@ -19,7 +19,7 @@ function IdentificationDocs(userDetail) {
   const [custDetails, setCustDetails] = useState({});
 
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
     console.log("isLoggedIn", isLoggedIn);
     if (!isLoggedIn) {
       navigate("/login"); // Redirect to login if not logged in
@@ -51,13 +51,13 @@ function IdentificationDocs(userDetail) {
   };
 
   const CustomerDetailsFunc = async () => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-    const AGENT_GID = localStorage.getItem("AGENT_GID");
-    const COMPANY_GID = localStorage.getItem("COMPANY_GID");
-    const CUSTOMER_GID = localStorage.getItem("CUSTOMER_GID");
-    const LOGIN_ID = localStorage.getItem("LOGIN_ID");
-    const Email = localStorage.getItem("Email");
-    const ROW_ID_GID = localStorage.getItem("ROW_ID_GID");
+    const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
+    const AGENT_GID = sessionStorage.getItem("AGENT_GID");
+    const COMPANY_GID = sessionStorage.getItem("COMPANY_GID");
+    const CUSTOMER_GID = sessionStorage.getItem("CUSTOMER_GID");
+    const LOGIN_ID = sessionStorage.getItem("LOGIN_ID");
+    const Email = sessionStorage.getItem("Email");
+    const ROW_ID_GID = sessionStorage.getItem("ROW_ID_GID");
 
     setLoader(true);
     // Call your API function

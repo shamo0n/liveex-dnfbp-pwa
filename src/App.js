@@ -18,7 +18,7 @@ function App() {
   const [firstRun, setFirstRun] = useState(true);
 
   // useEffect(() => {
-  //   const loggedInUser = localStorage.getItem("isLoggedIn");
+  //   const loggedInUser = sessionStorage.getItem("isLoggedIn");
   //   if (loggedInUser) {
   //     setIsLoggedIn(true);
   //   } else {
@@ -28,12 +28,12 @@ function App() {
 
   const handleLogin = () => {
     setIsLoggedIn(true);
-    localStorage.setItem("isLoggedIn", true);
+    sessionStorage.setItem("isLoggedIn", true);
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
-    localStorage.removeItem("isLoggedIn");
+    sessionStorage.removeItem("isLoggedIn");
   };
   const basename =
     process.env.NODE_ENV === "production" ? "/DigitalOnboarding" : "";
