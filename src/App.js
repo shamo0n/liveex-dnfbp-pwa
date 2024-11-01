@@ -36,9 +36,9 @@ function App() {
     sessionStorage.removeItem("isLoggedIn");
   };
   const basename =
-    process.env.NODE_ENV === "production" ? "/DigitalOnboarding" : "";
+    process.env.NODE_ENV === "production" ? "/DigitalOnboarding_Complyfin" : "";
 
-  //basename="/DigitalOnboarding"     only use when publish live
+  //basename="/DigitalOnboarding_Complyfin"     only use when publish live
   return (
     <Router basename={basename}>
       <div className="App">
