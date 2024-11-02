@@ -6,19 +6,19 @@
   
   background-image: url('../../../assets/images/background1.png');
   background-attachment: fixed; /* Fix the background in place */
-  background-size: cover; /* Ensure the background covers the entire viewport */
+  background-size: 100% 100%; /* Stretch the background to fit the viewport */
   background-repeat: no-repeat; /* Prevent the background from repeating */
-  background-position: center; /* Center the background image */
+  background-position: top center; /* Anchor background at the top */
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 20px;
+  padding: 20px; /* Remove padding to prevent any overflow issues */
   box-sizing: border-box; /* Ensures padding doesn’t overflow */
   overflow: hidden; /* Prevents scrollbars from showing if there's extra content */
-
 }
+
 
 .verification-content {
   display: flex;

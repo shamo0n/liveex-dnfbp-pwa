@@ -1,14 +1,22 @@
 /* Root style for layout and background */
 .Main-wrapper {
-  min-height: 100vh;
-  height: 100%;
-  width: 100%; 
-  background-image: url('../../assets/images/backgroundSec.png'); 
+
+  width: 100vw; /* Full viewport width */
+  min-height: 100vh; /* Minimum height of the viewport */
+  
+  background-image: url('../../assets/images/backgroundSec.png');
   background-attachment: fixed; /* Fix the background in place */
-  background-size: cover; /* Ensure the background covers the entire viewport */
+  background-size: 100% 100%; /* Stretch the background to fit the viewport */
   background-repeat: no-repeat; /* Prevent the background from repeating */
-  background-position: center; /* Center the background image */
-  box-sizing: border-box;
+  background-position: top center; /* Anchor background at the top */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px; /* Remove padding to prevent any overflow issues */
+  box-sizing: border-box; /* Ensures padding doesn’t overflow */
+  overflow: hidden; /* Prevents scrollbars from showing if there's extra content */
 }
 /* Container for form */
 .company-info-container {

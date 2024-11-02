@@ -6,29 +6,41 @@ const AuthContext = createContext(null);
 export function useAuth() {
   return useContext(AuthContext);
 }
+
 export function AuthProvider(props) {
   const [authUser, setAuthUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [companyDetails, setCompanyDetails] = useState(null); // New state for company details
+  const [csCoreSysID, setCsCoreSysID] = useState(null); // New state for CS Core Sys ID
 
-//   useEffect(() => {
-//     const subscibe = AuthService.subscibe((user) => {
-//       if (user) {
-//         setIsLoggedIn(true);
-//         setAuthUser(user);
-//       } else {
-//         setIsLoggedIn(false);
-//         setAuthUser(null);
-//       }
-//     });
-//     return subscibe;
-//   }, []);
+  useEffect(() => {
+    // Generate a new CS Core Sys ID on mount
+    const newCSCoreSysID = generateCSCoreSysID();
+    setCsCoreSysID(newCSCoreSysID);
+  }, []);
+
+  const generateCSCoreSysID = () => {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let id = "";
+    for (let i = 0; i < 6; i++) {
+      id += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    const currentDate = new Date();
+    const datePart = `${currentDate.getFullYear()}${String(currentDate.getMonth() + 1).padStart(2, "0")}${String(currentDate.getDate()).padStart(2, "0")}`;
+    return `${datePart}-${id}`;
+  };
 
   const value = {
     authUser,
     isLoggedIn,
-    setIsLoggedIn,
+    companyDetails,
+    csCoreSysID,
     setAuthUser,
+    setIsLoggedIn,
+    setCsCoreSysID,
+    setCompanyDetails,
   };
+
   return (
     <AuthContext.Provider value={value}>{props.children}</AuthContext.Provider>
   );

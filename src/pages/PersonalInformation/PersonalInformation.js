@@ -33,6 +33,7 @@ import axios from "axios";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
 import { colors } from "../../stores/Helpers/UserHelper";
+import { useAuth } from "../../Contexts/AuthContext";
 
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
@@ -48,13 +49,21 @@ const PersonalInformation = (userDetail) => {
     useState("");
   const [selectedIDFrontImage, setSelectedIDFrontImage] = useState(null);
 
-  const [csCoreSysID, setCsCoreSysID] = useState("");
   const [selectedIDFrontCroppedImage, setSelectedIDFrontCroppedImage] =
     useState(null);
   const [selectedIDFrontImageURL, setSelectedIDFrontImageURL] = useState("");
   const [selectedIDFrontCroppedURL, setSelectedIDFrontCroppedURL] =
     useState("");
   const [errors, setErrors] = useState({});
+  const {
+    isLoggedIn,
+    companyDetails,
+    csCoreSysID,
+    setAuthUser,
+    setIsLoggedIn,
+    setCsCoreSysID,
+    setCompanyDetails,
+  } = useAuth();
 
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [confidence, setConfidence] = useState([]);
@@ -287,11 +296,11 @@ const PersonalInformation = (userDetail) => {
   if (shouldRedirect) {
     return <Navigate to="/error" />; // Redirect to error page if ID is not available
   }
-  const details = JSON.parse(sessionStorage.getItem("companyDetails"));
-  const coreSYSID = JSON.parse(sessionStorage.getItem("csCoreSysID"));
-  console.log("Stored  coreSYSID:", coreSYSID);
+  // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
+  // const coreSYSID = JSON.parse(sessionStorage.getItem("csCoreSysID"));
+  console.log("Stored  coreSYSID:", csCoreSysID);
 
-  console.log("Stored Company Details:", details);
+  console.log("Stored Company Details:", companyDetails);
   // const generateCSCoreSysID = () => {
   //   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   //   let id = "";
@@ -709,7 +718,7 @@ const PersonalInformation = (userDetail) => {
       UserName: "abdu",
       Password: "111",
       Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: coreSYSID,
+      CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
       Document_issue_Date:
         dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
@@ -751,7 +760,7 @@ const PersonalInformation = (userDetail) => {
       UserName: "abdu",
       Password: "111",
       Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: coreSYSID,
+      CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
       Document_issue_Date:
         formData.issueDate || response?.DateOfIssue?.content || "",
@@ -1542,7 +1551,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       CS_LEGAL_NAME: formData.legalName,
       CS_DATE_OF_INC: dateFormat(formData.incorporationDate),
       CS_CNTRY_OF_INC: formData.countryIncorporation,
@@ -1642,7 +1651,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       CS_FIRST_NAME: response?.LastName?.content || formData.firstName,
       CS_LAST_NAME: response?.FirstName?.content || formData.lastName,
       CS_DATE_OF_BIRTH:
@@ -2090,7 +2099,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       SH_Date_of_INC: dateFormat(formData.sharedateofincorp),
       SH_Name: formData.legalname,
       SH_INC_Country: formData.sharecountrincorporation,
@@ -2178,7 +2187,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       SH_Name: formData.fullname,
       SH_Nat_Country: formData.sharenationality,
       SH_RES_Country: formData.sharerescountry,
@@ -2254,7 +2263,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       SH_Name: formData.trustname,
       SH_Trust_Registered: formData.shtrustregistered,
       SH_Trust_TypeID: formData.shtrusttypeid,
@@ -2320,7 +2329,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       RP_Name_First: formData.drfirstname,
       RP_Name_Last: formData.drlastname,
       RP_Nat_CountryID: formData.drnationality,
@@ -2394,7 +2403,7 @@ const PersonalInformation = (userDetail) => {
       CompanyCode,
       UserName,
       Password,
-      CS_CORE_SYS_ID: coreSYSID,
+      CS_CORE_SYS_ID: csCoreSysID,
       Bank_Name: formData.bankname,
       Bank_Acc_Type: formData.bankacctype,
       Bank_Currency: formData.bankcurrency,
@@ -2492,13 +2501,14 @@ const PersonalInformation = (userDetail) => {
         <div className="company-header">
           <img
             src={
-              details?.companyLogo || require("../../assets/images/clogo.png")
+              companyDetails?.companyLogo ||
+              require("../../assets/images/clogo.png")
             }
             alt="Company Logo"
             className="company-logo"
           />
           <h2 className="company-name">
-            {details?.companyName || "Company Name"}
+            {companyDetails?.companyName || "Company Name"}
           </h2>
         </div>
         <div className="getingstarted-header">
@@ -2857,7 +2867,7 @@ const PersonalInformation = (userDetail) => {
                       id="coreSysId"
                       name="csCoreSysID"
                       placeholder="Core System ID"
-                      value={coreSYSID}
+                      value={csCoreSysID}
                       disabled
                       required
                     />
