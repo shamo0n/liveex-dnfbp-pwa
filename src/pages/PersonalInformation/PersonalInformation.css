@@ -1,4 +1,7 @@
 /* Root style for layout and background */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 .Main-wrapper {
   min-height: 100vh;
   height: 100%;
@@ -20,6 +23,7 @@
   background-color: #fff;
   box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.1);
   transition: 0.3s ease;
+  overflow-x: auto;
 }
 
 /* New Form Background */

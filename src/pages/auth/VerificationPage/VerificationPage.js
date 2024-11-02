@@ -24,7 +24,13 @@ const VerificationPage = () => {
   const [loading, setLoading] = useState(false);
 
   const [isIdAvailable, setIsIdAvailable] = useState(null); // Initial state as null to indicate loading
-  const { authUser, isLoggedIn, setIsLoggedIn, setAuthUser } = useAuth();
+  const {
+    companyDetails,
+    setCompanyDetails,
+    setCsCoreSysID,
+    csCoreSysID,
+    setIsLoggedIn,
+  } = useAuth();
 
   // Email validation function
   const emailValidator = (email) => {
@@ -41,8 +47,8 @@ const VerificationPage = () => {
   useEffect(() => {
     // This effect will only run once when the component mounts
     const newCSCoreSysID = generateCSCoreSysID();
-    sessionStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
-
+    // sessionStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
+    setCsCoreSysID(newCSCoreSysID);
     console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
   }, []); // Empty dependency array to run only on mount
 
@@ -115,16 +121,15 @@ const VerificationPage = () => {
     } else {
       console.log(`Success: ${message}`);
       setIsIdAvailable(true); // Mark ID as available on success
-      const companyDetails = {
+      setCompanyDetails({
         companyName: children[4]?.value || "N/A",
         companyCode: children[5]?.value || "N/A",
         email: children[9]?.value || "N/A",
         phone: children[10]?.value || "N/A",
         userlogin: children[15]?.value || "N/A",
         userpwd: children[16]?.value || "N/A",
-      };
-
-      sessionStorage.setItem("companyDetails", JSON.stringify(companyDetails));
+      });
+      // sessionStorage.setItem("companyDetails", JSON.stringify(companyDetails));
     }
   };
 
@@ -160,13 +165,13 @@ const VerificationPage = () => {
 
   // Send verification email API call
   const sendVerificationEmail = async (email) => {
-    const details = JSON.parse(sessionStorage.getItem("companyDetails"));
-    console.log("@SENDVERIFICATIONEMAILdetails", details);
+    // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
+    console.log("@SENDVERIFICATIONEMAILdetails", companyDetails);
 
-    const CompanyCode = details.companyCode;
-    const UserName = details.userlogin;
-    const Password = details.userpwd;
-    const ClientName = details.companyName;
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
+    const ClientName = companyDetails.companyName;
     const Title = "Account Verification";
     const Subject = "Verify Your Account";
     const Body = "";
