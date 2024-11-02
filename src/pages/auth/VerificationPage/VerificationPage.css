@@ -1,23 +1,22 @@
 /* General Styling */
 
 .verification-container {
-  width: 100vw; /* Full viewport width */
-  min-height: 100vh; /* Minimum height of the viewport */
+  width: 100vw; 
+  min-height: 100vh; 
   
   background-image: url('../../../assets/images/background1.png');
-  background-attachment: fixed; /* Fix the background in place */
-  background-size: cover; /* Ensure the background covers the entire viewport */
-  background-repeat: no-repeat; /* Prevent the background from repeating */
-  background-position: center; /* Center the background image */
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top center;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 20px;
-  box-sizing: border-box; /* Ensures padding doesn’t overflow */
-  overflow: hidden; /* Prevents scrollbars from showing if there's extra content */
-
+  padding: 20px; / Remove padding to prevent any overflow issues /
+  box-sizing: border-box; / Ensures padding doesn’t overflow /
+  overflow: hidden; / Prevents scrollbars from showing if there's extra content /
 }
 
 .verification-content {
@@ -63,7 +62,13 @@
   cursor: pointer;
   transition: transform 0.3s ease;
 }
-
+.welcome-text{
+  color: #67406E;
+  font-family: Almendra;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 36px;
+}
 .submit-button-img {
   width: 180px;
   height: 50px;
@@ -184,6 +189,8 @@ color: #F8F8FF;
   /* Adjust Welcome Text and Image Sizes */
   .welcome-text {
     font-size: 22px;
+    color: #67406E;
+    font-family: Almendra;
   }
 
   .app-name {
@@ -249,6 +256,8 @@ color: #F8F8FF;
 
   .welcome-text {
     font-size: 18px;
+    color: #67406E;
+    font-family: Almendra;
   }
 
   .app-name {

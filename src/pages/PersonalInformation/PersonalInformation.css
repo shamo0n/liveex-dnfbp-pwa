@@ -3,15 +3,23 @@
   box-sizing: border-box;
 }
 .Main-wrapper {
-  min-height: 100vh;
-  height: 100%;
-  width: 100%; 
-  background-image: url('../../assets/images/backgroundSec.png'); 
-  background-attachment: fixed; /* Fix the background in place */
-  background-size: cover; /* Ensure the background covers the entire viewport */
-  background-repeat: no-repeat; /* Prevent the background from repeating */
-  background-position: center; /* Center the background image */
-  box-sizing: border-box;
+
+  width: 100vw; 
+  min-height: 100vh; 
+  
+  background-image: url('../../assets/images/backgroundSec.png');
+  background-attachment: fixed; 
+  background-size: 100% 100%; 
+  background-repeat: no-repeat; 
+  background-position: top center; 
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px; 
+  box-sizing: border-box; 
+  overflow: hidden; 
 }
 /* Container for form */
 .company-info-container {
