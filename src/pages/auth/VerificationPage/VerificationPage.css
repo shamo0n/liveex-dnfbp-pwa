@@ -14,9 +14,9 @@
   justify-content: center;
   align-items: center;
 
-  padding: 20px; / Remove padding to prevent any overflow issues /
-  box-sizing: border-box; / Ensures padding doesn’t overflow /
-  overflow: hidden; / Prevents scrollbars from showing if there's extra content /
+  padding: 20px; 
+  box-sizing: border-box; 
+  overflow: hidden; 
 }
 
 .verification-content {

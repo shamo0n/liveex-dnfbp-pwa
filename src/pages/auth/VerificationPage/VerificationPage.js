@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./VerificationPage.css";
-import { GET_COMPANY_DETAILSAPI, SENT_MAILAPI } from "../../../stores/apicalls";
+import {
+  GET_COMPANY_DETAILSAPI,
+  SENT_MAILAPI,
+  CHECK_CUSTOMER_BY_EMAILAPI,
+} from "../../../stores/apicalls";
 import toast, { Toaster } from "react-hot-toast";
 import { useAuth } from "../../../Contexts/AuthContext";
 import { connect } from "react-redux";
@@ -152,13 +156,14 @@ const VerificationPage = () => {
       return;
     }
 
-    // Simulate API call to send verification email after validation
+    // Check if email exists before sending verification email
     try {
-      const response = await sendVerificationEmail(userInput.email);
+      setLoading(true);
 
-      // setLoading(false);
+      await checkcustomeremail(userInput.email);
     } catch (error) {
       setErrorMessage(error.message || "Failed to send verification email.");
+    } finally {
       setLoading(false);
     }
   };
@@ -227,6 +232,70 @@ const VerificationPage = () => {
           },
         });
       }, 2500);
+    }
+  };
+
+  ///
+  const checkcustomeremail = async (email) => {
+    // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
+    console.log("@checkcustomeremail", companyDetails);
+
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
+
+    const body = {
+      CompanyCode,
+      UserName,
+      Password,
+      strEmail: userInput.email,
+    };
+
+    try {
+      await CHECK_CUSTOMER_BY_EMAILAPI(body, handlecustomeremail);
+    } catch (error) {
+      console.error("Error sending verification email:", error);
+      throw error;
+    }
+  };
+
+  // Handle the email API response
+  const handlecustomeremail = (response) => {
+    console.log("Email Response:", response);
+
+    if (!response.success) {
+      toast.error("API call failed.");
+      setLoading(false);
+      return;
+    }
+
+    const { children } = response.responseBody;
+    const MessageCode = children[0]?.value;
+    const isErrorMessage = children[1]?.value;
+    const message = children[2]?.value;
+    const MessageDetails = children[3]?.value;
+    const isExists = children[4]?.value;
+    const CORE_SYSTEM_ID = children[5]?.value;
+    const ROW_ID_GID = children[6]?.value;
+    const UID = children[7]?.value;
+    const STATUS = children[5]?.value;
+
+    console.log("FUCK", MessageCode);
+    console.log("FUCK", isErrorMessage);
+    console.log("FUCK", message);
+    console.log("FUCK", MessageDetails);
+    console.log("FUCK", isExists);
+    console.log("FUCK", CORE_SYSTEM_ID);
+    console.log("FUCK", ROW_ID_GID);
+    console.log("FUCK", UID);
+    console.log("FUCK", STATUS);
+
+    if (isExists === "true") {
+      toast.error(`Error: ${message}`);
+      setLoading(false);
+    } else {
+      setLoading(true);
+      sendVerificationEmail(userInput.email);
     }
   };
 

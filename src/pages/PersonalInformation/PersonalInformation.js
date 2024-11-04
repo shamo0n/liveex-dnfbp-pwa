@@ -37,13 +37,7 @@ import { useAuth } from "../../Contexts/AuthContext";
 
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
-  const {
-    companyDetails,
-    setCompanyDetails,
-    setCsCoreSysID,
-    csCoreSysID,
-    setIsLoggedIn,
-  } = useAuth();
+
   const [step, setStep] = useState(1);
   const { CSEmail, phoneNumber, OTP } = location.state || {};
   console.log("OTP", OTP, phoneNumber, CSEmail);
@@ -55,13 +49,21 @@ const PersonalInformation = (userDetail) => {
     useState("");
   const [selectedIDFrontImage, setSelectedIDFrontImage] = useState(null);
 
-  // const [csCoreSysID, setCsCoreSysID] = useState("");
   const [selectedIDFrontCroppedImage, setSelectedIDFrontCroppedImage] =
     useState(null);
   const [selectedIDFrontImageURL, setSelectedIDFrontImageURL] = useState("");
   const [selectedIDFrontCroppedURL, setSelectedIDFrontCroppedURL] =
     useState("");
   const [errors, setErrors] = useState({});
+  const {
+    isLoggedIn,
+    companyDetails,
+    csCoreSysID,
+    setAuthUser,
+    setIsLoggedIn,
+    setCsCoreSysID,
+    setCompanyDetails,
+  } = useAuth();
 
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [confidence, setConfidence] = useState([]);
@@ -2760,7 +2762,7 @@ const PersonalInformation = (userDetail) => {
                                 <div className="upload-content">
                                   <img
                                     src={
-                                      selectedIDBackImage
+                                      selectedIDFrontCroppedImage
                                         ? require("../../assets/images/selectedfront.png")
                                         : require("../../assets/images/unselectedfront.png")
                                     }
@@ -2920,13 +2922,13 @@ const PersonalInformation = (userDetail) => {
                           <div className="form-field">
                             <label htmlFor="dateOfBirth">Date of Birth:</label>
                             <input
-                              type="date"
+                              // type="date"
                               id="dateOfBirth"
                               name="dateOfBirth"
                               value={
                                 formData.dateOfBirth || // Prioritize user input
                                 (response?.DateOfBirth?.content
-                                  ? formatDate(response?.DateOfBirth?.content)
+                                  ? response?.DateOfBirth?.content
                                   : "") // Fallback to response data if user input is not available
                               }
                               onChange={handleInputChange}
