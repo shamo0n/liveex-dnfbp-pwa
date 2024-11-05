@@ -324,7 +324,7 @@ const PersonalInformation = (userDetail) => {
   const fetchData = async () => {
     try {
       const appointmentList = await GET_LOV_DATA_TABLES();
-      console.log("@FUCKINGRESP", appointmentList);
+      console.log(appointmentList);
 
       // Filter and set the data into respective state variables
       appointmentList.forEach((list) => {
@@ -1581,7 +1581,7 @@ const PersonalInformation = (userDetail) => {
       CS_LICENSE_CATEGORY: formData.licenseCategory,
       CS_JURISDICTION: formData.jurisdiction,
     };
-    console.log("fuckingBODY", body);
+    console.log(body);
 
     try {
       setLoading(true); // Show loader before making the API call

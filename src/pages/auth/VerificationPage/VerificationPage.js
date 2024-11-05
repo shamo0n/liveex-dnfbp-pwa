@@ -279,15 +279,15 @@ const VerificationPage = () => {
     const UID = children[7]?.value;
     const STATUS = children[5]?.value;
 
-    console.log("FUCK", MessageCode);
-    console.log("FUCK", isErrorMessage);
-    console.log("FUCK", message);
-    console.log("FUCK", MessageDetails);
-    console.log("FUCK", isExists);
-    console.log("FUCK", CORE_SYSTEM_ID);
-    console.log("FUCK", ROW_ID_GID);
-    console.log("FUCK", UID);
-    console.log("FUCK", STATUS);
+    console.log(MessageCode);
+    console.log(isErrorMessage);
+    console.log(message);
+    console.log(MessageDetails);
+    console.log(isExists);
+    console.log(CORE_SYSTEM_ID);
+    console.log(ROW_ID_GID);
+    console.log(UID);
+    console.log(STATUS);
 
     if (isExists === "true") {
       toast.error(
