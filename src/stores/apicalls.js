@@ -49,6 +49,19 @@ export const GET_COMPANY_DETAILSAPI = (body, myCallback) => {
   console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
+export const CHECK_CUSTOMER_BY_EMAILAPI = (body, myCallback) => {
+  const xmlFunction = `
+    <CHECK_CUSTOMER_BY_EMAIL xmlns="http://tmsapi.org/">
+      <Obj_Login>
+        <CompanyCode>${body.CompanyCode}</CompanyCode>
+        <UserName>${body.UserName}</UserName>
+        <Password>${body.Password}</Password>
+      </Obj_Login>
+      <strEmail>${body.strEmail}</strEmail>
+    </CHECK_CUSTOMER_BY_EMAIL>`;
+  console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
 export const SENT_MAILAPI = (body, myCallback) => {
   const xmlFunction = `
     <SENT_MAIL xmlns="http://tmsapi.org/">

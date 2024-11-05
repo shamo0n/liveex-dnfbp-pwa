@@ -2922,13 +2922,13 @@ const PersonalInformation = (userDetail) => {
                           <div className="form-field">
                             <label htmlFor="dateOfBirth">Date of Birth:</label>
                             <input
-                              type="date"
+                              // type="date"
                               id="dateOfBirth"
                               name="dateOfBirth"
                               value={
                                 formData.dateOfBirth || // Prioritize user input
                                 (response?.DateOfBirth?.content
-                                  ? formatDate(response?.DateOfBirth?.content)
+                                  ? response?.DateOfBirth?.content
                                   : "") // Fallback to response data if user input is not available
                               }
                               onChange={handleInputChange}
