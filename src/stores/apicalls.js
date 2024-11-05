@@ -46,7 +46,7 @@ export const GET_COMPANY_DETAILSAPI = (body, myCallback) => {
       <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
       <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
     </GET_COMPANY_DETAILS>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const CHECK_CUSTOMER_BY_EMAILAPI = (body, myCallback) => {
@@ -59,7 +59,7 @@ export const CHECK_CUSTOMER_BY_EMAILAPI = (body, myCallback) => {
       </Obj_Login>
       <strEmail>${body.strEmail}</strEmail>
     </CHECK_CUSTOMER_BY_EMAIL>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const SENT_MAILAPI = (body, myCallback) => {
@@ -79,14 +79,14 @@ export const SENT_MAILAPI = (body, myCallback) => {
         <Body>${body.Body}</Body>
       </Obj_OTP>
     </SENT_MAIL>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const SAVE_CUSTOMER_INDIVIDUALAPI = (body, myCallback) => {
-  console.log("body.CS_DATE_OF_BIRTH", body.CS_DATE_OF_BIRTH);
-  console.log("body.CS_ISSUE_DATE", body.CS_ISSUE_DATE);
-  console.log("body.CS_PROFESSION", body.CS_PROFESSION);
-  console.log("typeof.CS_PROFESSION", typeof body.CS_PROFESSION);
+  // console.log("body.CS_DATE_OF_BIRTH", body.CS_DATE_OF_BIRTH);
+  // console.log("body.CS_ISSUE_DATE", body.CS_ISSUE_DATE);
+  // console.log("body.CS_PROFESSION", body.CS_PROFESSION);
+  // console.log("typeof.CS_PROFESSION", typeof body.CS_PROFESSION);
 
   const xmlFunction = `<SAVE_CUSTOMER_INDIVIDUAL xmlns="http://tmsapi.org/">
       <Obj_Login>
@@ -118,7 +118,7 @@ export const SAVE_CUSTOMER_INDIVIDUALAPI = (body, myCallback) => {
         <CS_PROFESSION>${body.CS_PROFESSION}</CS_PROFESSION>
       </Obj_CS>
     </SAVE_CUSTOMER_INDIVIDUAL>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const SAVE_CUSTOMER_LEGALAPI = (body, myCallback) => {
@@ -154,7 +154,7 @@ export const SAVE_CUSTOMER_LEGALAPI = (body, myCallback) => {
         <CS_JURISDICTION>${body.CS_JURISDICTION}</CS_JURISDICTION>
       </Obj_CS>
     </SAVE_CUSTOMER_LEGAL>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
@@ -180,7 +180,7 @@ export const SAVE_DOCUMENTAPI = (body, myCallback) => {
         </DocumentSave>
       </Obj_Docs>
     </SAVE_DOCUMENT>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
@@ -232,7 +232,7 @@ export const SAVE_SHAREHOLDERAPI = (body, myCallback) => {
         <UBO_Share_Percentage>${body.UBO_Share_Percentage}</UBO_Share_Percentage>
       </Obj_UBO>
     </SAVE_SHAREHOLDER>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
@@ -266,7 +266,7 @@ export const SAVE_SHAREHOLDER_INDAPI = (body, myCallback) => {
         <SH_DUAL_NATIONALITY>${body.SH_DUAL_NATIONALITY}</SH_DUAL_NATIONALITY>
       </Obj_SH>
     </SAVE_SHAREHOLDER_IND>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const SAVE_SHAREHOLDER_TRUSTAPI = (body, myCallback) => {
@@ -289,7 +289,7 @@ export const SAVE_SHAREHOLDER_TRUSTAPI = (body, myCallback) => {
       </Obj_SH>
     </SAVE_SHAREHOLDER_TRUST>
 `;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const SAVE_DIRECTOR_INDAPI = (body, myCallback) => {
@@ -323,7 +323,7 @@ export const SAVE_DIRECTOR_INDAPI = (body, myCallback) => {
       </obj_RP>
     </SAVE_DIRECTOR_IND>
 `;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
@@ -349,13 +349,13 @@ export const SAVE_BankAPI = (body, myCallback) => {
       </obj_BANK>
     </SAVE_Bank>
 `;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
 export const GET_LOV_DATA_TABLESAPI = (myCallback) => {
   const xmlFunction = `    <GET_LOV_DATA_TABLES xmlns="http://tmsapi.org/" />`;
-  console.log("XMLLLLL", xmlFunction);
+  // console.log("XMLLLLL", xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 //////////////////**********END**************////////////////////
@@ -371,7 +371,7 @@ export const LoginApi = (body, myCallback) => {
   <ServerId>864929007622</ServerId>
   </objLovLogin>
 </CUSTOMER_LOGIN_ID_CHECK>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
@@ -386,7 +386,7 @@ export const SignupApi = (body, myCallback) => {
     <ServerId>864929007622</ServerId>
   </objLovLogin>
 </CUSTOMER_SIGNUP>`;
-  console.log(xmlFunction);
+  // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const OTP_VERIFICATIONAPI = (body, myCallback) => {
@@ -397,8 +397,8 @@ export const OTP_VERIFICATIONAPI = (body, myCallback) => {
     <OTP>${body.OTP}</OTP>
   </objLovOTP>
 </OTP_VERIFICATION>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const SEND_OTPAPI = (body, myCallback) => {
@@ -411,8 +411,8 @@ export const SEND_OTPAPI = (body, myCallback) => {
     <Subject></Subject>
   </objLovOTPMail>
 </SEND_OTP>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const UpdatePassApi = (body, myCallback) => {
@@ -423,8 +423,8 @@ export const UpdatePassApi = (body, myCallback) => {
     <Password>${body.Password}</Password>
   </objLovPassword>
 </UPDATE_PASSWORD>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const GETCUSTOMERDETAILSYAPI = (body, myCallback) => {
@@ -434,8 +434,8 @@ export const GETCUSTOMERDETAILSYAPI = (body, myCallback) => {
     <ROW_ID_GID>${body.ROW_ID_GID}</ROW_ID_GID>
   </objLovCustomer>
 </GET_CUSTOMER_DETAILS>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const GETNOTIFICATIONLISTAPI = (body, myCallback) => {
@@ -444,8 +444,8 @@ export const GETNOTIFICATIONLISTAPI = (body, myCallback) => {
   <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
   <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
 </GET_NOTIFICATION_LISTING>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const DOCLISTINGAPI = (body, myCallback) => {
@@ -455,8 +455,8 @@ export const DOCLISTINGAPI = (body, myCallback) => {
   <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
   <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
 </GET_DOCUMENT_LISTING>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const DOCTypeAPI = (myCallback) => {
@@ -474,8 +474,8 @@ export const SAVESUPPORTAPI = (body, myCallback) => {
   <RefrenceNo>${body.RefrenceNo}</RefrenceNo>
   <Title>${body.Title}</Title>
 </SAVE_SUPPORT>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const CUTOMER_IMGSUBMITAPI = (body, myCallback) => {
@@ -498,8 +498,8 @@ export const CUTOMER_IMGSUBMITAPI = (body, myCallback) => {
     <nID_TYPE>${body.nID_TYPE}</nID_TYPE>
     </objLovSaveCustomer>
 </CUSTOMER_IMG_SUBMIT>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const CUTOMER_IMGBASE64API = (body, myCallback) => {
@@ -516,9 +516,9 @@ export const CUTOMER_IMGBASE64API = (body, myCallback) => {
     <Email>${body.Email}</Email>
   </objLovTempmDocument>
 </CUSTOMER_TEMP_SAVE_DOCUMENT>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log("CUSTOMER_IMG_BASE64");
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log("CUSTOMER_IMG_BASE64");
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const SAVEDOCONVERIFYAPI = (body, myCallback) => {
@@ -540,20 +540,20 @@ export const SAVEDOCONVERIFYAPI = (body, myCallback) => {
     </Docs>
   </objLovDocuments>
 </SAVE_DOCUMENT>`;
-  console.log("XMLLLLL", xmlFunction);
-  console.log(body);
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
   axiosCall(xmlFunction, myCallback);
 };
 export const CMB_Appointment = (myCallback) => {
   const xmlFunction = ` <CMB_AppointmentTypes xmlns="http://tempuri.org/" />`;
-  console.log("XMLLLLL", xmlFunction);
+  // console.log("XMLLLLL", xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 
 export const GETCOMPDETAILS = (myCallback) => {
   const xmlFunction = `<get_Comp_Details xmlns="http://tempuri.org/" />
   `;
-  console.log("XMLLLLL", xmlFunction);
+  // console.log("XMLLLLL", xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 

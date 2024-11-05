@@ -29,7 +29,7 @@ export async function getloveTypes() {
     <GET_LOV_DATA_TABLES xmlns="http://tmsapi.org/" />
   </soap:Body>
 </soap:Envelope>`;
-  console.log("GET_LOV_DATA_TABLES", xmls);
+  // console.log("GET_LOV_DATA_TABLES", xmls);
   return callFunction(xmls).then(function (data) {
     return data;
   });
