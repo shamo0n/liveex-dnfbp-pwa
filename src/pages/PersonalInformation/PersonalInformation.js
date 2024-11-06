@@ -2489,7 +2489,7 @@ const PersonalInformation = (userDetail) => {
             </div>
           )}
           {step === 3 &&
-            // (console.log("@CHECKING", formData.idType, formData.idTypeName),
+            (console.log("@CHECKING", formData.idType, formData.idTypeName),
             (
               <>
                 {formData.customerType === "natural" ? (
@@ -5664,7 +5664,7 @@ const PersonalInformation = (userDetail) => {
                         <option value="">Select Mode of Signatory</option>
                         {modeOfSignatoryList.map(
                           (signatoryMode) => (
-                            // console.log("f@@@@@", signatoryMode),
+                            console.log("f@@@@@", signatoryMode),
                             (
                               <option
                                 key={signatoryMode.LOV_ID._text}
