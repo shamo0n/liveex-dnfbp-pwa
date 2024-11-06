@@ -40,7 +40,7 @@ const PersonalInformation = (userDetail) => {
 
   const [step, setStep] = useState(1);
   const { CSEmail, phoneNumber, OTP } = location.state || {};
-  console.log("OTP", OTP, phoneNumber, CSEmail);
+  // console.log("OTP", OTP, phoneNumber, CSEmail);
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const [selectedIDFrontImageBase64, setSelectedIDFrontImageBase64] =
@@ -271,11 +271,11 @@ const PersonalInformation = (userDetail) => {
   const [statusCodeList, setStatusCodeList] = useState([]);
   const [shouldRedirect, setShouldRedirect] = useState(false);
   const { isIdAvailable } = location.state || {};
-  console.log(
-    "PERSONALINFORMATIONPAGE@@@@@PROPS",
-    "isIdAvailable",
-    isIdAvailable
-  );
+  // console.log(
+  //   "PERSONALINFORMATIONPAGE@@@@@PROPS",
+  //   "isIdAvailable",
+  //   isIdAvailable
+  // );
   // useEffect(() => {
   //   // This effect will only run once when the component mounts
   //   const newCSCoreSysID = generateCSCoreSysID();
@@ -298,33 +298,14 @@ const PersonalInformation = (userDetail) => {
   }
   // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
   // const coreSYSID = JSON.parse(sessionStorage.getItem("csCoreSysID"));
-  console.log("Stored  coreSYSID:", csCoreSysID);
+  // console.log("Stored  coreSYSID:", csCoreSysID);
 
-  console.log("Stored Company Details:", companyDetails);
-  // const generateCSCoreSysID = () => {
-  //   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  //   let id = "";
-
-  //   for (let i = 0; i < 6; i++) {
-  //     id += chars.charAt(Math.floor(Math.random() * chars.length));
-  //   }
-
-  //   // Get the current date in YYYYMMDD format
-  //   const currentDate = new Date();
-  //   const year = currentDate.getFullYear();
-  //   const month = String(currentDate.getMonth() + 1).padStart(2, "0");
-  //   const day = String(currentDate.getDate()).padStart(2, "0");
-
-  //   const datePart = `${year}${month}${day}`;
-
-  //   // Combine the date with the random string
-  //   return `${datePart}-${id}`;
-  // };
+  // console.log("Stored Company Details:", companyDetails);
 
   const fetchData = async () => {
     try {
       const appointmentList = await GET_LOV_DATA_TABLES();
-      console.log("@FUCKINGRESP", appointmentList);
+      // console.log(appointmentList);
 
       // Filter and set the data into respective state variables
       appointmentList.forEach((list) => {
@@ -399,51 +380,10 @@ const PersonalInformation = (userDetail) => {
   const apiVersion = "2024-07-31-preview";
   const subscriptionKey = "03bed06868f944b6a556c6a249a87706";
 
-  // const handleUploadFileChange = async (event) => {
-  //   setLoading(true); // Start loading state
-  //   const file = event.target.files[0];
-  //   console.log("@handleuploadformData.idType", formData.idType);
-
-  //   if (file) {
-  //     const reader = new FileReader();
-
-  //     reader.onloadend = async () => {
-  //       try {
-  //         const dataUrl = reader.result;
-  //         const { base64Data } = extractImageMIMETypeAndBase64(dataUrl); // Extract base64 data
-
-  //         // Update the state with the image data
-  //         setSelectedIDFrontImageBase64(dataUrl); // Store base64 data
-  //         setSelectedIDFrontImage(dataUrl); // Store DataURL for preview
-  //         setSelectedIDFrontImageURL(file); // Store file reference
-  //         setCurrentImageType("front"); // Set the image type (front)
-  //         handleFileChange(event, "front"); // Trigger file change handler
-
-  //         // Handle the image upload
-  //         if (formData.idType === 5) {
-  //           await handleUploadPassport(base64Data);
-  //         } else {
-  //           await handleUpload(base64Data); // Upload image data to server or perform any required operation
-  //         }
-  //       } catch (error) {
-  //         console.error("Error during file processing:", error);
-  //         toast.error("There was an error uploading the image.");
-  //       } finally {
-  //         setLoading(false); // Stop loading state, regardless of success or error
-  //       }
-  //     };
-
-  //     reader.readAsDataURL(file); // Start reading the file as a DataURL
-  //   } else {
-  //     setLoading(false); // Stop loading state if no file is selected
-  //     console.error("No file selected");
-  //     toast.error("No file selected.");
-  //   }
-  // };
   const handleUploadFileChange = async (event) => {
     setLoading(true); // Start loading state
     const file = event.target.files[0];
-    console.log("@handleuploadformData.idType", formData.idType);
+    // console.log("@handleuploadformData.idType", formData.idType);
 
     if (file) {
       const reader = new FileReader();
@@ -461,16 +401,16 @@ const PersonalInformation = (userDetail) => {
           handleFileChange(event, "front"); // Trigger file change handler
 
           // Debugging: Check the type and value of formData.idType
-          console.log("formData.idType (type):", typeof formData.idType);
-          console.log("formData.idType (value):", formData.idType);
+          // console.log("formData.idType (type):", typeof formData.idType);
+          // console.log("formData.idType (value):", formData.idType);
 
           // Handle the image upload based on the idType
           if (Number(formData.idType) === 5) {
             // Ensure idType is compared as a number
-            console.log("Skipping OCR for idType 5");
+            // console.log("Skipping OCR for idType 5");
             await handleUploadPassport(base64Data);
           } else {
-            console.log("Proceeding with OCR for other idTypes");
+            // console.log("Proceeding with OCR for other idTypes");
             await handleUpload(base64Data); // Upload image data to server or perform any required operation
           }
         } catch (error) {
@@ -498,7 +438,7 @@ const PersonalInformation = (userDetail) => {
     }
 
     // For back ID image, no OCR call is needed
-    console.log("Back ID image uploaded successfully.");
+    // console.log("Back ID image uploaded successfully.");
     // You can further process or upload the base64 string here if needed
   };
   // Function to handle the file upload and API request (Azure OCR API)
@@ -526,7 +466,7 @@ const PersonalInformation = (userDetail) => {
       // Check if the status is 202 (Accepted)
       if (result.status === 202) {
         const operationLocation = result.headers["operation-location"];
-        console.log("Operation location:", operationLocation);
+        // console.log("Operation location:", operationLocation);
 
         // Start polling for the result
         await pollForResult(operationLocation);
@@ -559,23 +499,15 @@ const PersonalInformation = (userDetail) => {
           },
         });
 
-        console.log("Poll result status:", pollResult.data.status);
+        // console.log("Poll result status:", pollResult.data.status);
 
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
           setLoading(false);
-          const fields = pollResult.data?.analyzeResult?.documents[0]?.fields;
-          console.log("Final result:", pollResult.data);
-          console.log("Fields:", fields); // Log fields to inspect structure
 
-          // Safely access each field with optional chaining
-          console.log("Date of Birth:", fields?.DateOfBirth?.content || "N/A");
-          console.log("Date of Issue:", fields?.DateOfIssue?.content || "N/A");
-          console.log(
-            "Date of Expiration:",
-            fields?.DateOfExpiration?.content || "N/A"
-          );
-          console.log("Nationality:", fields?.Nationality?.content || "N/A");
+          // Safely access analyzeResult and fields with defaults to avoid undefined
+          const fields =
+            pollResult.data?.analyzeResult?.documents?.[0]?.fields || {};
 
           setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {
@@ -636,7 +568,7 @@ const PersonalInformation = (userDetail) => {
     }
 
     // For back ID image, no OCR call is needed
-    console.log("Back ID image uploaded successfully.");
+    // console.log("Back ID image uploaded successfully.");
     // You can further process or upload the base64 string here if needed
   };
 
@@ -662,13 +594,13 @@ const PersonalInformation = (userDetail) => {
       reader.onloadend = () => {
         const dataUrl = reader.result;
         if (imageType === "front") {
-          console.log("CALLEDIDFRONT><", dataUrl);
+          // console.log("CALLEDIDFRONT><", dataUrl);
           setSelectedIDFrontCroppedImage(dataUrl);
           setSelectedIDFrontImage(dataUrl);
         } else if (imageType === "back") {
           setSelectedIDBackImage(dataUrl);
         } else if (imageType === "selfie") {
-          console.log("CALLEDIDSElfie><", dataUrl);
+          // console.log("CALLEDIDSElfie><", dataUrl);
           setSelectedSelfieImage(dataUrl);
         }
         setCurrentImageType(imageType);
@@ -692,7 +624,7 @@ const PersonalInformation = (userDetail) => {
     }
 
     // setLoading(true);
-    console.log("FrontBase64", selectedIDFrontImageBase64);
+    // console.log("FrontBase64", selectedIDFrontImageBase64);
     // Function to convert Base64 string to a byte array
     const base64ToByteArray = (base64String) => {
       const binaryString = atob(base64String); // Decode the Base64 string to binary data
@@ -708,15 +640,18 @@ const PersonalInformation = (userDetail) => {
     };
 
     // Assuming `selectedIDFrontImageBase64` holds the Base64 string
-    console.log("selectedIDFrontImageBase64", selectedIDFrontImageBase64);
+    // console.log("selectedIDFrontImageBase64", selectedIDFrontImageBase64);
 
     const byteArray = base64ToByteArray(selectedIDFrontImageBase64);
-    console.log("byteArray", byteArray);
-
+    // console.log("byteArray", byteArray);
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
+    const ClientName = companyDetails.companyName;
     const data = {
-      CompanyCode: "1007",
-      UserName: "abdu",
-      Password: "111",
+      CompanyCode,
+      UserName,
+      Password,
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
@@ -753,12 +688,14 @@ const PersonalInformation = (userDetail) => {
     }
 
     // setLoading(true);
-    console.log("BasicBase64", selectedIDBackImageBase64);
-
+    // console.log("BasicBase64", selectedIDBackImageBase64);
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const data = {
-      CompanyCode: "1007",
-      UserName: "abdu",
-      Password: "111",
+      CompanyCode,
+      UserName,
+      Password,
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
@@ -785,39 +722,25 @@ const PersonalInformation = (userDetail) => {
 
   const SELFIEIMG64ResponseHandler = async (res) => {
     setLoading(true);
-    console.log("IMGBASE64Resp");
-    console.log(res.responseBody.children[0]);
+    // console.log("IMGBASE64Resp");
+    // console.log(res.responseBody.children[0]);
     let ErrorMsg = res.responseBody.children[0];
     let ErrorMsgV = res.responseBody.children[2];
-    console.log("ErorMsg");
-    console.log(ErrorMsgV.value);
-    console.log(ErrorMsg.value);
+    // console.log("ErorMsg");
+    // console.log(ErrorMsgV.value);
+    // console.log(ErrorMsg.value);
     if (ErrorMsg.value !== "false") {
       setLoading(false);
       toast.error(ErrorMsgV.value);
     } else {
       setLoading(false);
-      // props.navigation.navigate("ProofDocScreen", {
-      //   compDetails: props.route.params.compDetails,
-      //   firstname: props.route.params.firstname,
-      //   middlename: props.route.params.middlename,
-      //   lastname: props.route.params.lastname,
-      //   mobilenumber: props.route.params.mobilenumber,
-      //   street: props.route.params.street,
-      //   state: props.route.params.state,
-      //   city: props.route.params.city,
-      //   zipcode: props.route.params.zipcode,
-      //   country: props.route.params.country,
-      //   dateOfBirth: props.route.params.dateOfBirth,
-      //   confidence: props.confidence,
-      //   userInputEmail: props.route.params.userInputEmail,
-      // });
+
       let data = res.responseBody.children[2];
-      console.log("dara");
-      console.log(data);
+      // console.log("dara");
+      // console.log(data);
       if (data !== "") {
         setLoading(false);
-        console.log(data.value);
+        // console.log(data.value);
       } else {
         toast.error(ErrorMsgV.value);
       }
@@ -825,10 +748,10 @@ const PersonalInformation = (userDetail) => {
   };
 
   const IMGBASE64ResponseHandler = async (res) => {
-    console.log("IMGBASE64Resp", res);
-    console.log("IMGBASE64Resp", res.responseBody);
-    console.log("IMGBASE64Resp", res.responseBody.children[0]);
-    console.log("IMGBASE64Resp", res.responseBody.children[2]);
+    // console.log("IMGBASE64Resp", res);
+    // console.log("IMGBASE64Resp", res.responseBody);
+    // console.log("IMGBASE64Resp", res.responseBody.children[0]);
+    // console.log("IMGBASE64Resp", res.responseBody.children[2]);
 
     const ErrorMsg = res.responseBody.children[0];
     const ErrorMsg1 = res.responseBody.children[2];
@@ -841,7 +764,7 @@ const PersonalInformation = (userDetail) => {
       if (data?.value) {
         setLoading(false);
         toast.success(ErrorMsg1.value);
-        console.log(data.value);
+        // console.log(data.value);
       } else {
         setLoading(false);
         toast.error("Something went wrong!!");
@@ -852,8 +775,8 @@ const PersonalInformation = (userDetail) => {
   ////////////////////*****************E N D***************\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
   const validateFields = () => {
     const newErrors = {};
-    console.log("@formData.idType", formData.idType);
-    console.log("@formData.idType", formData.idTypeName);
+    // console.log("@formData.idType", formData.idType);
+    // console.log("@formData.idType", formData.idTypeName);
 
     // Validation based on the current step
     if (step === 1) {
@@ -1190,7 +1113,7 @@ const PersonalInformation = (userDetail) => {
       }
     }
 
-    console.log("Validation Errors:", newErrors);
+    // console.log("Validation Errors:", newErrors);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -1235,7 +1158,7 @@ const PersonalInformation = (userDetail) => {
 
     // Optionally, you can add shareholder fields here if needed in the future
 
-    console.log("Director Validation Errors:", newErrors);
+    // console.log("Director Validation Errors:", newErrors);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -1294,15 +1217,15 @@ const PersonalInformation = (userDetail) => {
       newErrors.banksignatories = "Bank Signature is required";
     }
 
-    console.log("Bank Shareholder Validation Errors:", newErrors);
+    // console.log("Bank Shareholder Validation Errors:", newErrors);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleNextStep = (response) => {
-    console.log("Current Step:", step);
-    console.log("formData.customerType:", formData.customerType);
-    console.log("formData.idType:", formData.idType);
+    // console.log("Current Step:", step);
+    // console.log("formData.customerType:", formData.customerType);
+    // console.log("formData.idType:", formData.idType);
     setLoading(true);
     // Perform validation for the current step
     const isValid = validateFields();
@@ -1315,9 +1238,9 @@ const PersonalInformation = (userDetail) => {
       }
       // Check if it's the final step (step 4) to call the APIs
       if (step === 4) {
-        console.log(
-          "Step 4 reached. Making API call based on customer type..."
-        );
+        // console.log(
+        //   "Step 4 reached. Making API call based on customer type..."
+        // );
 
         // Check the customer type before running the API function
         if (formData.customerType === "legal") {
@@ -1328,13 +1251,13 @@ const PersonalInformation = (userDetail) => {
       }
     } else {
       setLoading(false);
-      console.log("Validation failed. Please correct the errors.");
+      // console.log("Validation failed. Please correct the errors.");
     }
   };
   const handleSaveShareholder = () => {
-    console.log("Current Step:", step);
-    console.log("formData:", formData);
-    console.log("formData.entityType:", formData.entityType);
+    // console.log("Current Step:", step);
+    // console.log("formData:", formData);
+    // console.log("formData.entityType:", formData.entityType);
     setLoading(true);
 
     // Perform validation for the current step
@@ -1344,22 +1267,22 @@ const PersonalInformation = (userDetail) => {
       // Determine which API function to call based on entity type
       switch (formData.entityType) {
         case "LEGAL ENTITIES":
-          console.log("Saving shareholder for Legal Entities...");
+          // console.log("Saving shareholder for Legal Entities...");
           SAVE_SHAREHOLDERAPIFunc();
           break;
         case "NATURAL PERSON":
-          console.log("Saving shareholder for Natural Person...");
+          // console.log("Saving shareholder for Natural Person...");
           SAVE_SHAREHOLDER_INDAPIFunc(); // Call the function for Natural Person
           break;
         case "TRUST":
-          console.log("Saving shareholder for Trust...");
+          // console.log("Saving shareholder for Trust...");
           SAVE_SHAREHOLDER_TRUSTAPIFunc(); // Call the function for Trust
           break;
         default:
           console.error("Unknown entity type");
       }
     } else {
-      console.log("Validation failed. Please correct the errors.");
+      // console.log("Validation failed. Please correct the errors.");
     }
   };
   const handleDirectors = () => {
@@ -1372,9 +1295,9 @@ const PersonalInformation = (userDetail) => {
     }
   };
   const handleBankSave = () => {
-    console.log("Current Step:", step);
-    console.log("formData:", formData);
-    console.log("formData.entityType:", formData.entityType);
+    // console.log("Current Step:", step);
+    // console.log("formData:", formData);
+    // console.log("formData.entityType:", formData.entityType);
     setLoading(true);
 
     // Perform validation for the current step
@@ -1385,9 +1308,9 @@ const PersonalInformation = (userDetail) => {
     }
   };
   const handleUBO = () => {
-    console.log("Current Step:", step);
-    console.log("formData:", formData);
-    console.log("formData.entityType:", formData.entityType);
+    // console.log("Current Step:", step);
+    // console.log("formData:", formData);
+    // console.log("formData.entityType:", formData.entityType);
 
     // Perform validation for the current step
     const isValid = validateFields();
@@ -1395,7 +1318,7 @@ const PersonalInformation = (userDetail) => {
     if (isValid) {
       // Determine which API function to call based on entity type
     } else {
-      console.log("Validation failed. Please correct the errors.");
+      // console.log("Validation failed. Please correct the errors.");
     }
   };
   const handleComplete = () => {
@@ -1439,36 +1362,6 @@ const PersonalInformation = (userDetail) => {
     return `${year}-${month}-${day}`; // Return in yyyy-MM-dd format
   };
 
-  // const handleInputChange = (e) => {
-  //   const { name, value, files, type } = e.target;
-
-  //   if (type === "file" && files.length > 0) {
-  //     // Handle file inputs
-  //     setFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       [name]: files[0], // Store the file object
-  //     }));
-  //   } else if (type === "select-one") {
-  //     // Handle select inputs
-  //     const selectedOption = e.target.options[e.target.selectedIndex];
-  //     const selectedName = selectedOption ? selectedOption.text : "";
-
-  //     console.log(`Field: ${name}, ID: ${value}, Name: ${selectedName}`); // Debugging log
-
-  //     setFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       [name]: value, // Store the selected dropdown ID
-  //       [`${name}Name`]: selectedName, // Store the selected dropdown name
-  //     }));
-  //   } else {
-  //     // Handle text inputs and other input types
-  //     setFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       [name]: value, // Store the text value
-  //     }));
-  //   }
-  // };
-
   const handleInputChange = (e) => {
     const { name, value, files, type } = e.target;
 
@@ -1484,9 +1377,9 @@ const PersonalInformation = (userDetail) => {
       const selectedName = selectedOption ? selectedOption.text : "";
       const idTypeName = selectedOption.getAttribute("data-id-type"); // Get IDType from data attribute
 
-      console.log(
-        `Field: ${name}, ID: ${value}, Name: ${selectedName}, IDType: ${idTypeName}`
-      ); // Debugging log
+      // console.log(
+      //   `Field: ${name}, ID: ${value}, Name: ${selectedName}, IDType: ${idTypeName}`
+      // ); // Debugging log
 
       setFormData((prevFormData) => ({
         ...prevFormData,
@@ -1538,15 +1431,15 @@ const PersonalInformation = (userDetail) => {
       formData.issueDate,
       response?.DateOfIssue?.content
     );
-    console.log(
-      "Expiry Date:",
-      formData.expiryDate,
-      response?.DateOfExpiration?.content
-    );
+    // console.log(
+    //   "Expiry Date:",
+    //   formData.expiryDate,
+    //   response?.DateOfExpiration?.content
+    // );
 
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -1581,7 +1474,7 @@ const PersonalInformation = (userDetail) => {
       CS_LICENSE_CATEGORY: formData.licenseCategory,
       CS_JURISDICTION: formData.jurisdiction,
     };
-    console.log("fuckingBODY", body);
+    // console.log(body);
 
     try {
       setLoading(true); // Show loader before making the API call
@@ -1595,16 +1488,16 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_CUSTOMER_LEGALAPIResponseHandler = (res) => {
-    console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res);
-    console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res?.responseBody);
-    console.log(
-      "SAVE_CUSTOMER_LEGALAPIResponseHandler",
-      res?.responseBody?.children?.[0]
-    );
-    console.log(
-      "SAVE_CUSTOMER_LEGALAPIResponseHandler",
-      res?.responseBody?.children?.[2]
-    );
+    // console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res);
+    // console.log("SAVE_CUSTOMER_LEGALAPIResponseHandler", res?.responseBody);
+    // console.log(
+    //   "SAVE_CUSTOMER_LEGALAPIResponseHandler",
+    //   res?.responseBody?.children?.[0]
+    // );
+    // console.log(
+    //   "SAVE_CUSTOMER_LEGALAPIResponseHandler",
+    //   res?.responseBody?.children?.[2]
+    // );
 
     // Safely access response body and its children using optional chaining
     const ErrorMsg = res?.responseBody?.children?.[0]; // Access the first child for the error message
@@ -1612,10 +1505,10 @@ const PersonalInformation = (userDetail) => {
     const SuccessData = res?.responseBody?.children?.[2]; // Access the third child for success data
 
     // Log the error message and status values
-    console.log("Error Message:", ErrorMsg);
-    console.log("Error IsErrorMessage:", IsErrorMessage);
-    console.log("Error IsErrorMessage value:", IsErrorMessage?.value);
-    console.log("Error SuccessData value:", SuccessData?.value);
+    // console.log("Error Message:", ErrorMsg);
+    // console.log("Error IsErrorMessage:", IsErrorMessage);
+    // console.log("Error IsErrorMessage value:", IsErrorMessage?.value);
+    // console.log("Error SuccessData value:", SuccessData?.value);
 
     setLoading(false);
 
@@ -1627,7 +1520,7 @@ const PersonalInformation = (userDetail) => {
       // If there is no error and we have a success value, proceed with the next step
       setStep((prevStep) => prevStep + 1);
       toast.success(SuccessData.value);
-      console.log("Success Data:", SuccessData.value);
+      // console.log("Success Data:", SuccessData.value);
     } else {
       // If the response is unexpected, show a generic error message
       toast.error(SuccessData.value);
@@ -1635,17 +1528,16 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_CUSTOMER_INDIVIDUALAPIFunc = async () => {
-    console.log("@NATURALCUSTOMER OCR DATA");
-    console.log(response);
+    // console.log("@NATURALCUSTOMER OCR DATA");
+    // console.log(response);
 
     // Safely log the date of birth content from response
-    console.log("formData.dateOfBirth:", response?.DateOfBirth?.content);
+    // console.log("formData.dateOfBirth:", response?.DateOfBirth?.content);
 
     // Safely access properties in the response with fallback to formData
-    const CompanyCode = "1007"; // Replace with actual company code
-    const UserName = "abdu"; // Replace with actual username
-    const Password = "111"; // Replace with actual password
-
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     // Construct the body of the request
     const body = {
       CompanyCode,
@@ -1699,11 +1591,11 @@ const PersonalInformation = (userDetail) => {
 
   // Response handler for SAVE_CUSTOMER_INDIVIDUALAPI
   const SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler = (res) => {
-    console.log("SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:", res);
-    console.log(
-      "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:",
-      res?.responseBody
-    );
+    // console.log("SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:", res);
+    // console.log(
+    //   "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:",
+    //   res?.responseBody
+    // );
 
     // Safely access response body and its children using optional chaining
     const responseBody = res?.responseBody;
@@ -1720,11 +1612,11 @@ const PersonalInformation = (userDetail) => {
     const ErrorMsg1 = responseBody.children?.[2]; // Access the third child for additional info
 
     // Log the error message values
-    console.log("Error Message:", ErrorMsg);
-    console.log("Error IsErrorMessage:", IsErrorMessage);
-    console.log("Error IsErrorMessage value:", IsErrorMessage?.value);
+    // console.log("Error Message:", ErrorMsg);
+    // console.log("Error IsErrorMessage:", IsErrorMessage);
+    // console.log("Error IsErrorMessage value:", IsErrorMessage?.value);
 
-    console.log("Additional Error Info:", ErrorMsg1);
+    // console.log("Additional Error Info:", ErrorMsg1);
     // setLoading(false);
 
     // If the error message value is true, show error and stop further execution
@@ -1737,72 +1629,33 @@ const PersonalInformation = (userDetail) => {
     // Process success response
     const data = responseBody.children?.[2]; // Assuming this contains the success data
     const data1 = responseBody.children?.[1]; // Assuming this contains the success data
-    console.log("@data1", data1);
-    console.log("@data", data);
-    console.log("@data1 value type:", typeof data1?.value); // Log the type of data1 value
-    console.log("@data1 value:", data1?.value); // Log the actual value of data1
+    // console.log("@data1", data1);
+    // console.log("@data", data);
+    // console.log("@data1 value type:", typeof data1?.value); // Log the type of data1 value
+    // console.log("@data1 value:", data1?.value); // Log the actual value of data1
 
     // Check if the data1 value is not true (strict boolean check)
     if (data1?.value !== "true") {
       setLoading(false);
       setStep((prevStep) => prevStep + 1); // Move to the next step
-      console.log("Running function for front image upload");
+      // console.log("Running function for front image upload");
 
       // Perform the front image upload
       uploadFrontPicture();
 
       // Check if the ID type is "Emirates ID" and perform the back image upload if true
       if (formData.idType === "Emirates ID") {
-        console.log("Running function for back image upload");
+        // console.log("Rssssunning function for back image upload");
         uploadBackPicture();
       }
 
-      console.log("API response data:", data.value);
+      // console.log("API response data:", data.value);
     } else {
       setLoading(false);
       // Handle the case where the expected data is not present in the API response
       toast.error(data?.value || "No data returned from API response.");
     }
   };
-
-  // const SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler = (res) => {
-  //   console.log("SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:", res);
-
-  //   // Safely access response body and its children using optional chaining
-  //   const responseBody = res?.responseBody;
-  //   const ErrorMsg = responseBody?.children?.[0];
-  //   const ErrorMsg1 = responseBody?.children?.[2];
-
-  //   // Log the error message values
-  //   console.log(
-  //     "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandlerErrorMsg:",
-  //     ErrorMsg
-  //   );
-  //   console.log(
-  //     "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandlerErrorMsg1:",
-  //     ErrorMsg1
-  //   );
-
-  //   // If the error message value is not "false", show error
-  //   if (ErrorMsg.value !== "2") {
-  //     toast.error(ErrorMsg1?.value || "An error occurred");
-  //   } else {
-  //     // Process success response
-  //     const data = responseBody?.children?.[2];
-  //     if (data?.value) {
-  //       uploadFrontPicture();
-  //       if (formData.idType === "Emirates ID") {
-  //         console.log("FUNCTIONRUNFORBACKIMG");
-
-  //         uploadBackPicture();
-  //       }
-
-  //       console.log("API response data:", data.value);
-  //     } else {
-  //       toast.error("Something went wrong!!");
-  //     }
-  //   }
-  // };
 
   ////////cleared forms det//////
   const clearPersonalInformationFields = () => {
@@ -2092,9 +1945,9 @@ const PersonalInformation = (userDetail) => {
   ////////////////LEGAL SHAREHOLDER CALL////////////
 
   const SAVE_SHAREHOLDERAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2146,16 +1999,16 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_SHAREHOLDERAPIResponseHandler = (res) => {
-    console.log("SAVE_SHAREHOLDERAPIResponseHandler", res);
-    console.log("SAVE_SHAREHOLDERAPIResponseHandler", res.responseBody);
-    console.log(
-      "SAVE_SHAREHOLDERAPIResponseHandler",
-      res.responseBody.children[0]
-    );
-    console.log(
-      "SAVE_SHAREHOLDERAPIResponseHandler",
-      res.responseBody.children[2]
-    );
+    // console.log("SAVE_SHAREHOLDERAPIResponseHandler", res);
+    // console.log("SAVE_SHAREHOLDERAPIResponseHandler", res.responseBody);
+    // console.log(
+    //   "SAVE_SHAREHOLDERAPIResponseHandler",
+    //   res.responseBody.children[0]
+    // );
+    // console.log(
+    //   "SAVE_SHAREHOLDERAPIResponseHandler",
+    //   res.responseBody.children[2]
+    // );
 
     const ErrorMsg = res.responseBody.children[0];
     const ErrorMsg1 = res.responseBody.children[2];
@@ -2169,7 +2022,7 @@ const PersonalInformation = (userDetail) => {
       if (data?.value) {
         setLoading(false);
         toast.success(ErrorMsg1.value);
-        console.log(data.value);
+        // console.log(data.value);
         clearShareholderFields();
         clearUBOFields();
       } else {
@@ -2180,9 +2033,10 @@ const PersonalInformation = (userDetail) => {
   };
   ////////////////NATURAL PERSON SHAREHOLDER CALL////////////
   const SAVE_SHAREHOLDER_INDAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
+    const ClientName = companyDetails.companyName;
     const body = {
       CompanyCode,
       UserName,
@@ -2221,16 +2075,16 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_SHAREHOLDER_INDAPIResponseHandler = (res) => {
-    console.log("SAVE_SHAREHOLDER_INDAPIResponseHandler", res);
-    console.log("SAVE_SHAREHOLDER_INDAPIResponseHandler", res.responseBody);
-    console.log(
-      "SAVE_SHAREHOLDER_INDAPIResponseHandler",
-      res.responseBody.children[0]
-    );
-    console.log(
-      "SAVE_SHAREHOLDER_INDAPIResponseHandler",
-      res.responseBody.children[2]
-    );
+    // console.log("SAVE_SHAREHOLDER_INDAPIResponseHandler", res);
+    // console.log("SAVE_SHAREHOLDER_INDAPIResponseHandler", res.responseBody);
+    // console.log(
+    //   "SAVE_SHAREHOLDER_INDAPIResponseHandler",
+    //   res.responseBody.children[0]
+    // );
+    // console.log(
+    //   "SAVE_SHAREHOLDER_INDAPIResponseHandler",
+    //   res.responseBody.children[2]
+    // );
 
     const ErrorMsg = res.responseBody.children[0];
     const IsErrorMessage = res.responseBody.children[1];
@@ -2245,7 +2099,7 @@ const PersonalInformation = (userDetail) => {
       if (data?.value) {
         setLoading(false);
         toast.success(ErrorMsg1.value);
-        console.log(data.value);
+        // console.log(data.value);
         clearShareholderFields();
         clearUBOFields();
       } else {
@@ -2256,9 +2110,9 @@ const PersonalInformation = (userDetail) => {
   };
   ////////////////TRUST PERSON SHAREHOLDER API CALL////////////
   const SAVE_SHAREHOLDER_TRUSTAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2286,16 +2140,16 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_SHAREHOLDER_TRUSTAPIResponseHandler = (res) => {
-    console.log("SAVE_SHAREHOLDER_TRUSTAPIResponseHandler", res);
-    console.log("SAVE_SHAREHOLDER_TRUSTAPIResponseHandler", res.responseBody);
-    console.log(
-      "SAVE_SHAREHOLDER_TRUSTAPIResponseHandler",
-      res.responseBody.children[0]
-    );
-    console.log(
-      "SAVE_SHAREHOLDER_TRUSTAPIResponseHandler",
-      res.responseBody.children[2]
-    );
+    // console.log("SAVE_SHAREHOLDER_TRUSTAPIResponseHandler", res);
+    // console.log("SAVE_SHAREHOLDER_TRUSTAPIResponseHandler", res.responseBody);
+    // console.log(
+    //   "SAVE_SHAREHOLDER_TRUSTAPIResponseHandler",
+    //   res.responseBody.children[0]
+    // );
+    // console.log(
+    //   "SAVE_SHAREHOLDER_TRUSTAPIResponseHandler",
+    //   res.responseBody.children[2]
+    // );
 
     const ErrorMsg = res.responseBody.children[0];
     const IsErrorMessage = res.responseBody.children[1];
@@ -2309,7 +2163,7 @@ const PersonalInformation = (userDetail) => {
       if (data?.value) {
         setLoading(false);
         toast.success(ErrorMsg1.value);
-        console.log(data.value);
+        // console.log(data.value);
         clearShareholderFields();
       } else {
         setLoading(false);
@@ -2322,9 +2176,9 @@ const PersonalInformation = (userDetail) => {
   ////////////////DIRECTOR API CALL////////////
 
   const SAVE_DIRECTOR_INDAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2362,16 +2216,7 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_DIRECTOR_INDAPIResponseHandler = (res) => {
-    console.log("SAVE_DIRECTOR_INDAPIResponseHandler", res);
-    console.log("SAVE_DIRECTOR_INDAPIResponseHandler", res.responseBody);
-    console.log(
-      "SAVE_DIRECTOR_INDAPIResponseHandler",
-      res.responseBody.children[0]
-    );
-    console.log(
-      "SAVE_DIRECTOR_INDAPIResponseHandler",
-      res.responseBody.children[2]
-    );
+    // console.log("SAVEs
 
     const ErrorMsg = res.responseBody.children[0];
     const IsErrorMessage = res.responseBody.children[1];
@@ -2387,7 +2232,7 @@ const PersonalInformation = (userDetail) => {
         setLoading(false);
         toast.success(ErrorMsg1.value);
         clearDirectorFields();
-        console.log(data.value);
+        // console.log(data.value);
       } else {
         setLoading(false);
         toast.error("Something went wrong!!");
@@ -2396,9 +2241,9 @@ const PersonalInformation = (userDetail) => {
   };
   ////////////////BANK DETAILS API CALL////////////
   const SAVE_BankAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2425,10 +2270,10 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_BankAPIResponseHandler = (res) => {
-    console.log("SAVE_BankAPIResponseHandler", res);
-    console.log("SAVE_BankAPIResponseHandler", res.responseBody);
-    console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[0]);
-    console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[2]);
+    // console.log("SAVE_BankAPIResponseHandler", res);
+    // console.log("SAVE_BankAPIResponseHandler", res.responseBody);
+    // console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[0]);
+    // console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[2]);
 
     const ErrorMsg = res.responseBody.children[0];
     const IsErrorMessage = res.responseBody.children[1];
@@ -2444,7 +2289,7 @@ const PersonalInformation = (userDetail) => {
         setLoading(false);
         toast.success(ErrorMsg1.value);
         clearBankFields();
-        console.log(data.value);
+        // console.log(data.value);
       } else {
         setLoading(false);
         toast.error("Something went wrong!!");
