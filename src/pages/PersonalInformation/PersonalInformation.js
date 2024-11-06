@@ -504,18 +504,10 @@ const PersonalInformation = (userDetail) => {
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
           setLoading(false);
-          const fields = pollResult.data?.analyzeResult?.documents[0]?.fields;
-          // console.log("Final result:", pollResult.data);
-          // console.log("Fields:", fields); // Log fields to inspect structure
 
-          // Safely access each field with optional chaining
-          // console.log("Date of Birth:", fields?.DateOfBirth?.content || "N/A");
-          // console.log("Date of Issue:", fields?.DateOfIssue?.content || "N/A");
-          // console.log(
-          //   "Date of Expiration:",
-          //   fields?.DateOfExpiration?.content || "N/A"
-          // );
-          // console.log("Nationality:", fields?.Nationality?.content || "N/A");
+          // Safely access analyzeResult and fields with defaults to avoid undefined
+          const fields =
+            pollResult.data?.analyzeResult?.documents?.[0]?.fields || {};
 
           setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {
@@ -652,11 +644,14 @@ const PersonalInformation = (userDetail) => {
 
     const byteArray = base64ToByteArray(selectedIDFrontImageBase64);
     // console.log("byteArray", byteArray);
-
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
+    const ClientName = companyDetails.companyName;
     const data = {
-      CompanyCode: "1007",
-      UserName: "abdu",
-      Password: "111",
+      CompanyCode,
+      UserName,
+      Password,
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
@@ -694,11 +689,13 @@ const PersonalInformation = (userDetail) => {
 
     // setLoading(true);
     // console.log("BasicBase64", selectedIDBackImageBase64);
-
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const data = {
-      CompanyCode: "1007",
-      UserName: "abdu",
-      Password: "111",
+      CompanyCode,
+      UserName,
+      Password,
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
@@ -1440,9 +1437,9 @@ const PersonalInformation = (userDetail) => {
     //   response?.DateOfExpiration?.content
     // );
 
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -1538,10 +1535,9 @@ const PersonalInformation = (userDetail) => {
     // console.log("formData.dateOfBirth:", response?.DateOfBirth?.content);
 
     // Safely access properties in the response with fallback to formData
-    const CompanyCode = "1007"; // Replace with actual company code
-    const UserName = "abdu"; // Replace with actual username
-    const Password = "111"; // Replace with actual password
-
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     // Construct the body of the request
     const body = {
       CompanyCode,
@@ -1949,9 +1945,9 @@ const PersonalInformation = (userDetail) => {
   ////////////////LEGAL SHAREHOLDER CALL////////////
 
   const SAVE_SHAREHOLDERAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2037,9 +2033,10 @@ const PersonalInformation = (userDetail) => {
   };
   ////////////////NATURAL PERSON SHAREHOLDER CALL////////////
   const SAVE_SHAREHOLDER_INDAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
+    const ClientName = companyDetails.companyName;
     const body = {
       CompanyCode,
       UserName,
@@ -2113,9 +2110,9 @@ const PersonalInformation = (userDetail) => {
   };
   ////////////////TRUST PERSON SHAREHOLDER API CALL////////////
   const SAVE_SHAREHOLDER_TRUSTAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2179,9 +2176,9 @@ const PersonalInformation = (userDetail) => {
   ////////////////DIRECTOR API CALL////////////
 
   const SAVE_DIRECTOR_INDAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
@@ -2244,9 +2241,9 @@ const PersonalInformation = (userDetail) => {
   };
   ////////////////BANK DETAILS API CALL////////////
   const SAVE_BankAPIFunc = async (email) => {
-    const CompanyCode = "1007";
-    const UserName = "abdu";
-    const Password = "111";
+    const CompanyCode = companyDetails.companyCode;
+    const UserName = companyDetails.userlogin;
+    const Password = companyDetails.userpwd;
     const body = {
       CompanyCode,
       UserName,
