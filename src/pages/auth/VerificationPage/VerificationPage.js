@@ -315,7 +315,9 @@ const VerificationPage = () => {
           <div className="welcome-card mobile-visible">
             <h2 className="welcome-text">Welcome to</h2>
             <h1 className="app-name">DIGITAL ONBOARDING</h1>
-            <h1 className="app-name">{companyDetails.companyName}</h1>
+            <h1 className="app-name">
+              {companyDetails?.companyName || ""}
+            </h1>{" "}
             <img
               src={require("../../../assets/images/onboardimg.png")}
               alt="Welcome Image"
@@ -386,7 +388,7 @@ const VerificationPage = () => {
         <div className="welcome-card desktop-visible">
           <h2 className="welcome-text">Welcome to</h2>
           <h1 className="app-name">DIGITAL ONBOARDING</h1>
-          <h1 className="app-name">{companyDetails.companyName}</h1>
+          <h1 className="app-name">{companyDetails?.companyName || ""}</h1>{" "}
           <img
             src={require("../../../assets/images/onboardimg.png")}
             alt="Welcome Image"
