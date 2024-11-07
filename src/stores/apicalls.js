@@ -560,14 +560,14 @@ export const GETCOMPDETAILS = (myCallback) => {
 // Define other API functions in a similar way...
 
 // Example usage:
-LoginApi(
-  {
-    Email: "example@email.com",
-    Password: "password",
-    DeviceID: "device_id",
-    OSType: "OS_type",
-  },
-  (response) => {
-    console.log(response);
-  }
-);
+// LoginApi(
+//   {
+//     Email: "example@email.com",
+//     Password: "password",
+//     DeviceID: "device_id",
+//     OSType: "OS_type",
+//   },
+//   (response) => {
+//     console.log(response);
+//   }
+// );

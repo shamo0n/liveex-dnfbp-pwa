@@ -53,7 +53,7 @@ const VerificationPage = () => {
     const newCSCoreSysID = generateCSCoreSysID();
     // sessionStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
     setCsCoreSysID(newCSCoreSysID);
-    console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
+    // console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
   }, []); // Empty dependency array to run only on mount
 
   // Fetch company details API call
@@ -62,7 +62,7 @@ const VerificationPage = () => {
       console.log("ID from URL:", id);
       fetchCompanyDetails(id);
     } else {
-      setIsIdAvailable(false); // Set flag to false if ID is not available
+      setIsIdAvailable(false);
     }
   }, [id]);
 
@@ -105,10 +105,10 @@ const VerificationPage = () => {
 
   // Handle the response from the company details API
   const handleCompanyDetailsResponse = (response) => {
-    console.log("COMPANY DETAILS Response:", response);
+    // console.log("COMPANY DETAILS Response:", response);
 
     if (!response.success) {
-      console.log("API call failed.");
+      // console.log("API call failed.");
       setIsIdAvailable(false); // Mark ID as unavailable if the call fails
       return;
     }
@@ -116,14 +116,14 @@ const VerificationPage = () => {
     const { children } = response.responseBody;
     const isErrorMessage = children[1]?.value === "true";
     const message = children[2]?.value || "No message available";
-    console.log("@ERROR:", isErrorMessage);
-    console.log(message);
+    // console.log("@ERROR:", isErrorMessage);
+    // console.log(message);
 
     if (isErrorMessage) {
       console.error(`Error: ${message}`);
       setIsIdAvailable(false); // Mark ID as unavailable on error
     } else {
-      console.log(`Success: ${message}`);
+      // console.log(`Success: ${message}`);
       setIsIdAvailable(true); // Mark ID as available on success
       setCompanyDetails({
         companyName: children[4]?.value || "N/A",
@@ -160,7 +160,7 @@ const VerificationPage = () => {
     try {
       setLoading(true);
 
-      await checkcustomeremail(userInput.email);
+      await getcustomeremail(userInput.email);
     } catch (error) {
       setErrorMessage(error.message || "Failed to send verification email.");
     } finally {
@@ -171,7 +171,7 @@ const VerificationPage = () => {
   // Send verification email API call
   const sendVerificationEmail = async (email) => {
     // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
-    console.log("@SENDVERIFICATIONEMAILdetails", companyDetails);
+    // console.log("@SENDVERIFICATIONEMAILdetails", companyDetails);
 
     const CompanyCode = companyDetails.companyCode;
     const UserName = companyDetails.userlogin;
@@ -202,7 +202,7 @@ const VerificationPage = () => {
 
   // Handle the email API response
   const handleEmailResponse = (response) => {
-    console.log("Email Response:", response);
+    // console.log("Email Response:", response);
 
     if (!response.success) {
       toast.error("API call failed.");
@@ -236,9 +236,8 @@ const VerificationPage = () => {
   };
 
   ///
-  const checkcustomeremail = async (email) => {
-    // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
-    console.log("@checkcustomeremail", companyDetails);
+  const getcustomeremail = async (email) => {
+    // console.log("@getcustomeremail", companyDetails);
 
     const CompanyCode = companyDetails.companyCode;
     const UserName = companyDetails.userlogin;
@@ -261,7 +260,7 @@ const VerificationPage = () => {
 
   // Handle the email API response
   const handlecustomeremail = (response) => {
-    console.log("Email Response:", response);
+    // console.log("Email Response:", response);
 
     if (!response.success) {
       toast.error("API call failed.");
@@ -280,18 +279,20 @@ const VerificationPage = () => {
     const UID = children[7]?.value;
     const STATUS = children[5]?.value;
 
-    console.log("FUCK", MessageCode);
-    console.log("FUCK", isErrorMessage);
-    console.log("FUCK", message);
-    console.log("FUCK", MessageDetails);
-    console.log("FUCK", isExists);
-    console.log("FUCK", CORE_SYSTEM_ID);
-    console.log("FUCK", ROW_ID_GID);
-    console.log("FUCK", UID);
-    console.log("FUCK", STATUS);
+    // console.log(MessageCode);
+    // console.log(isErrorMessage);
+    // console.log(message);
+    // console.log(MessageDetails);
+    // console.log(isExists);
+    // console.log(CORE_SYSTEM_ID);
+    // console.log(ROW_ID_GID);
+    // console.log(UID);
+    // console.log(STATUS);
 
     if (isExists === "true") {
-      toast.error(`Error: ${message}`);
+      toast.error(
+        `Error: ${"This email is already registered. Please try another."}`
+      );
       setLoading(false);
     } else {
       setLoading(true);
@@ -310,9 +311,7 @@ const VerificationPage = () => {
     <div className="verification-container">
       {loading && <LoadingSpinner />}
       <div className="verification-content">
-        {/* Left side card (existing form) */}
         <div className="verification-card">
-          {/* Embedded Welcome Content for mobile */}
           <div className="welcome-card mobile-visible">
             <h2 className="welcome-text">Welcome to</h2>
             <h1 className="app-name">DIGITAL ONBOARDING</h1>
@@ -326,7 +325,6 @@ const VerificationPage = () => {
             />
           </div>
 
-          {/* Verification Form */}
           <form className="verification-form" onSubmit={handleVerify}>
             <div className="verification-wrapper">
               <p className="verification-subheader">
@@ -387,7 +385,6 @@ const VerificationPage = () => {
           </form>
         </div>
 
-        {/* Right side card (welcome card) - Only visible on desktop */}
         <div className="welcome-card desktop-visible">
           <h2 className="welcome-text">Welcome to</h2>
           <h1 className="app-name">DIGITAL ONBOARDING</h1>
