@@ -59,10 +59,10 @@ const VerificationPage = () => {
   // Fetch company details API call
   useEffect(() => {
     if (id) {
-      // console.log("ID from URL:", id);
+      console.log("ID from URL:", id);
       fetchCompanyDetails(id);
     } else {
-      setIsIdAvailable(false); // Set flag to false if ID is not available
+      setIsIdAvailable(false);
     }
   }, [id]);
 
@@ -315,6 +315,7 @@ const VerificationPage = () => {
           <div className="welcome-card mobile-visible">
             <h2 className="welcome-text">Welcome to</h2>
             <h1 className="app-name">DIGITAL ONBOARDING</h1>
+            <h1 className="app-name">COMPLYFIN </h1>
             <h1 className="app-name">
               {companyDetails?.companyName || ""}
             </h1>{" "}
@@ -388,6 +389,7 @@ const VerificationPage = () => {
         <div className="welcome-card desktop-visible">
           <h2 className="welcome-text">Welcome to</h2>
           <h1 className="app-name">DIGITAL ONBOARDING</h1>
+          <h1 className="app-name">COMPLYFIN </h1>
           <h1 className="app-name">{companyDetails?.companyName || ""}</h1>{" "}
           <img
             src={require("../../../assets/images/onboardimg.png")}

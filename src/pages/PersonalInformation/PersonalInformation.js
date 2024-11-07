@@ -99,11 +99,11 @@ const PersonalInformation = (userDetail) => {
     idType: 0,
     idNumber: "",
 
-    firstName: "",
-    lastName: "",
-    dateOfBirth: "",
+    // firstName: "",
+    // lastName: "",
+    // dateOfBirth: "",
     profession: "",
-    nationality: "",
+    // nationality: "",
     dualnationality: "",
     address: "",
     countryOfBirth: "",
@@ -112,8 +112,8 @@ const PersonalInformation = (userDetail) => {
     pep: "NO",
     city: "",
     alias: "",
-    issueDate: "",
-    expiryDate: "",
+    // issueDate: "",
+    // expiryDate: "",
     sourceOfFunds: "",
     residencyStatus: "1",
     legalName: "",
@@ -287,11 +287,46 @@ const PersonalInformation = (userDetail) => {
     if (!isIdAvailable) {
       setShouldRedirect(true); // Trigger redirection if ID is not available
     }
+
     fetchData();
+
     if (step === 2) {
       resetImageStates(); // Call the reset function when navigating back to step 2
     }
-  }, [step, isIdAvailable]);
+
+    if (response) {
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.FirstName?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
+      console.log(
+        "@LOGS>>>>>>>><<<<<<<<<<<<",
+        response.DateOfExpiration?.content
+      );
+      console.log(
+        "@LOGS>>>>>>>><<<<<<<<<<<<",
+        response.DocumentNumber?.content
+      );
+      console.log(
+        "@LOGS>>>>>>>><<<<<<<<<<<<",
+        response.DocumentNumber?.content
+      );
+
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        firstName: response.LastName?.content || "",
+        lastName: response.FirstName?.content || "",
+        dateOfBirth: response?.DateOfBirth?.content || "",
+        nationality: response?.Nationality?.content || "",
+        issueDate: response?.DateOfIssue?.content || "",
+        expiryDate: response?.DateOfExpiration?.content || "",
+        licenseNumber: response?.DocumentNumber?.content || "",
+        idNumber: response?.DocumentNumber?.content || "",
+        // Add other response-based fields as needed
+      }));
+    }
+  }, [step, isIdAvailable, response]);
 
   if (shouldRedirect) {
     return <Navigate to="/error" />; // Redirect to error page if ID is not available
@@ -499,7 +534,7 @@ const PersonalInformation = (userDetail) => {
           },
         });
 
-        // console.log("Poll result status:", pollResult.data.status);
+        console.log("Poll result status:", pollResult.data.status);
 
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
@@ -655,12 +690,8 @@ const PersonalInformation = (userDetail) => {
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
-      Document_issue_Date:
-        dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
-      Document_expiry_Date:
-        dateFormat(formData.expiryDate) ||
-        response?.DateOfExpiration?.content ||
-        "",
+      Document_issue_Date: dateFormat(formData.issueDate),
+      Document_expiry_Date: dateFormat(formData.expiryDate),
 
       doc_MASTER_DETAILS: "",
       remarks: "",
@@ -699,10 +730,8 @@ const PersonalInformation = (userDetail) => {
       Doccument_Master_type: "1",
       CORE_SYSTEM_ID: csCoreSysID,
       Document_NO: "",
-      Document_issue_Date:
-        formData.issueDate || response?.DateOfIssue?.content || "",
-      Document_expiry_Date:
-        formData.expiryDate || response?.DateOfExpiration?.content || "",
+      Document_issue_Date: formData.issueDate,
+      Document_expiry_Date: formData.expiryDate,
 
       doc_MASTER_DETAILS: "",
       remarks: "",
@@ -1377,15 +1406,11 @@ const PersonalInformation = (userDetail) => {
       const selectedName = selectedOption ? selectedOption.text : "";
       const idTypeName = selectedOption.getAttribute("data-id-type"); // Get IDType from data attribute
 
-      // console.log(
-      //   `Field: ${name}, ID: ${value}, Name: ${selectedName}, IDType: ${idTypeName}`
-      // ); // Debugging log
-
       setFormData((prevFormData) => ({
         ...prevFormData,
         [name]: value, // Store the selected dropdown ID (ROW_ID)
         [`${name}Name`]: selectedName, // Store the selected dropdown name (IDType name)
-        idTypeName, // Store the IDType name
+        [`${name}Type`]: idTypeName, // Store the IDType name
       }));
     } else {
       // Handle text inputs and other input types
@@ -1449,14 +1474,9 @@ const PersonalInformation = (userDetail) => {
       CS_DATE_OF_INC: dateFormat(formData.incorporationDate),
       CS_CNTRY_OF_INC: formData.countryIncorporation,
       CS_LICENSE_TYPE: formData.licenseType,
-      CS_ID_NUMBER:
-        formData.licensenumber || response?.DocumentNumber?.content || "",
-      CS_ISSUE_DATE:
-        dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
-      CS_EXPIRY_DATE:
-        dateFormat(formData.expiryDate) ||
-        response?.DateOfExpiration?.content ||
-        "",
+      CS_ID_NUMBER: formData.licensenumber,
+      CS_ISSUE_DATE: dateFormat(formData.issueDate),
+      CS_EXPIRY_DATE: dateFormat(formData.expiryDate),
 
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
@@ -1544,22 +1564,15 @@ const PersonalInformation = (userDetail) => {
       UserName,
       Password,
       CS_CORE_SYS_ID: csCoreSysID,
-      CS_FIRST_NAME: response?.LastName?.content || formData.firstName,
-      CS_LAST_NAME: response?.FirstName?.content || formData.lastName,
-      CS_DATE_OF_BIRTH:
-        dateFormat(formData.dateOfBirth) || response?.DateOfBirth?.content,
+      CS_FIRST_NAME: formData.firstName,
+      CS_LAST_NAME: formData.lastName,
+      CS_DATE_OF_BIRTH: dateFormat(formData.dateOfBirth),
       CS_CNTRY_OF_NAT: formData.nationality,
       CS_ID_TYPE: formData.idType,
-      CS_ID_NUMBER: response?.DocumentNumber?.content
-        ? response?.DocumentNumber?.content
-        : formData.idNumber,
-      CS_ISSUE_DATE:
-        dateFormat(formData.issueDate) || response?.DateOfIssue?.content || "",
+      CS_ID_NUMBER: formData.idNumber,
+      CS_ISSUE_DATE: dateFormat(formData.issueDate),
 
-      CS_EXPIRY_DATE:
-        dateFormat(formData.expiryDate) ||
-        response?.DateOfExpiration?.content ||
-        "",
+      CS_EXPIRY_DATE: dateFormat(formData.expiryDate),
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
       CS_PHONE: phoneNumber,
@@ -2726,11 +2739,7 @@ const PersonalInformation = (userDetail) => {
                               id="firstName"
                               name="firstName"
                               placeholder="Enter First Name"
-                              value={
-                                formData.firstName || // Give priority to user-entered data
-                                response?.LastName?.content || // Fallback to response data if no user input
-                                ""
-                              }
+                              value={formData.firstName}
                               onChange={handleInputChange}
                               required
                             />
@@ -2748,11 +2757,7 @@ const PersonalInformation = (userDetail) => {
                               id="lastName"
                               name="lastName"
                               placeholder="Enter Last Name"
-                              value={
-                                formData.lastName || // Give priority to user-entered data
-                                response?.FirstName?.content || // Fallback to response data if no user input
-                                ""
-                              }
+                              value={formData.lastName}
                               onChange={handleInputChange}
                               required
                             />
@@ -2770,12 +2775,7 @@ const PersonalInformation = (userDetail) => {
                               // type="date"
                               id="dateOfBirth"
                               name="dateOfBirth"
-                              value={
-                                formData.dateOfBirth || // Prioritize user input
-                                (response?.DateOfBirth?.content
-                                  ? response?.DateOfBirth?.content
-                                  : "") // Fallback to response data if user input is not available
-                              }
+                              value={formData.dateOfBirth}
                               onChange={handleInputChange}
                               required
                             />
@@ -2818,12 +2818,7 @@ const PersonalInformation = (userDetail) => {
                             <select
                               id="nationality"
                               name="nationality"
-                              value={
-                                formData.nationality || // Prioritize user-entered data
-                                (response?.Nationality?.content
-                                  ? formatDate(response?.Nationality?.content)
-                                  : "") // Fallback to response data if no user input
-                              }
+                              value={formData.nationality}
                               onChange={handleInputChange}
                               required
                             >
@@ -2926,11 +2921,7 @@ const PersonalInformation = (userDetail) => {
                               id="idNumber"
                               name="idNumber"
                               placeholder="Enter ID Number"
-                              value={
-                                formData.idNumber || // Prioritize user-entered data first
-                                response?.DocumentNumber?.content || // Use response data if available
-                                "" // Fallback to an empty string if neither is present
-                              }
+                              value={formData.idNumber}
                               onChange={handleInputChange}
                               required
                             />
@@ -3089,17 +3080,10 @@ const PersonalInformation = (userDetail) => {
                       <div className="form-field">
                         <label htmlFor="issueDate">Issue Date</label>
                         <input
-                          type="date"
+                          // type="date"
                           id="issueDate"
                           name="issueDate"
-                          value={
-                            formData.issueDate || // Prioritize user input
-                            (response?.DateOfIssue?.content
-                              ? convertToDateInputFormat(
-                                  response?.DateOfIssue?.content
-                                )
-                              : "") // Fallback to response data if user input is not available
-                          }
+                          value={formData.issueDate}
                           max={getLastDateOfCurrentMonth()}
                           onChange={handleInputChange}
                           required
@@ -3110,17 +3094,10 @@ const PersonalInformation = (userDetail) => {
                       <div className="form-field">
                         <label htmlFor="expiryDate">Expiry Date</label>
                         <input
-                          type="date"
+                          // type="date"
                           id="expiryDate"
                           name="expiryDate"
-                          value={
-                            formData.expiryDate || // Prioritize user input
-                            (response?.DateOfExpiration?.content
-                              ? convertToDateInputFormat(
-                                  response?.DateOfExpiration?.content
-                                )
-                              : "") // Fallback to response data if user input is not available
-                          }
+                          value={formData.expiryDate}
                           onChange={handleInputChange}
                           required
                         />
@@ -3323,11 +3300,7 @@ const PersonalInformation = (userDetail) => {
                               id="licensenumber"
                               name="licensenumber"
                               placeholder="Enter License Number"
-                              value={
-                                formData.licensenumber || // Prioritize user-entered data first
-                                response?.DocumentNumber?.content || // Use response data if available
-                                "" // Fallback to an empty string if neither is present
-                              }
+                              value={formData.licensenumber}
                               onChange={handleInputChange}
                               required
                             />
