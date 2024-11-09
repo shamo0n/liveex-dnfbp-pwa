@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./VerificationPage.css";
 import {
   GET_COMPANY_DETAILSAPI,
@@ -15,8 +15,6 @@ import LoadingSpinner from "../../../components/LoadingSpinner";
 const VerificationPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const searchParams = new URLSearchParams(location.search);
-  const id = searchParams.get("ID"); // Extract ID from the URL query parameter
 
   const [userInput, setUserInput] = useState({
     email: "",
@@ -49,22 +47,37 @@ const VerificationPage = () => {
   };
 
   useEffect(() => {
-    // This effect will only run once when the component mounts
     const newCSCoreSysID = generateCSCoreSysID();
-    // sessionStorage.setItem("csCoreSysID", JSON.stringify(newCSCoreSysID));
     setCsCoreSysID(newCSCoreSysID);
-    // console.log("Generated CS_CORE_SYS_ID:", newCSCoreSysID);
-  }, []); // Empty dependency array to run only on mount
+  }, []);
 
-  // Fetch company details API call
   useEffect(() => {
-    if (id) {
-      console.log("ID from URL:", id);
-      fetchCompanyDetails(id);
-    } else {
-      setIsIdAvailable(false);
-    }
-  }, [id]);
+    const checkUrlAndFetchDetails = async () => {
+      try {
+        console.log("location.search:", location.search);
+        const searchParams = new URLSearchParams(location.search); // Get URL search params
+        console.log("@USEsearchParams", searchParams);
+
+        const id = searchParams.get("ID"); // Extract the `ID` parameter from the URL
+        console.log("@USEid", id);
+
+        if (!id) {
+          console.log("ID not found in URL");
+          setIsIdAvailable(false); // If no ID in the URL, mark as unavailable
+        } else {
+          console.log("ID from URL:", id);
+          await fetchCompanyDetails(id); // Fetch company details if `ID` exists
+          setIsIdAvailable(true); // ID found and details fetched
+        }
+      } catch (error) {
+        console.error("Error fetching company details:", error);
+      } finally {
+        setLoading(false); // Set loading to false after checking URL
+      }
+    };
+
+    checkUrlAndFetchDetails();
+  }, [location.search]);
 
   const generateCSCoreSysID = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -133,7 +146,6 @@ const VerificationPage = () => {
         userlogin: children[15]?.value || "N/A",
         userpwd: children[16]?.value || "N/A",
       });
-      // sessionStorage.setItem("companyDetails", JSON.stringify(companyDetails));
     }
   };
 
@@ -170,7 +182,6 @@ const VerificationPage = () => {
 
   // Send verification email API call
   const sendVerificationEmail = async (email) => {
-    // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
     // console.log("@SENDVERIFICATIONEMAILdetails", companyDetails);
 
     const CompanyCode = companyDetails.companyCode;
@@ -279,20 +290,18 @@ const VerificationPage = () => {
     const UID = children[7]?.value;
     const STATUS = children[5]?.value;
 
-    // console.log(MessageCode);
-    // console.log(isErrorMessage);
-    // console.log(message);
-    // console.log(MessageDetails);
-    // console.log(isExists);
-    // console.log(CORE_SYSTEM_ID);
-    // console.log(ROW_ID_GID);
-    // console.log(UID);
-    // console.log(STATUS);
+    console.log(MessageCode);
+    console.log(isErrorMessage);
+    console.log(message);
+    console.log(MessageDetails);
+    console.log(isExists);
+    console.log(CORE_SYSTEM_ID);
+    console.log(ROW_ID_GID);
+    console.log(UID);
+    console.log(STATUS);
 
     if (isExists === "true") {
-      toast.error(
-        `Error: ${"This email is already registered. Please try another."}`
-      );
+      toast.error(`Error: ${message}`);
       setLoading(false);
     } else {
       setLoading(true);
@@ -300,19 +309,116 @@ const VerificationPage = () => {
     }
   };
 
-  if (isIdAvailable === false) {
-    var url = "/error?ID=" + id;
-    sessionStorage.clear();
+  if (isIdAvailable === null) {
+    // Display a loading spinner or message while waiting for the ID check
+    return (
+      <div className="container">
+        <LoadingSpinner />
+        <p>Loading, please wait...</p>
+      </div>
+    );
+  } else if (isIdAvailable === false) {
+    // var url = "/error?ID=" + id;
+    return (
+      <div className="container">
+        <h1 className="title">Access Denied</h1>
+        <p className="message">
+          Oops! It seems that you don't have the necessary permissions to view
+          this page.
+        </p>
+        <p className="instruction">Please ensure you have the correct URL.</p>
+        <Link
+          to="/verificationpage"
+          className="link"
+          onClick={(e) => {
+            e.preventDefault(); // Prevent navigation
+            window.location.reload(); // Refresh the page
+          }}
+        >
+          Refresh the Page
+        </Link>
+      </div>
+    );
+  } else {
+    return (
+      <div className="verification-container">
+        {loading && <LoadingSpinner />}
+        <div className="verification-content">
+          <div className="verification-card">
+            <div className="welcome-card mobile-visible">
+              <h2 className="welcome-text">Welcome to</h2>
+              <h1 className="app-name">DIGITAL ONBOARDING</h1>
+              <h1 className="app-name">
+                {companyDetails?.companyName || ""}
+              </h1>{" "}
+              <img
+                src={require("../../../assets/images/onboardimg.png")}
+                alt="Welcome Image"
+                className="welcome-image"
+              />
+            </div>
 
-    return <Navigate to={url} />; // Redirect to error page if ID is not available
-  }
+            <form className="verification-form" onSubmit={handleVerify}>
+              <div className="verification-wrapper">
+                <p className="verification-subheader">
+                  Fast, Simple, and Secure Onboarding
+                </p>
+                <h2 className="verification-header">Verify Your Account</h2>
+                <p className="verification-subheader">
+                  Please enter your email and phone number to verify.
+                </p>
+              </div>
 
-  return (
-    <div className="verification-container">
-      {loading && <LoadingSpinner />}
-      <div className="verification-content">
-        <div className="verification-card">
-          <div className="welcome-card mobile-visible">
+              <div className="form-group">
+                <label htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  className="form-control"
+                  value={userInput.email}
+                  onChange={(e) =>
+                    setUserInput({ ...userInput, email: e.target.value })
+                  }
+                  required
+                  placeholder="Enter your email"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="phoneNumber">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phoneNumber"
+                  className="form-control"
+                  value={userInput.phoneNumber}
+                  onChange={(e) =>
+                    setUserInput({ ...userInput, phoneNumber: e.target.value })
+                  }
+                  required
+                  placeholder="Enter your phone number"
+                />
+              </div>
+
+              {errorMessage && <p className="error-message">{errorMessage}</p>}
+              {successMessage && (
+                <p className="success-message">{successMessage}</p>
+              )}
+
+              <button
+                type="submit"
+                className="submit-button"
+                aria-label="Submit form to verify account"
+              >
+                <img
+                  src={require("../../../assets/images/submitbtn.png")}
+                  alt="Submit"
+                  className="submit-button-img"
+                />
+              </button>
+            </form>
+          </div>
+
+          <div className="welcome-card desktop-visible">
             <h2 className="welcome-text">Welcome to</h2>
             <h1 className="app-name">DIGITAL ONBOARDING</h1>
             <h1 className="app-name">
@@ -324,81 +430,11 @@ const VerificationPage = () => {
               className="welcome-image"
             />
           </div>
-
-          <form className="verification-form" onSubmit={handleVerify}>
-            <div className="verification-wrapper">
-              <p className="verification-subheader">
-                Fast, Simple, and Secure Onboarding
-              </p>
-              <h2 className="verification-header">Verify Your Account</h2>
-              <p className="verification-subheader">
-                Please enter your email and phone number to verify.
-              </p>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                className="form-control"
-                value={userInput.email}
-                onChange={(e) =>
-                  setUserInput({ ...userInput, email: e.target.value })
-                }
-                required
-                placeholder="Enter your email"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="phoneNumber">Phone Number</label>
-              <input
-                type="tel"
-                id="phoneNumber"
-                className="form-control"
-                value={userInput.phoneNumber}
-                onChange={(e) =>
-                  setUserInput({ ...userInput, phoneNumber: e.target.value })
-                }
-                required
-                placeholder="Enter your phone number"
-              />
-            </div>
-
-            {errorMessage && <p className="error-message">{errorMessage}</p>}
-            {successMessage && (
-              <p className="success-message">{successMessage}</p>
-            )}
-
-            <button
-              type="submit"
-              className="submit-button"
-              aria-label="Submit form to verify account"
-            >
-              <img
-                src={require("../../../assets/images/submitbtn.png")}
-                alt="Submit"
-                className="submit-button-img"
-              />
-            </button>
-          </form>
         </div>
-
-        <div className="welcome-card desktop-visible">
-          <h2 className="welcome-text">Welcome to</h2>
-          <h1 className="app-name">DIGITAL ONBOARDING</h1>
-          <h1 className="app-name">{companyDetails?.companyName || ""}</h1>{" "}
-          <img
-            src={require("../../../assets/images/onboardimg.png")}
-            alt="Welcome Image"
-            className="welcome-image"
-          />
-        </div>
+        <Toaster position="top-center" />
       </div>
-      <Toaster position="top-center" />
-    </div>
-  );
+    );
+  }
 };
 
 // Connect component to Redux state

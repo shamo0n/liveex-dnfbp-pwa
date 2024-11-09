@@ -47,7 +47,7 @@ function App() {
             <>
               <AppNavbar onLogout={handleLogout} />
               <Route path="/users" element={<Users />} />
-              <Route path="*" element={<ReadURLComponent />} />
+              <Route path="/" element={<ReadURLComponent />} />
             </>
           ) : (
             <>
@@ -58,7 +58,7 @@ function App() {
                 element={<PersonalInformation />}
               />
               <Route path="/error" element={<ErrorPage />} />
-              <Route path="*" element={<Navigate to="/verificationpage" />} />
+              <Route path="/:ID" element={<Navigate to="/verificationpage" />} />
             </>
           )}
         </Routes>

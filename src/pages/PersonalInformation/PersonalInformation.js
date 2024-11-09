@@ -331,11 +331,6 @@ const PersonalInformation = (userDetail) => {
   if (shouldRedirect) {
     return <Navigate to="/error" />; // Redirect to error page if ID is not available
   }
-  // const details = JSON.parse(sessionStorage.getItem("companyDetails"));
-  // const coreSYSID = JSON.parse(sessionStorage.getItem("csCoreSysID"));
-  // console.log("Stored  coreSYSID:", csCoreSysID);
-
-  // console.log("Stored Company Details:", companyDetails);
 
   const fetchData = async () => {
     try {
@@ -441,7 +436,7 @@ const PersonalInformation = (userDetail) => {
 
           // Handle the image upload based on the idType
           if (Number(formData.idType) === 5) {
-            // Ensure idType is compared as a number
+            // Ensure idType is compared as a numbere
             // console.log("Skipping OCR for idType 5");
             await handleUploadPassport(base64Data);
           } else {
@@ -534,7 +529,15 @@ const PersonalInformation = (userDetail) => {
           },
         });
 
-        console.log("Poll result status:", pollResult.data.status);
+        console.log("Poll result status:", pollResult.data?.status);
+        console.log(
+          "Poll result analyzeResult:",
+          pollResult.data?.analyzeResult
+        );
+        console.log(
+          "Poll result documents:",
+          pollResult.data?.analyzeResult?.documents
+        );
 
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
@@ -543,6 +546,7 @@ const PersonalInformation = (userDetail) => {
           // Safely access analyzeResult and fields with defaults to avoid undefined
           const fields =
             pollResult.data?.analyzeResult?.documents?.[0]?.fields || {};
+          console.log("fields", fields);
 
           setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {

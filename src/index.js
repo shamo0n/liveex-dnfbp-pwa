@@ -12,10 +12,7 @@ import { AuthProvider } from "./Contexts/AuthContext";
 const root = ReactDOM.createRoot(document.getElementById("root"));
 let inactivityTimeout;
 
-// Function to clear local storage
-const clearsessionStorage = () => {
-  sessionStorage.clear();
-};
+
 
 // Add event listener for visibility change
 document.addEventListener("visibilitychange", () => {
@@ -23,13 +20,11 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     clearTimeout(inactivityTimeout);
   } else {
-    // Set a timer to clear local storage after a certain period of inactivity
-    // inactivityTimeout = setTimeout(clearsessionStorage, 60000); // 60000 milliseconds = 1 minute
+    
   }
 });
 
 // Clear local storage when the browser is closed
-// window.addEventListener("beforeunload", clearsessionStorage);
 
 root.render(
   <React.StrictMode>

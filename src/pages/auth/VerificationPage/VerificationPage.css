@@ -95,7 +95,8 @@
 /* Welcome Card */
 .welcome-card.desktop-visible {
   background-color: transparent;
-  width: 45%;
+  width: 550px;
+  /* height: 550px; */
   /* max-width: 380px; */
   text-align: center;
   padding: 20px;
