@@ -58,7 +58,15 @@ function App() {
                 element={<PersonalInformation />}
               />
               <Route path="/error" element={<ErrorPage />} />
-              <Route path="/:ID" element={<Navigate to="/verificationpage" />} />
+              <Route
+                path="/:ID"
+                element={<Navigate to="/verificationpage" />}
+              />
+              {/* ///this is only for local publish */}
+              {/* <Route
+                path="/*"
+                element={<Navigate to="/verificationpage" replace />}
+              /> */}
             </>
           )}
         </Routes>

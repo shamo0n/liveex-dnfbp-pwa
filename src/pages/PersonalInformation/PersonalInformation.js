@@ -28,7 +28,7 @@ import {
   SAVE_SHAREHOLDERAPI,
 } from "../../stores/apicalls";
 import { connect } from "react-redux";
-import { dateFormat } from "../../utils/util";
+import { dateFor, dateFormat } from "../../utils/util";
 import axios from "axios";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
@@ -48,6 +48,7 @@ const PersonalInformation = (userDetail) => {
   const [selectedIDBackImageBase64, setSelectedIDBackImageBase64] =
     useState("");
   const [selectedIDFrontImage, setSelectedIDFrontImage] = useState(null);
+  const [selectedPDFFile, setSelectedPDFFile] = useState(null);
 
   const [selectedIDFrontCroppedImage, setSelectedIDFrontCroppedImage] =
     useState(null);
@@ -411,9 +412,8 @@ const PersonalInformation = (userDetail) => {
   const subscriptionKey = "03bed06868f944b6a556c6a249a87706";
 
   const handleUploadFileChange = async (event) => {
-    setLoading(true); // Start loading state
+    setLoading(true);
     const file = event.target.files[0];
-    // console.log("@handleuploadformData.idType", formData.idType);
 
     if (file) {
       const reader = new FileReader();
@@ -421,43 +421,115 @@ const PersonalInformation = (userDetail) => {
       reader.onloadend = async () => {
         try {
           const dataUrl = reader.result;
-          const { base64Data } = extractImageMIMETypeAndBase64(dataUrl); // Extract base64 data
+          const { base64Data } = extractImageMIMETypeAndBase64(dataUrl);
 
-          // Update the state with the image data
-          setSelectedIDFrontImageBase64(dataUrl); // Store base64 data
-          setSelectedIDFrontImage(dataUrl); // Store DataURL for preview
-          setSelectedIDFrontImageURL(file); // Store file reference
-          setCurrentImageType("front"); // Set the image type (front)
-          handleFileChange(event, "front"); // Trigger file change handler
+          setSelectedIDFrontImageBase64(dataUrl);
+          setSelectedIDFrontImage(dataUrl);
+          setSelectedIDFrontImageURL(file);
+          setCurrentImageType("front");
+          handleFileChange(event, "front");
 
-          // Debugging: Check the type and value of formData.idType
-          // console.log("formData.idType (type):", typeof formData.idType);
-          // console.log("formData.idType (value):", formData.idType);
-
-          // Handle the image upload based on the idType
           if (Number(formData.idType) === 5) {
-            // Ensure idType is compared as a numbere
-            // console.log("Skipping OCR for idType 5");
             await handleUploadPassport(base64Data);
           } else {
-            // console.log("Proceeding with OCR for other idTypes");
-            await handleUpload(base64Data); // Upload image data to server or perform any required operation
+            await handleUpload(base64Data);
           }
         } catch (error) {
           console.error("Error during file processing:", error);
           toast.error("There was an error uploading the image.");
         } finally {
-          setLoading(false); // Stop loading state, regardless of success or error
+          setLoading(false);
         }
       };
 
-      reader.readAsDataURL(file); // Start reading the file as a DataURL
+      reader.readAsDataURL(file);
     } else {
-      setLoading(false); // Stop loading state if no file is selected
+      setLoading(false);
       console.error("No file selected");
       toast.error("No file selected.");
     }
   };
+  /////SHJ FORMAT OCR
+  const handleUploadPDFIMGFileChange = async (event) => {
+    setLoading(true);
+    const file = event.target.files[0];
+
+    if (file) {
+      const reader = new FileReader();
+
+      reader.onloadend = async () => {
+        try {
+          const dataUrl = reader.result;
+          const { base64Data } = extractImageMIMETypeAndBase64(dataUrl);
+
+          setSelectedIDFrontImageBase64(dataUrl);
+          setSelectedIDFrontImage(dataUrl);
+          setSelectedIDFrontImageURL(file);
+          setCurrentImageType("front");
+          handleFileChange(event, "front");
+
+          if (Number(formData.idType) === 5) {
+            await handleUploadPassport(base64Data);
+          } else {
+            await handleUploadPdf(base64Data);
+          }
+        } catch (error) {
+          setLoading(false);
+          console.error("Error during file processing:", error);
+          toast.error("There was an error uploading the image.");
+        } finally {
+          // setLoading(false);
+        }
+      };
+
+      reader.readAsDataURL(file);
+    } else {
+      setLoading(false);
+      console.error("No file selected");
+      toast.error("No file selected.");
+    }
+  };
+  //////
+  const handleUploadPDFFileChange = async (event) => {
+    setLoading(true);
+    const file = event.target.files[0];
+
+    if (file) {
+      const reader = new FileReader();
+
+      reader.onloadend = async () => {
+        try {
+          const dataUrl = reader.result;
+          const { base64Data } = extractImageMIMETypeAndBase64(dataUrl);
+          setSelectedPDFFile(dataUrl);
+          // setSelectedIDFrontImageBase64(dataUrl);
+          // setSelectedIDFrontImage(dataUrl);
+          // setSelectedIDFrontImageURL(file);
+          setCurrentImageType("front");
+          handleFileChange(event, "front");
+
+          if (Number(formData.idType) === 5) {
+            await handleUploadPassport(base64Data);
+          } else {
+            await handleUpload(base64Data);
+          }
+        } catch (error) {
+          setLoading(false);
+          console.error("Error during file processing:", error);
+          toast.error("There was an error uploading the image.");
+        } finally {
+          // setLoading(false);
+        }
+      };
+
+      reader.readAsDataURL(file);
+    } else {
+      setLoading(false);
+      console.error("No file selected");
+      toast.error("No file selected.");
+    }
+  };
+  ////
 
   const handleUploadPassport = (base64String) => {
     setSelectedIDFrontImageBase64(base64String);
@@ -517,9 +589,11 @@ const PersonalInformation = (userDetail) => {
 
   // Polling function to get the final result from the operation-location
   const pollForResult = async (operationLocation) => {
+    setLoading(true);
     const pollInterval = 3000; // Poll every 3 seconds
 
     const poll = async () => {
+      setLoading(true);
       try {
         const pollResult = await axios({
           method: "GET",
@@ -566,6 +640,1398 @@ const PersonalInformation = (userDetail) => {
     poll();
   };
 
+  ////////Legal pdf/img
+  /////SHJ FORMAT OCR READER
+  // Function to handle the file upload and API request (Azure OCR API)
+  const handleUploadPdf = async (base64String) => {
+    setLoading(true);
+    setSelectedIDFrontImageBase64(base64String);
+    if (!base64String) {
+      return;
+    }
+
+    try {
+      // Making the API request to analyze the ID document using the base64 string
+      const result = await axios({
+        method: "POST",
+        url: `${endpoint}`, // Azure OCR endpoint with version
+        headers: {
+          "Ocp-Apim-Subscription-Key": subscriptionKey,
+          "Content-Type": "application/json", // JSON payload for base64
+        },
+        data: JSON.stringify({
+          base64Source: base64String, // Sending the base64 string as 'base64Source'
+        }),
+      });
+      if (result.status === 202) {
+        setLoading(true);
+        const operationLocation = result.headers["operation-location"];
+        console.log("@formData.uaeState", formData.uaeState);
+
+        switch (formData.uaeState) {
+          case "AB":
+            await pollPDFABUDForResult(operationLocation);
+            break;
+          case "DU":
+            await pollPDFDXBForResult(operationLocation);
+            break;
+          case "SH":
+            await pollPDFForResult(operationLocation);
+            break;
+          case "AJ":
+            await pollPDFAJMANForResult(operationLocation);
+            break;
+          case "FU":
+            await pollPDFFUJForResult(operationLocation);
+            break;
+          case "RA":
+            await pollPDFRAKForResult(operationLocation);
+            break;
+          case "UM":
+            await pollPDFUAQForResult(operationLocation);
+            break;
+          default:
+            console.error("Invalid UAE state selected:", formData.uaeState);
+        }
+      } else {
+        console.error("Unexpected status code:", result.status);
+      }
+    } catch (error) {
+      // Handle specific errors
+      if (error.response) {
+        console.error("API response error:", error.response.data);
+      } else if (error.request) {
+        console.error("No response received:", error.request);
+      } else {
+        console.error("Error during request setup:", error.message);
+      }
+    }
+  };
+  const pollPDFForResult = async (operationLocation) => {
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+
+  // Helper function to organize data
+  const organizeData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      activities: "",
+      contactInfo: {},
+    };
+
+    lines.forEach((line, index) => {
+      const content = line.content;
+      console.log("Processing line:", content); // Log each line being processed
+
+      if (content.includes("License Details")) {
+        organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
+        organizedData.licenseDetails.issueDate = formatDate(
+          lines[index + 5]?.content
+        );
+        organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
+        organizedData.licenseDetails.expiryDate = formatDate(
+          lines[index + 11]?.content
+        );
+        organizedData.licenseDetails.tradeName = lines[index + 22]?.content;
+
+        console.log(
+          "License Details :",
+          (organizedData.licenseDetails.licenseNumber =
+            lines[index + 2]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details issueDate:",
+          (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details registrationNo:",
+          (organizedData.licenseDetails.registrationNo =
+            lines[index + 8]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details expiryDate shj:",
+          (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details tradeName:",
+          (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
+        ); // Log license details section
+      }
+      if (content === "Trade Name") {
+        organizedData.tradeInfo.tradeName = lines[index + 1]?.content;
+        console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
+      }
+      if (content === "Legal status") {
+        organizedData.legalStatus = lines[index + 1]?.content;
+        console.log("Legal Status:", organizedData.legalStatus); // Log legal status section
+      }
+      if (content === "Investor No.") {
+        let i = index;
+        while (lines[i]?.content !== "أنشطة الرخصة") {
+          const investor = {
+            investorNo: lines[i]?.content,
+            name: lines[i + 1]?.content,
+            nationality: lines[i + 2]?.content,
+            idOrPassport: lines[i + 3]?.content,
+            role: lines[i + 4]?.content,
+            shares: lines[i + 5]?.content,
+          };
+          organizedData.investors.push(investor);
+          console.log("Added Investor:", investor); // Log each investor added
+          i += 6;
+        }
+      }
+      if (content.includes("أنشطة الرخصة")) {
+        organizedData.activities = lines[index + 1]?.content;
+        console.log("Activities:", organizedData.activities); // Log activities section
+      }
+      if (content.includes("العنوان")) {
+        organizedData.contactInfo.address = lines[index + 1]?.content;
+        console.log("Address:", organizedData.contactInfo.address); // Log address
+      }
+      if (content.includes("رقم الهاتف المتحرك")) {
+        organizedData.contactInfo.phone = lines[index + 1]?.content;
+        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+      }
+      if (content.includes("صندوق البريد")) {
+        organizedData.contactInfo.poBox = lines[index + 1]?.content;
+        console.log("PO Box:", organizedData.contactInfo.poBox); // Log PO Box
+      }
+      if (content.includes("البريد الالكتروني")) {
+        organizedData.contactInfo.email = lines[index + 1]?.content;
+        console.log("Email:", organizedData.contactInfo.email); // Log email address
+      }
+    });
+    setResponse(organizedData);
+    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    return organizedData;
+  };
+  ////////
+
+  /////DUBAI FORMAT OCR READER
+
+  const pollPDFDXBForResult = async (operationLocation) => {
+    setLoading(true);
+
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeDXBData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+
+  // Helper function to organize data
+  const organizeDXBData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      activities: "",
+      contactInfo: {},
+    };
+
+    lines.forEach((line, index) => {
+      const content = line.content;
+      console.log("Processing line:", content); // Log each line being processed
+
+      if (content.includes("License Details")) {
+        organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
+        organizedData.licenseDetails.issueDate = lines[index + 13]?.content;
+        organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
+        organizedData.licenseDetails.expiryDate = lines[index + 16]?.content;
+        organizedData.licenseDetails.tradeName = lines[index + 6]?.content;
+
+        console.log(
+          "License Details :",
+          (organizedData.licenseDetails.licenseNumber =
+            lines[index + 2]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details issueDate:",
+          (organizedData.licenseDetails.issueDate = lines[index + 13]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details registrationNo:",
+          (organizedData.licenseDetails.registrationNo =
+            lines[index + 8]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details expiryDate:",
+          (organizedData.licenseDetails.expiryDate = lines[index + 16]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details tradeName:",
+          (organizedData.licenseDetails.tradeName = lines[index + 6]?.content)
+        ); // Log license details section
+      }
+      if (content === "Trade Name") {
+        organizedData.tradeInfo.tradeName = lines[index + 6]?.content;
+        console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
+      }
+      if (content === "Legal status") {
+        organizedData.legalStatus = lines[index + 1]?.content;
+        console.log("Legal Status:", organizedData.legalStatus); // Log legal status section
+      }
+      if (content === "Investor No.") {
+        let i = index;
+        while (lines[i]?.content !== "أنشطة الرخصة") {
+          const investor = {
+            investorNo: lines[i]?.content,
+            name: lines[i + 1]?.content,
+            nationality: lines[i + 2]?.content,
+            idOrPassport: lines[i + 3]?.content,
+            role: lines[i + 4]?.content,
+            shares: lines[i + 5]?.content,
+          };
+          organizedData.investors.push(investor);
+          console.log("Added Investor:", investor); // Log each investor added
+          i += 6;
+        }
+      }
+      if (content.includes("أنشطة الرخصة")) {
+        organizedData.activities = lines[index + 1]?.content;
+        console.log("Activities:", organizedData.activities); // Log activities section
+      }
+      if (content.includes("العنوان")) {
+        organizedData.contactInfo.address = lines[index + 1]?.content;
+        console.log("Address:", organizedData.contactInfo.address); // Log address
+      }
+      if (content.includes("رقم الهاتف المتحرك")) {
+        organizedData.contactInfo.phone = lines[index + 1]?.content;
+        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+      }
+      if (content.includes("صندوق البريد")) {
+        organizedData.contactInfo.poBox = lines[index + 1]?.content;
+        console.log("PO Box:", organizedData.contactInfo.poBox); // Log PO Box
+      }
+      if (content.includes("البريد الالكتروني")) {
+        organizedData.contactInfo.email = lines[index + 1]?.content;
+        console.log("Email:", organizedData.contactInfo.email); // Log email address
+      }
+    });
+    setResponse(organizedData);
+    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    return organizedData;
+  };
+  //////
+
+  /////RAK FORMAT OCR READER
+
+  const pollPDFRAKForResult = async (operationLocation) => {
+    setLoading(true);
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeRAKData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+
+  // Helper function to organize data
+  const organizeRAKData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      activities: "",
+      contactInfo: {},
+    };
+
+    lines.forEach((line, index) => {
+      const content = line.content;
+      console.log("Processing line:", content); // Log each line being processed
+
+      if (content.includes("License")) {
+        organizedData.licenseDetails.licenseNumber = lines[index - 1]?.content;
+        organizedData.licenseDetails.issueDate = lines[index + 19]?.content;
+        organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
+        organizedData.licenseDetails.expiryDate = lines[index + 25]?.content;
+        organizedData.licenseDetails.tradeName = lines[index + 3]?.content;
+
+        console.log(
+          "License Details :",
+          (organizedData.licenseDetails.licenseNumber =
+            lines[index - 1]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details issueDate:",
+          (organizedData.licenseDetails.issueDate = lines[index + 19]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details registrationNo:",
+          (organizedData.licenseDetails.registrationNo =
+            lines[index + 8]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details expiryDate:",
+          (organizedData.licenseDetails.expiryDate = lines[index + 25]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details tradeName:",
+          (organizedData.licenseDetails.tradeName = lines[index + 3]?.content)
+        ); // Log license details section
+      }
+      if (content === "Trade Name") {
+        organizedData.tradeInfo.tradeName = lines[index + 3]?.content;
+        console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
+      }
+      if (content === "Legal status") {
+        organizedData.legalStatus = lines[index + 1]?.content;
+        console.log("Legal Status:", organizedData.legalStatus); // Log legal status section
+      }
+      if (content === "Investor No.") {
+        let i = index;
+        while (lines[i]?.content !== "أنشطة الرخصة") {
+          const investor = {
+            investorNo: lines[i]?.content,
+            name: lines[i + 1]?.content,
+            nationality: lines[i + 2]?.content,
+            idOrPassport: lines[i + 3]?.content,
+            role: lines[i + 4]?.content,
+            shares: lines[i + 5]?.content,
+          };
+          organizedData.investors.push(investor);
+          console.log("Added Investor:", investor); // Log each investor added
+          i += 6;
+        }
+      }
+      if (content.includes("أنشطة الرخصة")) {
+        organizedData.activities = lines[index + 1]?.content;
+        console.log("Activities:", organizedData.activities); // Log activities section
+      }
+      if (content.includes("العنوان")) {
+        organizedData.contactInfo.address = lines[index + 1]?.content;
+        console.log("Address:", organizedData.contactInfo.address); // Log address
+      }
+      if (content.includes("رقم الهاتف المتحرك")) {
+        organizedData.contactInfo.phone = lines[index + 1]?.content;
+        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+      }
+      if (content.includes("صندوق البريد")) {
+        organizedData.contactInfo.poBox = lines[index + 1]?.content;
+        console.log("PO Box:", organizedData.contactInfo.poBox); // Log PO Box
+      }
+      if (content.includes("البريد الالكتروني")) {
+        organizedData.contactInfo.email = lines[index + 1]?.content;
+        console.log("Email:", organizedData.contactInfo.email); // Log email address
+      }
+    });
+    setResponse(organizedData);
+    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    return organizedData;
+  };
+  //////
+
+  /////Abu DhabiFORMAT OCR READER
+  const convertToISODate = (dateString) => {
+    const [day, month, year] = dateString.split("/").map(Number);
+    const date = new Date(year, month - 1, day);
+    return isNaN(date.getTime()) ? null : date.toISOString().split("T")[0];
+  };
+  const pollPDFABUDForResult = async (operationLocation) => {
+    setLoading(true);
+
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeABUDData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+
+  // Helper function to organize data
+  const organizeABUDData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      owners: [],
+      activities: [],
+      contactInfo: {},
+    };
+
+    lines.forEach((line, index) => {
+      const content = line.content;
+
+      // License Details
+      if (content === "License No") {
+        organizedData.licenseDetails.licenseNumber = lines[index + 1]?.content;
+      }
+      if (content === "Issue Date") {
+        const rawDate = lines[index + 1]?.content?.trim();
+        console.log("@ISSUEDATE Raw Value:", rawDate);
+
+        const formattedDate = convertToISODate(rawDate);
+        if (rawDate) {
+          organizedData.licenseDetails.issueDate = rawDate;
+        } else {
+          console.error("Invalid Issue Date Format:", rawDate);
+        }
+      }
+
+      if (content === "Expiry Date") {
+        const rawDate = lines[index + 1]?.content?.trim();
+        console.log("@EXPIRYDATE Raw Value:", rawDate);
+
+        const formattedDate = convertToISODate(rawDate);
+        if (rawDate) {
+          organizedData.licenseDetails.expiryDate = rawDate;
+        } else {
+          console.error("Invalid Expiry Date Format:", rawDate);
+        }
+      }
+
+      // Legal Form
+      if (content === "Legal Form") {
+        organizedData.legalStatus = lines[index + 1]?.content;
+      }
+
+      // Trade Name
+      if (content === "Trade Name") {
+        organizedData.tradeInfo.tradeName = lines[index + 1]?.content;
+      }
+
+      // Owners / Partners
+      if (content === "Owners / Partners" || content === "الملاك / الشركاء") {
+        let i = index + 2; // Skipping "No" and "Role"
+        while (
+          lines[i] &&
+          !lines[i].content.includes("Commercial Activities")
+        ) {
+          const owner = {
+            no: lines[i]?.content,
+            name: lines[i + 1]?.content,
+            nationality: lines[i + 2]?.content,
+            idOrPassport: lines[i + 3]?.content,
+            role: lines[i + 4]?.content,
+          };
+          organizedData.owners.push(owner);
+          i += 5; // Move to the next owner
+        }
+      }
+
+      // Activities
+      if (
+        content.includes("Commercial Activities") ||
+        content.includes("الأنشطة التجارية")
+      ) {
+        let i = index + 1;
+        while (lines[i] && lines[i].content.startsWith("-")) {
+          organizedData.activities.push(lines[i].content);
+          i++;
+        }
+      }
+
+      // Contact Information
+      if (content === "Address" || content === "العنوان") {
+        organizedData.contactInfo.address = lines[index + 1]?.content;
+      }
+      if (content === "Official Mobile" || content === "رقم التواصل الرسمي") {
+        organizedData.contactInfo.phone = lines[index + 1]?.content;
+      }
+      if (
+        content === "Official Emall" ||
+        content === "البريد الإلكتروني الرسمي"
+      ) {
+        organizedData.contactInfo.email = lines[index + 1]?.content;
+      }
+    });
+    setResponse(organizedData);
+    console.log("Final Organized Data:", organizedData);
+    return organizedData;
+  };
+
+  // const organizeABUDData = (lines) => {
+  //   const organizedData = {
+  //     licenseDetails: {},
+  //     tradeInfo: {},
+  //     legalStatus: {},
+  //     investors: [],
+  //     activities: "",
+  //     contactInfo: {},
+  //   };
+
+  //   lines.forEach((line, index) => {
+  //     const content = line.content;
+  //     console.log("Processing line:", content); // Log each line being processed
+
+  //     if (content.includes("License")) {
+  //       organizedData.licenseDetails.licenseNumber = lines[index + 10]?.content;
+  //       organizedData.licenseDetails.issueDate = lines[index + 26]?.content;
+  //       organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
+  //       organizedData.licenseDetails.expiryDate = lines[index + 32]?.content;
+  //       organizedData.licenseDetails.tradeName = lines[index + 22]?.content;
+
+  //       console.log(
+  //         "License Details licenseNumber:",
+  //         (organizedData.licenseDetails.licenseNumber =
+  //           lines[index + 10]?.content)
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details issueDate:",
+  //         (organizedData.licenseDetails.issueDate = lines[index + 26]?.content)
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details registrationNo:",
+  //         (organizedData.licenseDetails.registrationNo =
+  //           lines[index + 8]?.content)
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details expiryDate:",
+  //         (organizedData.licenseDetails.expiryDate = lines[index + 32]?.content)
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details tradeName:",
+  //         (organizedData.licenseDetails.tradeName = lines[index + 22]?.content)
+  //       ); // Log license details section
+  //     }
+  //     if (content === "Trade Name") {
+  //       organizedData.tradeInfo.tradeName = lines[index + 22]?.content;
+  //       console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
+  //     }
+  //     if (content === "Legal status") {
+  //       organizedData.legalStatus = lines[index + 1]?.content;
+  //       console.log("Legal Status:", organizedData.legalStatus); // Log legal status section
+  //     }
+  //     if (content === "Investor No.") {
+  //       let i = index;
+  //       while (lines[i]?.content !== "أنشطة الرخصة") {
+  //         const investor = {
+  //           investorNo: lines[i]?.content,
+  //           name: lines[i + 1]?.content,
+  //           nationality: lines[i + 2]?.content,
+  //           idOrPassport: lines[i + 3]?.content,
+  //           role: lines[i + 4]?.content,
+  //           shares: lines[i + 5]?.content,
+  //         };
+  //         organizedData.investors.push(investor);
+  //         console.log("Added Investor:", investor); // Log each investor added
+  //         i += 6;
+  //       }
+  //     }
+  //     if (content.includes("أنشطة الرخصة")) {
+  //       organizedData.activities = lines[index + 1]?.content;
+  //       console.log("Activities:", organizedData.activities); // Log activities section
+  //     }
+  //     if (content.includes("العنوان")) {
+  //       organizedData.contactInfo.address = lines[index + 1]?.content;
+  //       console.log("Address:", organizedData.contactInfo.address); // Log address
+  //     }
+  //     if (content.includes("رقم الهاتف المتحرك")) {
+  //       organizedData.contactInfo.phone = lines[index + 1]?.content;
+  //       console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+  //     }
+  //     if (content.includes("صندوق البريد")) {
+  //       organizedData.contactInfo.poBox = lines[index + 1]?.content;
+  //       console.log("PO Box:", organizedData.contactInfo.poBox); // Log PO Box
+  //     }
+  //     if (content.includes("البريد الالكتروني")) {
+  //       organizedData.contactInfo.email = lines[index + 1]?.content;
+  //       console.log("Email:", organizedData.contactInfo.email); // Log email address
+  //     }
+  //   });
+  //   setResponse(organizedData);
+  //   console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+  //   return organizedData;
+  // };
+  //////
+  /////FUJRIRAH FORMAT OCR READER
+
+  const pollPDFFUJForResult = async (operationLocation) => {
+    setLoading(true);
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+
+          const content = analyzeResult?.content;
+          console.log("Extracted content:", content);
+
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeFUJData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+
+  const organizeFUJData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      activities: "",
+      contactInfo: {},
+    };
+
+    lines.forEach((line, index) => {
+      const content = line.content;
+      console.log("Processing line:", content); // Log each line being processed
+
+      // License Details extraction
+      if (content.includes("License")) {
+        organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
+        organizedData.licenseDetails.issueDate = lines[index + 27]?.content;
+        organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
+        organizedData.licenseDetails.expiryDate = lines[index + 24]?.content;
+        // organizedData.licenseDetails.tradeName = lines[index + 14]?.content;
+
+        console.log("License Details:", organizedData.licenseDetails);
+      }
+
+      // Extract Trade Name and clean "BL. Name" if necessary
+      if (content.startsWith("BL. Name") || content === "Trade Name") {
+        console.log("Original content:", content);
+
+        let rawTradeName;
+
+        if (content.startsWith("BL. Name")) {
+          // Clean "BL. Name" and extract the value inside parentheses if it exists
+          const match = content.match(/\((.*?)\)/); // Match text inside parentheses
+          if (match && match[1]) {
+            rawTradeName = match[1].trim(); // Extracted trade name
+          } else {
+            // Remove "BL. Name" and trim extra spaces or parentheses
+            rawTradeName = content
+              .replace(/^BL. Name\s*\(?/, "")
+              .replace(/\)?$/, "")
+              .trim();
+          }
+        } else if (content === "Trade Name") {
+          // Handle "Trade Name" using the next line content
+          rawTradeName = lines[index + 7]?.content?.trim() || "";
+        }
+
+        // Store the final processed trade name
+        organizedData.tradeInfo.tradeName = rawTradeName;
+        organizedData.licenseDetails.tradeName =
+          organizedData.tradeInfo.tradeName;
+        console.log("Processed Trade Name:", organizedData.tradeInfo.tradeName);
+      }
+
+      // Legal Status extraction
+      if (content === "Legal status") {
+        organizedData.legalStatus = lines[index + 1]?.content;
+        console.log("Legal Status:", organizedData.legalStatus); // Log legal status section
+      }
+
+      // Investors extraction
+      if (content === "Investor No.") {
+        let i = index;
+        while (lines[i]?.content !== "أنشطة الرخصة") {
+          const investor = {
+            investorNo: lines[i]?.content,
+            name: lines[i + 1]?.content,
+            nationality: lines[i + 2]?.content,
+            idOrPassport: lines[i + 3]?.content,
+            role: lines[i + 4]?.content,
+            shares: lines[i + 5]?.content,
+          };
+          organizedData.investors.push(investor);
+          console.log("Added Investor:", investor); // Log each investor added
+          i += 6;
+        }
+      }
+
+      // Activities extraction
+      if (content.includes("أنشطة الرخصة")) {
+        organizedData.activities = lines[index + 1]?.content;
+        console.log("Activities:", organizedData.activities); // Log activities section
+      }
+
+      // Contact Info extraction (address, phone, PO Box, email)
+      if (content.includes("العنوان")) {
+        organizedData.contactInfo.address = lines[index + 1]?.content;
+        console.log("Address:", organizedData.contactInfo.address); // Log address
+      }
+      if (content.includes("رقم الهاتف المتحرك")) {
+        organizedData.contactInfo.phone = lines[index + 1]?.content;
+        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+      }
+      if (content.includes("صندوق البريد")) {
+        organizedData.contactInfo.poBox = lines[index + 1]?.content;
+        console.log("PO Box:", organizedData.contactInfo.poBox); // Log PO Box
+      }
+      if (content.includes("البريد الالكتروني")) {
+        organizedData.contactInfo.email = lines[index + 1]?.content;
+        console.log("Email:", organizedData.contactInfo.email); // Log email address
+      }
+    });
+
+    setResponse(organizedData);
+    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    return organizedData;
+  };
+
+  ////
+  ///UAQ FORMAT OCR READER
+
+  const pollPDFUAQForResult = async (operationLocation) => {
+    setLoading(true);
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeUAQData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+
+  // Helper function to organize data
+  const organizeUAQData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      contactInfo: {},
+      activities: "",
+    };
+
+    for (let i = 0; i < lines.length - 1; i++) {
+      const value = lines[i]?.content?.trim();
+      const key = lines[i + 1]?.content?.trim();
+
+      switch (key) {
+        case "License Number":
+        case "رقم الرخصة":
+          organizedData.licenseDetails.licenseNumber = value;
+          break;
+        case "Trade Name":
+        case "الإسم التجاري":
+          organizedData.tradeInfo.tradeName = value;
+          break;
+        case "Legal Form":
+        case "الشكل القانوني":
+          organizedData.legalStatus.name = value;
+          break;
+        case "Issue Date":
+        case "تاريخ الإصدار":
+          organizedData.licenseDetails.issueDate = value;
+          break;
+        case "Expiry Date":
+        case "تاريخ الإنتهاء":
+          organizedData.licenseDetails.expiryDate = value;
+          break;
+        case "Registration No":
+        case "رقم السجل التجاري":
+          organizedData.licenseDetails.registrationNo = value;
+          break;
+        case "Region":
+        case "المنطقة":
+          organizedData.contactInfo.region = value;
+          break;
+        case "Street":
+        case "الشارع":
+          organizedData.contactInfo.street = value;
+          break;
+        case "Mobile":
+        case "الهاتف المحمول":
+          organizedData.contactInfo.mobile = value;
+          break;
+        case "Email":
+        case "البريد الالكتروني":
+          organizedData.contactInfo.email = value;
+          break;
+        case "P.O.Box":
+        case "صندوق البريد":
+          organizedData.contactInfo.poBox = value;
+          break;
+        case "Name":
+        case "الإسم":
+          const investor = {
+            name: value,
+            nationality: lines[i + 2]?.content?.trim(),
+            role: lines[i + 4]?.content?.trim(),
+            share: lines[i + 6]?.content?.trim(),
+          };
+          organizedData.investors.push(investor);
+          i += 6; // Skip to the next investor
+          break;
+      }
+    }
+    setResponse(organizedData);
+    console.log("Organized Data:", organizedData);
+    return organizedData;
+  };
+
+  const pollPDFAJMANForResult = async (operationLocation) => {
+    setLoading(true);
+
+    const pollInterval = 3000; // Poll every 3 seconds
+
+    const poll = async () => {
+      setLoading(true);
+
+      try {
+        const pollResult = await axios({
+          method: "GET",
+          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          headers: {
+            "Ocp-Apim-Subscription-Key": subscriptionKey,
+          },
+        });
+
+        const { status, analyzeResult } = pollResult.data;
+        console.log("Poll result status:", status);
+        console.log("analyzeResult", analyzeResult);
+
+        // Log pages content if available
+        if (analyzeResult?.pages) {
+          analyzeResult.pages.forEach((page, index) => {
+            console.log(`Page ${index + 1} lines:`, page.lines);
+          });
+        }
+
+        // Check if the result is complete
+        if (status === "succeeded") {
+          setLoading(false);
+          const lines = analyzeResult?.pages?.[0]?.lines || [];
+          console.log("Extracted lines:", lines);
+
+          // Organize and set the response in a structured format
+          const organizedData = organizeAJMANData(lines); // Assuming organizeData function
+          console.log("Organized Data:", organizedData); // Log final organized data
+          // setResponse(organizedData); // Store the final organized result
+        } else if (status === "failed") {
+          setLoading(false);
+          console.error("OCR processing failed.");
+        } else {
+          // Still processing, keep polling
+          setTimeout(poll, pollInterval);
+        }
+      } catch (error) {
+        setLoading(false); // Stop loading in case of error
+        console.error("Error during polling:", error);
+      }
+    };
+
+    // Start polling immediately
+    poll();
+  };
+  const organizeAJMANData = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      activities: "",
+      contactInfo: {},
+    };
+
+    // Helper Functions
+    const extractDate = (content) => {
+      const dateRegex = /\b\d{2}-\d{2}-\d{4}\b/;
+      const match = content.match(dateRegex);
+      return match ? match[0] : "";
+    };
+
+    const convertToISOFormat = (dateString) => {
+      if (!dateString) return "";
+      const [day, month, year] = dateString.split("-");
+      return `${year}-${month}-${day}`;
+    };
+
+    lines.forEach((line, index) => {
+      const content = line.content;
+
+      // License Details - Check for 'رقم الرخصة' or 'License No.'
+      if (content.includes("رقم الرخصة") || content.includes("License No.")) {
+        const licenseNumber = lines[index + 1]?.content;
+        if (licenseNumber && /^\d+$/.test(licenseNumber)) {
+          organizedData.licenseDetails.licenseNumber = licenseNumber;
+        }
+
+        // Extract issue date and expiry date
+        const issueDateLine = lines.find((line) =>
+          line.content.includes("تاريخ الاصدار")
+        );
+        const expiryDateLine = lines.find((line) =>
+          line.content.includes("تاريخ الانتهاء")
+        );
+
+        if (issueDateLine) {
+          const issueDate = extractDate(issueDateLine.content);
+          organizedData.licenseDetails.issueDate =
+            convertToISOFormat(issueDate);
+        }
+
+        if (expiryDateLine) {
+          const expiryDate = extractDate(expiryDateLine.content);
+          organizedData.licenseDetails.expiryDate =
+            convertToISOFormat(expiryDate);
+        }
+      }
+
+      // **Trade Name**
+      if (content === "Trade Name" || content.includes("الاسم التجاري")) {
+        // Check next line for trade name
+        const tradeNameLine = lines[index + 1]?.content;
+        if (tradeNameLine && !tradeNameLine.includes("الشكل القانوني")) {
+          // avoid capturing Legal Form
+          organizedData.tradeInfo.tradeName = tradeNameLine;
+        }
+      }
+
+      // **Legal Status**
+      if (content === "Legal Form" || content.includes("الشكل القانوني")) {
+        // Check next line for legal form
+        const legalFormLine = lines[index + 1]?.content;
+        if (legalFormLine) {
+          organizedData.legalStatus = legalFormLine;
+        }
+      }
+
+      // **Investors**
+      if (content === "Investor No.") {
+        let i = index + 1;
+        while (lines[i]?.content !== "Activities") {
+          const investor = {
+            investorNo: lines[i]?.content,
+            name: lines[i + 1]?.content,
+            nationality: lines[i + 2]?.content,
+            idOrPassport: lines[i + 3]?.content,
+            role: lines[i + 4]?.content,
+            shares: lines[i + 5]?.content,
+          };
+          organizedData.investors.push(investor);
+          i += 6;
+        }
+      }
+
+      // **Activities**
+      if (content.includes("Activities")) {
+        organizedData.activities = lines[index + 1]?.content;
+      }
+
+      // **Contact Information**
+      if (content.includes("Address")) {
+        organizedData.contactInfo.address = lines[index + 1]?.content;
+      }
+      if (content.includes("Phone")) {
+        organizedData.contactInfo.phone = lines[index + 1]?.content;
+      }
+      if (content.includes("PO Box")) {
+        organizedData.contactInfo.poBox = lines[index + 1]?.content;
+      }
+      if (content.includes("Email")) {
+        organizedData.contactInfo.email = lines[index + 1]?.content;
+      }
+    });
+
+    // Debugging Information
+    console.log("Final Organized Data:", organizedData);
+    setResponse(organizedData);
+    return organizedData;
+  };
+
+  // Helper function to organize data
+  // const organizeAJMANData = (lines) => {
+  //   const organizedData = {
+  //     licenseDetails: {},
+  //     tradeInfo: {},
+  //     legalStatus: {},
+  //     investors: [],
+  //     activities: "",
+  //     contactInfo: {},
+  //   };
+
+  //   lines.forEach((line, index) => {
+  //     const content = line.content;
+  //     console.log("Processing line:", content); // Log each line being processed
+  //     // console.log("@Processing line:", lines[index + 6]); // Log each line being processed
+  //     // console.log("@Processing line:", lines[index]); // Log each line being processed
+
+  //     if (content.includes("License Details")) {
+  //       const extractDate = (content) => {
+  //         // Regular expression to match dates in the format DD-MM-YYYY
+  //         const dateRegex = /\b\d{2}-\d{2}-\d{4}\b/;
+  //         const match = content.match(dateRegex);
+
+  //         // If a match is found, return it; otherwise, return an empty string
+  //         return match ? match[0] : "";
+  //       };
+
+  //       // Example usage
+  //       const issueDateContent = lines[index + 8]?.content;
+  //       const expiryDateContent = lines[index + 9]?.content;
+  //       const convertToISOFormat = (dateString) => {
+  //         if (!dateString) return ""; // Handle null or undefined values
+
+  //         // Split the date string by the dash separator
+  //         const [day, month, year] = dateString.split("-");
+
+  //         // Return the date in `YYYY-MM-DD` format
+  //         return `${year}-${month}-${day}`;
+  //       };
+  //       const issueDate = extractDate(issueDateContent); // Output: "29-11-2018"
+  //       const expiryDate = extractDate(expiryDateContent); // Output: "24-11-2023"
+  //       console.log("@FUCKING1", lines[index + 1]);
+  //       console.log("@FUCKING2", lines[index]);
+
+  //       console.log("@Issue Date:", issueDate);
+  //       console.log("@Expiry Date:", expiryDate);
+  //       organizedData.licenseDetails.licenseNumber = lines[index + 1]?.content;
+  //       organizedData.licenseDetails.issueDate = convertToISOFormat(issueDate);
+  //       organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
+  //       organizedData.licenseDetails.expiryDate =
+  //         convertToISOFormat(expiryDate);
+  //       organizedData.licenseDetails.tradeName = lines[index + 3]?.content;
+
+  //       console.log(
+  //         "License Details :",
+  //         (organizedData.licenseDetails.licenseNumber =
+  //           lines[index + 1]?.content)
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details issueDate:",
+  //         organizedData.licenseDetails.issueDate
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details registrationNo:",
+  //         (organizedData.licenseDetails.registrationNo =
+  //           lines[index + 8]?.content)
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details expiryDate:",
+  //         organizedData.licenseDetails.expiryDate
+  //       ); // Log license details section
+  //       console.log(
+  //         "License Details tradeName:",
+  //         (organizedData.licenseDetails.tradeName = lines[index + 3]?.content)
+  //       ); // Log license details section
+  //     }
+
+  //     if (content === "Trade Name") {
+  //       organizedData.tradeInfo.tradeName = lines[index + 6]?.content;
+  //       console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
+  //     }
+  //     if (content === "Legal status") {
+  //       organizedData.legalStatus = lines[index + 1]?.content;
+  //       console.log("Legal Status:", organizedData.legalStatus); // Log legal status section
+  //     }
+  //     if (content === "Investor No.") {
+  //       let i = index;
+  //       while (lines[i]?.content !== "أنشطة الرخصة") {
+  //         const investor = {
+  //           investorNo: lines[i]?.content,
+  //           name: lines[i + 1]?.content,
+  //           nationality: lines[i + 2]?.content,
+  //           idOrPassport: lines[i + 3]?.content,
+  //           role: lines[i + 4]?.content,
+  //           shares: lines[i + 5]?.content,
+  //         };
+  //         organizedData.investors.push(investor);
+  //         console.log("Added Investor:", investor); // Log each investor added
+  //         i += 6;
+  //       }
+  //     }
+  //     if (content.includes("أنشطة الرخصة")) {
+  //       organizedData.activities = lines[index + 1]?.content;
+  //       console.log("Activities:", organizedData.activities); // Log activities section
+  //     }
+  //     if (content.includes("العنوان")) {
+  //       organizedData.contactInfo.address = lines[index + 1]?.content;
+  //       console.log("Address:", organizedData.contactInfo.address); // Log address
+  //     }
+  //     if (content.includes("رقم الهاتف المتحرك")) {
+  //       organizedData.contactInfo.phone = lines[index + 1]?.content;
+  //       console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+  //     }
+  //     if (content.includes("صندوق البريد")) {
+  //       organizedData.contactInfo.poBox = lines[index + 1]?.content;
+  //       console.log("PO Box:", organizedData.contactInfo.poBox); // Log PO Box
+  //     }
+  //     if (content.includes("البريد الالكتروني")) {
+  //       organizedData.contactInfo.email = lines[index + 1]?.content;
+  //       console.log("Email:", organizedData.contactInfo.email); // Log email address
+  //     }
+  //   });
+  //   setResponse(organizedData);
+  //   console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+  //   console.log("FUCKING<><>< 1", response.licenseDetails.issueDate);
+  //   console.log("FUCKING<><>< 2", response.licenseDetails.expiryDate);
+  //   console.log("FUCKING<><>< 3", response.licenseDetails);
+
+  //   return organizedData;
+  // };
+
+  //////
   // Function to handle ID Back file input change and convert to base64
 
   const handleIDBACKuploadFileChange = (event) => {
@@ -1380,16 +2846,47 @@ const PersonalInformation = (userDetail) => {
   };
   const formatDate = (dateString) => {
     if (!dateString) return ""; // Handle null or undefined values
-    const date = new Date(dateString);
 
-    // Check if the date is valid
-    if (isNaN(date.getTime())) {
-      console.error("Invalid date format:", dateString);
-      return ""; // Return empty string if the date is invalid
+    // Handle DD-MM-YYYY format (hyphen-separated)
+    if (/^\d{2}-\d{2}-\d{4}$/.test(dateString)) {
+      const [day, month, year] = dateString.split("-");
+      return `${day}/${month}/${year}`; // Convert to DD/MM/YYYY
     }
 
-    return date.toISOString().split("T")[0]; // Ensure correct yyyy-MM-dd format
+    // Handle DD/MM/YYYY format (slash-separated)
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateString)) {
+      return dateString; // Already in DD/MM/YYYY
+    }
+
+    // Handle ISO date string (YYYY-MM-DD format)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+      const [year, month, day] = dateString.split("-");
+      return `${day}/${month}/${year}`; // Convert to DD/MM/YYYY
+    }
+
+    // Manually parse date string to handle formats like DD/MM/YYYY or DD-MM-YYYY
+    const dateParts = dateString.match(/(\d+)/g); // Extract numerical parts
+    if (dateParts && dateParts.length >= 3) {
+      const year = dateParts[0].length === 4 ? dateParts[0] : dateParts[2]; // Handle cases where year is 4 digits
+      const month = dateParts[1].padStart(2, "0");
+      const day =
+        dateParts[0].length === 4
+          ? dateParts[2].padStart(2, "0")
+          : dateParts[0].padStart(2, "0");
+
+      // Create a new Date object but use local time (no UTC)
+      const formattedDate = new Date(`${year}-${month}-${day}T00:00:00`); // Local time
+      const finalDay = String(formattedDate.getDate()).padStart(2, "0");
+      const finalMonth = String(formattedDate.getMonth() + 1).padStart(2, "0");
+      const finalYear = formattedDate.getFullYear();
+
+      return `${finalDay}/${finalMonth}/${finalYear}`; // Return in DD/MM/YYYY format
+    }
+
+    console.error("Invalid date format:", dateString);
+    return ""; // Return empty string for invalid dates
   };
+
   const convertToDateInputFormat = (dateString) => {
     const [day, month, year] = dateString.split("/"); // Split the date by "/"
     return `${year}-${month}-${day}`; // Return in yyyy-MM-dd format
@@ -2318,6 +3815,7 @@ const PersonalInformation = (userDetail) => {
   const resetImageStates = () => {
     setSelectedIDFrontImageBase64(null);
     setSelectedIDFrontCroppedImage(null);
+    setSelectedPDFFile(null);
     setSelectedIDFrontImage(null);
     setSelectedIDFrontImageURL(null);
     setSelectedIDBackImage(null);
@@ -2350,6 +3848,16 @@ const PersonalInformation = (userDetail) => {
       console.error("Invalid customer type selected");
     }
   };
+  const uaeStatesList = [
+    { code: "AB", name: "Abu Dhabi" },
+    { code: "DU", name: "Dubai" },
+    { code: "SH", name: "Sharjah" },
+    { code: "AJ", name: "Ajman" },
+    { code: "FU", name: "Fujairah" },
+    { code: "RA", name: "Ras Al Khaimah" },
+    { code: "UM", name: "Umm Al-Quwain" },
+    // { code: "AD", name: "Al Ain" },
+  ];
   const getLastDateOfCurrentMonth = () => {
     const today = new Date();
     return new Date(today.getFullYear(), today.getMonth() + 1, 0)
@@ -2453,7 +3961,7 @@ const PersonalInformation = (userDetail) => {
               )}
             </div>
           )}
-          {step === 2 && (
+          {/* {step === 2 && (
             <div className="step">
               <h3>ID Type ?</h3>
               <label htmlFor="idType">
@@ -2501,7 +4009,85 @@ const PersonalInformation = (userDetail) => {
               )}
               {errors.idType && <p style={{ color: "red" }}>{errors.idType}</p>}
             </div>
+          )} */}
+          {step === 2 && (
+            <div className="step">
+              {formData.customerType === "legal" && (
+                <div className="row">
+                  <h3>Select UAE State</h3>
+                  <label htmlFor="uaeState">Please select the UAE state</label>
+                  <select
+                    id="uaeState"
+                    name="uaeState"
+                    value={formData.uaeState}
+                    onChange={handleInputChange}
+                    required
+                  >
+                    <option value="">Select UAE State</option>
+                    {uaeStatesList.map((state) => (
+                      <option key={state.code} value={state.code}>
+                        {state.name}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.uaeState && (
+                    <p style={{ color: "red" }}>{errors.uaeState}</p>
+                  )}
+                </div>
+              )}
+
+              {/* Show ID Type dropdown only if a UAE state has been selected */}
+              {formData.uaeState && (
+                <div className="row">
+                  <h3>ID Type ?</h3>
+                  <label htmlFor="idType">
+                    Please select the ID type you want.
+                  </label>
+                  {formData.customerType === "natural" ? (
+                    <select
+                      id="idType"
+                      name="idType"
+                      value={formData.idType}
+                      onChange={handleInputChange}
+                      required
+                    >
+                      <option value="">Select ID Type</option>
+                      {trIdentifiertypeINDList.map((idTypes) => (
+                        <option
+                          key={idTypes.ROW_ID._text}
+                          value={idTypes.ROW_ID._text}
+                        >
+                          {idTypes.IDType._text}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <select
+                      id="idType"
+                      name="idType"
+                      value={formData.idType}
+                      onChange={handleInputChange}
+                      required
+                    >
+                      <option value="">Select ID Type</option>
+                      {identifierType.map((idTypes) => (
+                        <option
+                          key={idTypes.ROW_ID._text}
+                          value={idTypes.ROW_ID._text}
+                        >
+                          {idTypes.IDType._text}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  {errors.idType && (
+                    <p style={{ color: "red" }}>{errors.idType}</p>
+                  )}
+                </div>
+              )}
+            </div>
           )}
+
           {step === 3 &&
             (console.log("@CHECKING", formData.idType, formData.idTypeName),
             (
@@ -2654,54 +4240,109 @@ const PersonalInformation = (userDetail) => {
                 ) : (
                   <div className="row justify-content-center">
                     <h3>{formData.idTypeName}</h3>
-                    <div className="col-md-4">
-                      <div className="card-body text-center">
-                        <UploadContainer>
-                          <UploadLabel
-                            htmlFor="passportFrontStep3"
-                            // className="img-thumbnail"
+                    <>
+                      <div className="row">
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="passportFrontStep3">
+                                <Input
+                                  type="file"
+                                  id="passportFrontStep3"
+                                  name="passportFrontStep3"
+                                  accept=".pdf"
+                                  onChange={handleUploadPDFFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={
+                                    !!selectedPDFFile ||
+                                    !!selectedIDFrontCroppedImage
+                                  }
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedPDFFile
+                                        ? require("../../assets/images/selectedpdf.png")
+                                        : require("../../assets/images/unselectedpdf.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedPDFFile && (
+                              <p className="">
+                                {formData.idTypeName} uploaded.
+                              </p>
+                            )}
+                            {!selectedPDFFile && (
+                              <p style={{ color: "red" }}>
+                                {errors.passportFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="d-flex align-items-center justify-content-center col-md-4">
+                          <span
+                            style={{ fontSize: "20px", fontWeight: "bold" }}
                           >
-                            <Input
-                              type="file"
-                              id="passportFrontStep3"
-                              name="passportFrontStep3"
-                              accept=".pdf"
-                              // accept="image/*"
-                              onChange={handleUploadFileChange}
-                              style={{ display: "none" }}
-                              disabled={!!selectedIDFrontCroppedImage}
-                            />
-                            <div className="upload-content">
+                            OR
+                          </span>
+                        </div>
+
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="idFrontStep3">
+                                <Input
+                                  type="file"
+                                  id="idFrontStep3"
+                                  name="idFrontStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={handleUploadPDFIMGFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={
+                                    !!selectedPDFFile ||
+                                    !!selectedIDFrontCroppedImage
+                                  } // Disable if PDF or image is selected
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedIDFrontCroppedImage
+                                        ? require("../../assets/images/selecteduploadimg.png")
+                                        : require("../../assets/images/unselecteduploadimg.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDFrontCroppedImage && (
+                              <p className="">
+                                {formData.idTypeName} uploaded.
+                              </p>
+                            )}
+                            {selectedIDFrontCroppedImage && (
                               <img
-                                src={
-                                  selectedIDFrontCroppedImage
-                                    ? require("../../assets/images/selectedpdf.png")
-                                    : require("../../assets/images/unselectedpdf.png")
-                                }
-                                alt="ID Front Icon"
-                                className="icon-image"
+                                src={selectedIDFrontCroppedImage}
+                                alt="Selected ID Front"
+                                className="id-preview"
                               />
-                              {/* <h5 className="my-3">Upload PDF</h5> */}
-                            </div>
-                          </UploadLabel>
-                        </UploadContainer>
-                        {selectedIDFrontCroppedImage && (
-                          <p className="">{formData.idTypeName} uploaded.</p> // Adjusted to show a message instead of an image
-                        )}
-                        {/* {selectedIDFrontCroppedImage && (
-                          <img
-                            src={selectedIDFrontCroppedImage}
-                            alt="Selected ID Front"
-                            className="id-preview"
-                          />
-                        )} */}
-                        {!selectedIDFrontCroppedImage && (
-                          <p style={{ color: "red" }}>
-                            {errors.passportFrontStep3}
-                          </p>
-                        )}
+                            )}
+                            {!selectedIDFrontCroppedImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    </>
                   </div>
                 )}
               </>
@@ -3084,10 +4725,18 @@ const PersonalInformation = (userDetail) => {
                       <div className="form-field">
                         <label htmlFor="issueDate">Issue Date</label>
                         <input
-                          // type="date"
+                          type="text"
                           id="issueDate"
                           name="issueDate"
-                          value={formData.issueDate}
+                          placeholder="DD/MM/YYYY"
+                          value={
+                            formData.issueDate ||
+                            (response?.licenseDetails?.issueDate &&
+                              formatDate(
+                                response?.licenseDetails?.issueDate
+                              )) ||
+                            ""
+                          }
                           max={getLastDateOfCurrentMonth()}
                           onChange={handleInputChange}
                           required
@@ -3098,10 +4747,21 @@ const PersonalInformation = (userDetail) => {
                       <div className="form-field">
                         <label htmlFor="expiryDate">Expiry Date</label>
                         <input
-                          // type="date"
+                          type="text"
                           id="expiryDate"
                           name="expiryDate"
-                          value={formData.expiryDate}
+                          placeholder="DD/MM/YYYY"
+                          value={
+                            formData.expiryDate ||
+                            (response?.licenseDetails?.expiryDate &&
+                              (formatDate(
+                                response?.licenseDetails?.expiryDate
+                              ) ||
+                                dateFor(
+                                  response.licenseDetails?.expiryDate
+                                ))) ||
+                            ""
+                          }
                           onChange={handleInputChange}
                           required
                         />
@@ -3180,7 +4840,11 @@ const PersonalInformation = (userDetail) => {
                               id="legalName"
                               name="legalName"
                               placeholder="Enter Legal Name"
-                              value={formData.legalName}
+                              value={
+                                formData.legalName ||
+                                response.licenseDetails.tradeName ||
+                                response.tradeInfo.tradeName
+                              }
                               onChange={handleInputChange}
                               required
                             />
@@ -3304,7 +4968,10 @@ const PersonalInformation = (userDetail) => {
                               id="licensenumber"
                               name="licensenumber"
                               placeholder="Enter License Number"
-                              value={formData.licensenumber}
+                              value={
+                                formData.licensenumber ||
+                                response.licenseDetails.licenseNumber
+                              }
                               onChange={handleInputChange}
                               required
                             />
