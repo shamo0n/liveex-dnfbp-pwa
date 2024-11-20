@@ -9,7 +9,7 @@ const Otp = () => {
 
   // Destructure the state object to get email, phone number, and OTP
   const { email, phoneNumber, OTP, isIdAvailable } = location.state || {};
-  // console.log("OTP", OTP, phoneNumber, "isIdAvailable", isIdAvailable);
+  console.log("OTP", OTP, phoneNumber, "isIdAvailable", isIdAvailable);
 
   const [otp, setOtp] = useState(["", "", "", ""]);
   const [shouldRedirect, setShouldRedirect] = useState(false);
@@ -50,7 +50,7 @@ const Otp = () => {
     // Log the values for verification
     // console.log(`Email: ${email}`);
     // console.log(`Phone Number: ${phoneNumber}`);
-    // console.log(`Entered OTP: ${enteredOtp}`);
+    console.log(`Entered OTP: ${enteredOtp}`);
 
     // Verify the OTP
     if (enteredOtp === OTP) {

@@ -94,6 +94,34 @@ export const dateFormat = (date) => {
   return moment(date).format("DD/MM/YYYY");
 };
 
+export const dateFor = (dateString) => {
+  if (!dateString) return ""; // Handle null or undefined values
+
+  // Detect and parse YYYY-MM-DD format
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+    // Convert to local time by using moment.js and formatting to DD-MM-YYYY
+    return moment(dateString).local().format("DD-MM-YYYY");
+  }
+
+  // Detect and parse DD/MM/YYYY format (return as is)
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateString)) {
+    return dateString; // Already in DD/MM/YYYY
+  }
+
+  // Detect and parse DD-MM-YYYY format
+  if (/^\d{2}-\d{2}-\d{4}$/.test(dateString)) {
+    return moment(dateString, "DD-MM-YYYY").format("DD-MM-YYYY");
+  }
+
+  // Attempt to parse other formats using moment.js
+  const parsedDate = moment(dateString);
+  if (parsedDate.isValid()) {
+    return parsedDate.local().format("DD-MM-YYYY"); // Standardize to DD-MM-YYYY
+  }
+
+  console.error("Unrecognized date format:", dateString);
+  return ""; // Return empty string for unrecognized formats
+};
 
 export const dateTimeFormat = (date) => {
   return moment(date).format("DD/MM/YYYY hh:mm A");

@@ -1,24 +1,23 @@
 /* General Styling */
 
 .verification-container {
-  width: 100vw; /* Full viewport width */
-  min-height: 100vh; /* Minimum height of the viewport */
+  width: 100vw; 
+  min-height: 100vh; 
   
   background-image: url('../../../assets/images/background1.png');
-  background-attachment: fixed; /* Fix the background in place */
-  background-size: 100% 100%; /* Stretch the background to fit the viewport */
-  background-repeat: no-repeat; /* Prevent the background from repeating */
-  background-position: top center; /* Anchor background at the top */
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top center;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 20px; /* Remove padding to prevent any overflow issues */
-  box-sizing: border-box; /* Ensures padding doesn’t overflow */
-  overflow: hidden; /* Prevents scrollbars from showing if there's extra content */
+  padding: 20px; 
+  box-sizing: border-box; 
+  overflow: hidden; 
 }
-
 
 .verification-content {
   display: flex;
@@ -63,7 +62,13 @@
   cursor: pointer;
   transition: transform 0.3s ease;
 }
-
+.welcome-text{
+  color: #3F6F91;
+  font-family: Almendra;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 36px;
+}
 .submit-button-img {
   width: 180px;
   height: 50px;
@@ -90,14 +95,15 @@
 /* Welcome Card */
 .welcome-card.desktop-visible {
   background-color: transparent;
-  width: 45%;
+  width: 550px;
+  /* height: 550px; */
   /* max-width: 380px; */
   text-align: center;
   padding: 20px;
 }
 
 .welcome-image {
-  max-width: 100%;
+  max-width: 90%;
   height: auto;
   margin-bottom: 20px;
 }
@@ -108,7 +114,7 @@
   font-family: 'Concert One';
   line-height: 34px;
   text-align: center;
-  color: #548CBA;
+  color: #558DBB;
   margin-bottom: 20px;
   white-space: nowrap; 
   overflow: visible; 
@@ -184,6 +190,8 @@ color: #F8F8FF;
   /* Adjust Welcome Text and Image Sizes */
   .welcome-text {
     font-size: 22px;
+    color: #558DBB;
+    font-family: Almendra;
   }
 
   .app-name {
@@ -249,6 +257,8 @@ color: #F8F8FF;
 
   .welcome-text {
     font-size: 18px;
+    color: #558DBB;
+    font-family: Almendra;
   }
 
   .app-name {
