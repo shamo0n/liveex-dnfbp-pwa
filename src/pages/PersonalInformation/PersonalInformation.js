@@ -34,6 +34,8 @@ import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
 import { colors } from "../../stores/Helpers/UserHelper";
 import { useAuth } from "../../Contexts/AuthContext";
+import Step1 from "../../components/Steps/Step1";
+import Step2 from "../../components/Steps/Step2";
 
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
@@ -296,23 +298,23 @@ const PersonalInformation = (userDetail) => {
     }
 
     if (response) {
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.FirstName?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
-      console.log(
-        "@LOGS>>>>>>>><<<<<<<<<<<<",
-        response.DateOfExpiration?.content
-      );
-      console.log(
-        "@LOGS>>>>>>>><<<<<<<<<<<<",
-        response.DocumentNumber?.content
-      );
-      console.log(
-        "@LOGS>>>>>>>><<<<<<<<<<<<",
-        response.DocumentNumber?.content
-      );
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.FirstName?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
+      // console.log(
+      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
+      //   response.DateOfExpiration?.content
+      // );
+      // console.log(
+      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
+      //   response.DocumentNumber?.content
+      // );
+      // console.log(
+      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
+      //   response.DocumentNumber?.content
+      // );
 
       setFormData((prevFormData) => ({
         ...prevFormData,
@@ -603,15 +605,15 @@ const PersonalInformation = (userDetail) => {
           },
         });
 
-        console.log("Poll result status:", pollResult.data?.status);
-        console.log(
-          "Poll result analyzeResult:",
-          pollResult.data?.analyzeResult
-        );
-        console.log(
-          "Poll result documents:",
-          pollResult.data?.analyzeResult?.documents
-        );
+        // console.log("Poll result status:", pollResult.data?.status);
+        // console.log(
+        //   "Poll result analyzeResult:",
+        //   pollResult.data?.analyzeResult
+        // );
+        // console.log(
+        //   "Poll result documents:",
+        //   pollResult.data?.analyzeResult?.documents
+        // );
 
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
@@ -620,13 +622,13 @@ const PersonalInformation = (userDetail) => {
           // Safely access analyzeResult and fields with defaults to avoid undefined
           const fields =
             pollResult.data?.analyzeResult?.documents?.[0]?.fields || {};
-          console.log("fields", fields);
+          // console.log("fields", fields);
 
           setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {
           setLoading(false);
 
-          console.error("OCR processing failed.");
+          // console.error("OCR processing failed.");
         } else {
           // Still processing, keep polling
           setTimeout(poll, pollInterval);
@@ -666,7 +668,7 @@ const PersonalInformation = (userDetail) => {
       if (result.status === 202) {
         setLoading(true);
         const operationLocation = result.headers["operation-location"];
-        console.log("@formData.uaeState", formData.uaeState);
+        // console.log("@formData.uaeState", formData.uaeState);
 
         switch (formData.uaeState) {
           case "AB":
@@ -722,13 +724,13 @@ const PersonalInformation = (userDetail) => {
         });
 
         const { status, analyzeResult } = pollResult.data;
-        console.log("Poll result status:", status);
-        console.log("analyzeResult", analyzeResult);
+        // console.log("Poll result status:", status);
+        // console.log("analyzeResult", analyzeResult);
 
         // Log pages content if available
         if (analyzeResult?.pages) {
           analyzeResult.pages.forEach((page, index) => {
-            console.log(`Page ${index + 1} lines:`, page.lines);
+            // console.log(`Page ${index + 1} lines:`, page.lines);
           });
         }
 
@@ -737,11 +739,11 @@ const PersonalInformation = (userDetail) => {
           setLoading(false);
 
           const lines = analyzeResult?.pages?.[0]?.lines || [];
-          console.log("Extracted lines:", lines);
+          // console.log("Extracted lines:", lines);
 
           // Organize and set the response in a structured format
           const organizedData = organizeData(lines); // Assuming organizeData function
-          console.log("Organized Data:", organizedData); // Log final organized data
+          // console.log("Organized Data:", organizedData); // Log final organized data
           // setResponse(organizedData); // Store the final organized result
         } else if (status === "failed") {
           setLoading(false);
@@ -773,7 +775,7 @@ const PersonalInformation = (userDetail) => {
 
     lines.forEach((line, index) => {
       const content = line.content;
-      console.log("Processing line:", content); // Log each line being processed
+      // console.log("Processing line:", content); // Log each line being processed
 
       if (content.includes("License Details")) {
         organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
@@ -786,28 +788,28 @@ const PersonalInformation = (userDetail) => {
         );
         organizedData.licenseDetails.tradeName = lines[index + 22]?.content;
 
-        console.log(
-          "License Details :",
-          (organizedData.licenseDetails.licenseNumber =
-            lines[index + 2]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details issueDate:",
-          (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details registrationNo:",
-          (organizedData.licenseDetails.registrationNo =
-            lines[index + 8]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details expiryDate shj:",
-          (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details tradeName:",
-          (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
-        ); // Log license details section
+        // console.log(
+        //   "License Details :",
+        //   (organizedData.licenseDetails.licenseNumber =
+        //     lines[index + 2]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details issueDate:",
+        //   (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details registrationNo:",
+        //   (organizedData.licenseDetails.registrationNo =
+        //     lines[index + 8]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details expiryDate shj:",
+        //   (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details tradeName:",
+        //   (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
+        // ); // Log license details section
       }
       if (content === "Trade Name") {
         organizedData.tradeInfo.tradeName = lines[index + 1]?.content;
@@ -829,21 +831,21 @@ const PersonalInformation = (userDetail) => {
             shares: lines[i + 5]?.content,
           };
           organizedData.investors.push(investor);
-          console.log("Added Investor:", investor); // Log each investor added
+          // console.log("Added Investor:", investor); // Log each investor added
           i += 6;
         }
       }
       if (content.includes("أنشطة الرخصة")) {
         organizedData.activities = lines[index + 1]?.content;
-        console.log("Activities:", organizedData.activities); // Log activities section
+        // console.log("Activities:", organizedData.activities); // Log activities section
       }
       if (content.includes("العنوان")) {
         organizedData.contactInfo.address = lines[index + 1]?.content;
-        console.log("Address:", organizedData.contactInfo.address); // Log address
+        // console.log("Address:", organizedData.contactInfo.address); // Log address
       }
       if (content.includes("رقم الهاتف المتحرك")) {
         organizedData.contactInfo.phone = lines[index + 1]?.content;
-        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+        // console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
       }
       if (content.includes("صندوق البريد")) {
         organizedData.contactInfo.poBox = lines[index + 1]?.content;
@@ -851,11 +853,11 @@ const PersonalInformation = (userDetail) => {
       }
       if (content.includes("البريد الالكتروني")) {
         organizedData.contactInfo.email = lines[index + 1]?.content;
-        console.log("Email:", organizedData.contactInfo.email); // Log email address
+        // console.log("Email:", organizedData.contactInfo.email); // Log email address
       }
     });
     setResponse(organizedData);
-    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    // console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
     return organizedData;
   };
   ////////
@@ -880,13 +882,13 @@ const PersonalInformation = (userDetail) => {
         });
 
         const { status, analyzeResult } = pollResult.data;
-        console.log("Poll result status:", status);
-        console.log("analyzeResult", analyzeResult);
+        // console.log("Poll result status:", status);
+        // console.log("analyzeResult", analyzeResult);
 
         // Log pages content if available
         if (analyzeResult?.pages) {
           analyzeResult.pages.forEach((page, index) => {
-            console.log(`Page ${index + 1} lines:`, page.lines);
+            // console.log(`Page ${index + 1} lines:`, page.lines);
           });
         }
 
@@ -895,11 +897,11 @@ const PersonalInformation = (userDetail) => {
           setLoading(false);
 
           const lines = analyzeResult?.pages?.[0]?.lines || [];
-          console.log("Extracted lines:", lines);
+          // console.log("Extracted lines:", lines);
 
           // Organize and set the response in a structured format
           const organizedData = organizeDXBData(lines); // Assuming organizeData function
-          console.log("Organized Data:", organizedData); // Log final organized data
+          // console.log("Organized Data:", organizedData); // Log final organized data
           // setResponse(organizedData); // Store the final organized result
         } else if (status === "failed") {
           setLoading(false);
@@ -931,7 +933,7 @@ const PersonalInformation = (userDetail) => {
 
     lines.forEach((line, index) => {
       const content = line.content;
-      console.log("Processing line:", content); // Log each line being processed
+      // console.log("Processing line:", content); // Log each line being processed
 
       if (content.includes("License Details")) {
         organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
@@ -2414,7 +2416,12 @@ const PersonalInformation = (userDetail) => {
         }
       } else if (formData.customerType === "legal") {
         // Validation for Legal Entities
-        if (!formData.legalName || formData.legalName === "") {
+        if (
+          formData.legalName === "" &&
+          !formData.legalName &&
+          !response.licenseDetails?.tradeName &&
+          !response.tradeInfo?.tradeName
+        ) {
           setLoading(false);
 
           newErrors.legalName = "Legal Name is required";
@@ -2452,7 +2459,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.licenseType = "License Type is required";
         }
 
-        if (!formData.licensenumber) {
+        if (!formData.licensenumber && !response.licenseDetails.licenseNumber) {
           setLoading(false);
 
           newErrors.licensenumber = "License Number is required";
@@ -3906,188 +3913,152 @@ const PersonalInformation = (userDetail) => {
           </div>
 
           {step === 1 && (
-            <div className="step">
-              <h3>Customer Type?</h3>
-              {/* Customer Type Selection */}
-              <label htmlFor="customerType">
-                Please Select the Customer type which you want.
-              </label>
-              <div className="customer-type-toggle">
-                <input
-                  type="radio"
-                  id="natural"
-                  name="customerType"
-                  value="natural"
-                  checked={formData.customerType === "natural"}
-                  onChange={handleInputChange}
-                  className="radio-input"
-                />
-                <label htmlFor="natural" className="toggle-option">
-                  <img
-                    src={
-                      formData.customerType === "natural"
-                        ? require("../../assets/images/selectednatural.png")
-                        : require("../../assets/images/unselectednatural.png")
-                    }
-                    alt="Natural Person"
-                    className="toggle-image"
-                  />
-                </label>
+            // <div className="step">
+            //   <h3>Customer Type?</h3>
+            //   {/* Customer Type Selection */}
+            //   <label htmlFor="customerType">
+            //     Please Select the Customer type which you want.
+            //   </label>
+            //   <div className="customer-type-toggle">
+            //     <input
+            //       type="radio"
+            //       id="natural"
+            //       name="customerType"
+            //       value="natural"
+            //       checked={formData.customerType === "natural"}
+            //       onChange={handleInputChange}
+            //       className="radio-input"
+            //     />
+            //     <label htmlFor="natural" className="toggle-option">
+            //       <img
+            //         src={
+            //           formData.customerType === "natural"
+            //             ? require("../../assets/images/selectednatural.png")
+            //             : require("../../assets/images/unselectednatural.png")
+            //         }
+            //         alt="Natural Person"
+            //         className="toggle-image"
+            //       />
+            //     </label>
 
-                <input
-                  type="radio"
-                  id="legal"
-                  name="customerType"
-                  value="legal"
-                  checked={formData.customerType === "legal"}
-                  onChange={handleInputChange}
-                  className="radio-input"
-                />
-                <label htmlFor="legal" className="toggle-option">
-                  <img
-                    src={
-                      formData.customerType === "legal"
-                        ? require("../../assets/images/selectedlegal.png")
-                        : require("../../assets/images/unselectedlegal.png")
-                    }
-                    alt="Legal Entities"
-                    className="toggle-image"
-                  />
-                </label>
-              </div>
+            //     <input
+            //       type="radio"
+            //       id="legal"
+            //       name="customerType"
+            //       value="legal"
+            //       checked={formData.customerType === "legal"}
+            //       onChange={handleInputChange}
+            //       className="radio-input"
+            //     />
+            //     <label htmlFor="legal" className="toggle-option">
+            //       <img
+            //         src={
+            //           formData.customerType === "legal"
+            //             ? require("../../assets/images/selectedlegal.png")
+            //             : require("../../assets/images/unselectedlegal.png")
+            //         }
+            //         alt="Legal Entities"
+            //         className="toggle-image"
+            //       />
+            //     </label>
+            //   </div>
 
-              {errors.customerType && (
-                <p style={{ color: "red" }}>{errors.customerType}</p>
-              )}
-            </div>
+            //   {errors.customerType && (
+            //     <p style={{ color: "red" }}>{errors.customerType}</p>
+            //   )}
+            // </div>
+            <Step1
+              formData={formData}
+              errors={errors}
+              handleInputChange={handleInputChange}
+            />
           )}
-          {/* {step === 2 && (
-            <div className="step">
-              <h3>ID Type ?</h3>
-              <label htmlFor="idType">
-                Please Select the ID type which you want.
-              </label>
-              {formData.customerType === "natural" ? (
-                <select
-                  id="idType"
-                  name="idType"
-                  value={formData.idType}
-                  onChange={handleInputChange}
-                  required
-                >
-                  <option value="">Select ID Type</option>
 
-                  {trIdentifiertypeINDList.map((idTypes) => (
-                    <option
-                      key={idTypes.ROW_ID._text}
-                      value={idTypes.ROW_ID._text}
-                      data-id-type={idTypes.IDType._text}
-                    >
-                      {idTypes.IDType._text}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <select
-                  id="idType"
-                  name="idType"
-                  value={formData.idType}
-                  onChange={handleInputChange}
-                  required
-                >
-                  <option value="">Select ID Type</option>
-                  {identifierType.map((idTypes) => (
-                    <option
-                      key={idTypes.ROW_ID._text}
-                      value={idTypes.ROW_ID._text}
-                      data-id-type={idTypes.IDType._text}
-                    >
-                      {idTypes.IDType._text}
-                    </option>
-                  ))}
-                </select>
-              )}
-              {errors.idType && <p style={{ color: "red" }}>{errors.idType}</p>}
-            </div>
-          )} */}
           {step === 2 && (
-            <div className="step">
-              {formData.customerType === "legal" && (
-                <div className="row">
-                  <h3>Select UAE State</h3>
-                  <label htmlFor="uaeState">Please select the UAE state</label>
-                  <select
-                    id="uaeState"
-                    name="uaeState"
-                    value={formData.uaeState}
-                    onChange={handleInputChange}
-                    required
-                  >
-                    <option value="">Select UAE State</option>
-                    {uaeStatesList.map((state) => (
-                      <option key={state.code} value={state.code}>
-                        {state.name}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.uaeState && (
-                    <p style={{ color: "red" }}>{errors.uaeState}</p>
-                  )}
-                </div>
-              )}
+            // <div className="step">
+            //   {formData.customerType === "legal" && (
+            //     <div className="row">
+            //       <h3>Select UAE State</h3>
+            //       <label htmlFor="uaeState">Please select the UAE state</label>
+            //       <select
+            //         id="uaeState"
+            //         name="uaeState"
+            //         value={formData.uaeState}
+            //         onChange={handleInputChange}
+            //         required
+            //       >
+            //         <option value="">Select UAE State</option>
+            //         {uaeStatesList.map((state) => (
+            //           <option key={state.code} value={state.code}>
+            //             {state.name}
+            //           </option>
+            //         ))}
+            //       </select>
+            //       {errors.uaeState && (
+            //         <p style={{ color: "red" }}>{errors.uaeState}</p>
+            //       )}
+            //     </div>
+            //   )}
 
-              {/* Show ID Type dropdown only if a UAE state has been selected */}
-              {formData.uaeState && (
-                <div className="row">
-                  <h3>ID Type ?</h3>
-                  <label htmlFor="idType">
-                    Please select the ID type you want.
-                  </label>
-                  {formData.customerType === "natural" ? (
-                    <select
-                      id="idType"
-                      name="idType"
-                      value={formData.idType}
-                      onChange={handleInputChange}
-                      required
-                    >
-                      <option value="">Select ID Type</option>
-                      {trIdentifiertypeINDList.map((idTypes) => (
-                        <option
-                          key={idTypes.ROW_ID._text}
-                          value={idTypes.ROW_ID._text}
-                        >
-                          {idTypes.IDType._text}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <select
-                      id="idType"
-                      name="idType"
-                      value={formData.idType}
-                      onChange={handleInputChange}
-                      required
-                    >
-                      <option value="">Select ID Type</option>
-                      {identifierType.map((idTypes) => (
-                        <option
-                          key={idTypes.ROW_ID._text}
-                          value={idTypes.ROW_ID._text}
-                        >
-                          {idTypes.IDType._text}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                  {errors.idType && (
-                    <p style={{ color: "red" }}>{errors.idType}</p>
-                  )}
-                </div>
-              )}
-            </div>
+            //   {/* Show ID Type dropdown only if a UAE state has been selected */}
+            //   {formData.uaeState && (
+            //     <div className="row">
+            //       <h3>ID Type ?</h3>
+            //       <label htmlFor="idType">
+            //         Please select the ID type you want.
+            //       </label>
+            //       {formData.customerType === "natural" ? (
+            //         <select
+            //           id="idType"
+            //           name="idType"
+            //           value={formData.idType}
+            //           onChange={handleInputChange}
+            //           required
+            //         >
+            //           <option value="">Select ID Type</option>
+            //           {trIdentifiertypeINDList.map((idTypes) => (
+            //             <option
+            //               key={idTypes.ROW_ID._text}
+            //               value={idTypes.ROW_ID._text}
+            //             >
+            //               {idTypes.IDType._text}
+            //             </option>
+            //           ))}
+            //         </select>
+            //       ) : (
+            //         <select
+            //           id="idType"
+            //           name="idType"
+            //           value={formData.idType}
+            //           onChange={handleInputChange}
+            //           required
+            //         >
+            //           <option value="">Select ID Type</option>
+            //           {identifierType.map((idTypes) => (
+            //             <option
+            //               key={idTypes.ROW_ID._text}
+            //               value={idTypes.ROW_ID._text}
+            //             >
+            //               {idTypes.IDType._text}
+            //             </option>
+            //           ))}
+            //         </select>
+            //       )}
+            //       {errors.idType && (
+            //         <p style={{ color: "red" }}>{errors.idType}</p>
+            //       )}
+            //     </div>
+            //   )}
+            // </div>
+            <Step2
+              formData={formData}
+              errors={errors}
+              handleInputChange={handleInputChange}
+              uaeStatesList={uaeStatesList}
+              trIdentifiertypeINDList={trIdentifiertypeINDList}
+              identifierType={identifierType}
+            />
           )}
-
           {step === 3 &&
             (console.log("@CHECKING", formData.idType, formData.idTypeName),
             (
@@ -4347,7 +4318,6 @@ const PersonalInformation = (userDetail) => {
                 )}
               </>
             ))}
-
           {step === 4 && (
             <div className="step">
               <h3

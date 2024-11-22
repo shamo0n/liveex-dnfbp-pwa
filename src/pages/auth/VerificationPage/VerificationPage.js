@@ -54,18 +54,18 @@ const VerificationPage = () => {
   useEffect(() => {
     const checkUrlAndFetchDetails = async () => {
       try {
-        console.log("location.search:", location.search);
+        // console.log("location.search:", location.search);
         const searchParams = new URLSearchParams(location.search); // Get URL search params
-        console.log("@USEsearchParams", searchParams);
+        // console.log("@USEsearchParams", searchParams);
 
         const id = searchParams.get("ID"); // Extract the `ID` parameter from the URL
-        console.log("@USEid", id);
+        // console.log("@USEid", id);
 
         if (!id) {
-          console.log("ID not found in URL");
+          // console.log("ID not found in URL");
           setIsIdAvailable(false); // If no ID in the URL, mark as unavailable
         } else {
-          console.log("ID from URL:", id);
+          // console.log("ID from URL:", id);
           await fetchCompanyDetails(id); // Fetch company details if `ID` exists
           setIsIdAvailable(true); // ID found and details fetched
         }
@@ -290,15 +290,15 @@ const VerificationPage = () => {
     const UID = children[7]?.value;
     const STATUS = children[5]?.value;
 
-    console.log(MessageCode);
-    console.log(isErrorMessage);
-    console.log(message);
-    console.log(MessageDetails);
-    console.log(isExists);
-    console.log(CORE_SYSTEM_ID);
-    console.log(ROW_ID_GID);
-    console.log(UID);
-    console.log(STATUS);
+    // console.log(MessageCode);
+    // console.log(isErrorMessage);
+    // console.log(message);
+    // console.log(MessageDetails);
+    // console.log(isExists);
+    // console.log(CORE_SYSTEM_ID);
+    // console.log(ROW_ID_GID);
+    // console.log(UID);
+    // console.log(STATUS);
 
     if (isExists === "true") {
       toast.error(`Error: ${message}`);
