@@ -34,6 +34,9 @@ import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
 import { colors } from "../../stores/Helpers/UserHelper";
 import { useAuth } from "../../Contexts/AuthContext";
+import Step1 from "../../components/Steps/Step1";
+import Step2 from "../../components/Steps/Step2";
+import Step3 from "../../components/Steps/Step3";
 
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
@@ -2414,7 +2417,12 @@ const PersonalInformation = (userDetail) => {
         }
       } else if (formData.customerType === "legal") {
         // Validation for Legal Entities
-        if (!formData.legalName || formData.legalName === "") {
+        if (
+          formData.legalName === "" &&
+          !formData.legalName &&
+          !response.licenseDetails?.tradeName &&
+          !response.tradeInfo?.tradeName
+        ) {
           setLoading(false);
 
           newErrors.legalName = "Legal Name is required";
@@ -2452,7 +2460,7 @@ const PersonalInformation = (userDetail) => {
           newErrors.licenseType = "License Type is required";
         }
 
-        if (!formData.licensenumber) {
+        if (!formData.licensenumber && !response.licenseDetails.licenseNumber) {
           setLoading(false);
 
           newErrors.licensenumber = "License Number is required";
@@ -3654,17 +3662,6 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_SHAREHOLDER_TRUSTAPIResponseHandler = (res) => {
-    // console.log("SAVE_SHAREHOLDER_TRUSTAPIResponseHandler", res);
-    // console.log("SAVE_SHAREHOLDER_TRUSTAPIResponseHandler", res.responseBody);
-    // console.log(
-    //   "SAVE_SHAREHOLDER_TRUSTAPIResponseHandler",
-    //   res.responseBody.children[0]
-    // );
-    // console.log(
-    //   "SAVE_SHAREHOLDER_TRUSTAPIResponseHandler",
-    //   res.responseBody.children[2]
-    // );
-
     const ErrorMsg = res.responseBody.children[0];
     const IsErrorMessage = res.responseBody.children[1];
     const ErrorMsg1 = res.responseBody.children[2];
@@ -3784,11 +3781,6 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_BankAPIResponseHandler = (res) => {
-    // console.log("SAVE_BankAPIResponseHandler", res);
-    // console.log("SAVE_BankAPIResponseHandler", res.responseBody);
-    // console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[0]);
-    // console.log("SAVE_BankAPIResponseHandler", res.responseBody.children[2]);
-
     const ErrorMsg = res.responseBody.children[0];
     const IsErrorMessage = res.responseBody.children[1];
     const ErrorMsg1 = res.responseBody.children[2];
@@ -3837,17 +3829,7 @@ const PersonalInformation = (userDetail) => {
       setContactInfoCollapsed(!isContactInfoCollapsed);
     }
   };
-  const saveCustomer = () => {
-    // Check the customer type before running the API function
-    if (formData.customerType === "legal") {
-      SAVE_CUSTOMER_LEGALAPIFunc(response);
-    } else if (formData.customerType === "natural") {
-      SAVE_CUSTOMER_INDIVIDUALAPIFunc(response);
-    } else {
-      // Handle invalid customer type
-      console.error("Invalid customer type selected");
-    }
-  };
+
   const uaeStatesList = [
     { code: "AB", name: "Abu Dhabi" },
     { code: "DU", name: "Dubai" },
@@ -3904,450 +3886,167 @@ const PersonalInformation = (userDetail) => {
 
             <div className={`step-circle ${step >= 5 ? "active" : ""}`}>5</div>
           </div>
-
           {step === 1 && (
-            <div className="step">
-              <h3>Customer Type?</h3>
-              {/* Customer Type Selection */}
-              <label htmlFor="customerType">
-                Please Select the Customer type which you want.
-              </label>
-              <div className="customer-type-toggle">
-                <input
-                  type="radio"
-                  id="natural"
-                  name="customerType"
-                  value="natural"
-                  checked={formData.customerType === "natural"}
-                  onChange={handleInputChange}
-                  className="radio-input"
-                />
-                <label htmlFor="natural" className="toggle-option">
-                  <img
-                    src={
-                      formData.customerType === "natural"
-                        ? require("../../assets/images/selectednatural.png")
-                        : require("../../assets/images/unselectednatural.png")
-                    }
-                    alt="Natural Person"
-                    className="toggle-image"
-                  />
-                </label>
+            // <div className="step">
+            //   <h3>Customer Type?</h3>
+            //   {/* Customer Type Selection */}
+            //   <label htmlFor="customerType">
+            //     Please Select the Customer type which you want.
+            //   </label>
+            //   <div className="customer-type-toggle">
+            //     <input
+            //       type="radio"
+            //       id="natural"
+            //       name="customerType"
+            //       value="natural"
+            //       checked={formData.customerType === "natural"}
+            //       onChange={handleInputChange}
+            //       className="radio-input"
+            //     />
+            //     <label htmlFor="natural" className="toggle-option">
+            //       <img
+            //         src={
+            //           formData.customerType === "natural"
+            //             ? require("../../assets/images/selectednatural.png")
+            //             : require("../../assets/images/unselectednatural.png")
+            //         }
+            //         alt="Natural Person"
+            //         className="toggle-image"
+            //       />
+            //     </label>
 
-                <input
-                  type="radio"
-                  id="legal"
-                  name="customerType"
-                  value="legal"
-                  checked={formData.customerType === "legal"}
-                  onChange={handleInputChange}
-                  className="radio-input"
-                />
-                <label htmlFor="legal" className="toggle-option">
-                  <img
-                    src={
-                      formData.customerType === "legal"
-                        ? require("../../assets/images/selectedlegal.png")
-                        : require("../../assets/images/unselectedlegal.png")
-                    }
-                    alt="Legal Entities"
-                    className="toggle-image"
-                  />
-                </label>
-              </div>
+            //     <input
+            //       type="radio"
+            //       id="legal"
+            //       name="customerType"
+            //       value="legal"
+            //       checked={formData.customerType === "legal"}
+            //       onChange={handleInputChange}
+            //       className="radio-input"
+            //     />
+            //     <label htmlFor="legal" className="toggle-option">
+            //       <img
+            //         src={
+            //           formData.customerType === "legal"
+            //             ? require("../../assets/images/selectedlegal.png")
+            //             : require("../../assets/images/unselectedlegal.png")
+            //         }
+            //         alt="Legal Entities"
+            //         className="toggle-image"
+            //       />
+            //     </label>
+            //   </div>
 
-              {errors.customerType && (
-                <p style={{ color: "red" }}>{errors.customerType}</p>
-              )}
-            </div>
+            //   {errors.customerType && (
+            //     <p style={{ color: "red" }}>{errors.customerType}</p>
+            //   )}
+            // </div>
+            <Step1
+              formData={formData}
+              errors={errors}
+              handleInputChange={handleInputChange}
+            />
           )}
-          {/* {step === 2 && (
-            <div className="step">
-              <h3>ID Type ?</h3>
-              <label htmlFor="idType">
-                Please Select the ID type which you want.
-              </label>
-              {formData.customerType === "natural" ? (
-                <select
-                  id="idType"
-                  name="idType"
-                  value={formData.idType}
-                  onChange={handleInputChange}
-                  required
-                >
-                  <option value="">Select ID Type</option>
-
-                  {trIdentifiertypeINDList.map((idTypes) => (
-                    <option
-                      key={idTypes.ROW_ID._text}
-                      value={idTypes.ROW_ID._text}
-                      data-id-type={idTypes.IDType._text}
-                    >
-                      {idTypes.IDType._text}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <select
-                  id="idType"
-                  name="idType"
-                  value={formData.idType}
-                  onChange={handleInputChange}
-                  required
-                >
-                  <option value="">Select ID Type</option>
-                  {identifierType.map((idTypes) => (
-                    <option
-                      key={idTypes.ROW_ID._text}
-                      value={idTypes.ROW_ID._text}
-                      data-id-type={idTypes.IDType._text}
-                    >
-                      {idTypes.IDType._text}
-                    </option>
-                  ))}
-                </select>
-              )}
-              {errors.idType && <p style={{ color: "red" }}>{errors.idType}</p>}
-            </div>
-          )} */}
           {step === 2 && (
-            <div className="step">
-              {formData.customerType === "legal" && (
-                <div className="row">
-                  <h3>Select UAE State</h3>
-                  <label htmlFor="uaeState">Please select the UAE state</label>
-                  <select
-                    id="uaeState"
-                    name="uaeState"
-                    value={formData.uaeState}
-                    onChange={handleInputChange}
-                    required
-                  >
-                    <option value="">Select UAE State</option>
-                    {uaeStatesList.map((state) => (
-                      <option key={state.code} value={state.code}>
-                        {state.name}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.uaeState && (
-                    <p style={{ color: "red" }}>{errors.uaeState}</p>
-                  )}
-                </div>
-              )}
+            // <div className="step">
+            //   {formData.customerType === "legal" && (
+            //     <div className="row">
+            //       <h3>Select UAE State</h3>
+            //       <label htmlFor="uaeState">Please select the UAE state</label>
+            //       <select
+            //         id="uaeState"
+            //         name="uaeState"
+            //         value={formData.uaeState}
+            //         onChange={handleInputChange}
+            //         required
+            //       >
+            //         <option value="">Select UAE State</option>
+            //         {uaeStatesList.map((state) => (
+            //           <option key={state.code} value={state.code}>
+            //             {state.name}
+            //           </option>
+            //         ))}
+            //       </select>
+            //       {errors.uaeState && (
+            //         <p style={{ color: "red" }}>{errors.uaeState}</p>
+            //       )}
+            //     </div>
+            //   )}
 
-              {/* Show ID Type dropdown only if a UAE state has been selected */}
-              {formData.uaeState && (
-                <div className="row">
-                  <h3>ID Type ?</h3>
-                  <label htmlFor="idType">
-                    Please select the ID type you want.
-                  </label>
-                  {formData.customerType === "natural" ? (
-                    <select
-                      id="idType"
-                      name="idType"
-                      value={formData.idType}
-                      onChange={handleInputChange}
-                      required
-                    >
-                      <option value="">Select ID Type</option>
-                      {trIdentifiertypeINDList.map((idTypes) => (
-                        <option
-                          key={idTypes.ROW_ID._text}
-                          value={idTypes.ROW_ID._text}
-                        >
-                          {idTypes.IDType._text}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <select
-                      id="idType"
-                      name="idType"
-                      value={formData.idType}
-                      onChange={handleInputChange}
-                      required
-                    >
-                      <option value="">Select ID Type</option>
-                      {identifierType.map((idTypes) => (
-                        <option
-                          key={idTypes.ROW_ID._text}
-                          value={idTypes.ROW_ID._text}
-                        >
-                          {idTypes.IDType._text}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                  {errors.idType && (
-                    <p style={{ color: "red" }}>{errors.idType}</p>
-                  )}
-                </div>
-              )}
-            </div>
+            //   {/* Show ID Type dropdown only if a UAE state has been selected */}
+            //   {formData.uaeState && (
+            //     <div className="row">
+            //       <h3>ID Type ?</h3>
+            //       <label htmlFor="idType">
+            //         Please select the ID type you want.
+            //       </label>
+            //       {formData.customerType === "natural" ? (
+            //         <select
+            //           id="idType"
+            //           name="idType"
+            //           value={formData.idType}
+            //           onChange={handleInputChange}
+            //           required
+            //         >
+            //           <option value="">Select ID Type</option>
+            //           {trIdentifiertypeINDList.map((idTypes) => (
+            //             <option
+            //               key={idTypes.ROW_ID._text}
+            //               value={idTypes.ROW_ID._text}
+            //             >
+            //               {idTypes.IDType._text}
+            //             </option>
+            //           ))}
+            //         </select>
+            //       ) : (
+            //         <select
+            //           id="idType"
+            //           name="idType"
+            //           value={formData.idType}
+            //           onChange={handleInputChange}
+            //           required
+            //         >
+            //           <option value="">Select ID Type</option>
+            //           {identifierType.map((idTypes) => (
+            //             <option
+            //               key={idTypes.ROW_ID._text}
+            //               value={idTypes.ROW_ID._text}
+            //             >
+            //               {idTypes.IDType._text}
+            //             </option>
+            //           ))}
+            //         </select>
+            //       )}
+            //       {errors.idType && (
+            //         <p style={{ color: "red" }}>{errors.idType}</p>
+            //       )}
+            //     </div>
+            //   )}
+            // </div>
+            <Step2
+              formData={formData}
+              errors={errors}
+              handleInputChange={handleInputChange}
+              uaeStatesList={uaeStatesList}
+              trIdentifiertypeINDList={trIdentifiertypeINDList}
+              identifierType={identifierType}
+            />
           )}
-
           {step === 3 &&
             (console.log("@CHECKING", formData.idType, formData.idTypeName),
             (
-              <>
-                {formData.customerType === "natural" ? (
-                  <div className="row justify-content-center">
-                    <h3>{formData.idTypeName}</h3>
-                    {formData.idTypeName !== "Passport" ? (
-                      <>
-                        <div className="col-md-4">
-                          <div className="card-body text-center">
-                            <UploadContainer>
-                              <UploadLabel htmlFor="idFrontStep3">
-                                <Input
-                                  type="file"
-                                  id="idFrontStep3"
-                                  name="idFrontStep3"
-                                  capture="environment"
-                                  accept="image/*"
-                                  onChange={handleUploadFileChange}
-                                  style={{ display: "none" }}
-                                  disabled={!!selectedIDFrontCroppedImage}
-                                />
-                                <div className="upload-content">
-                                  <img
-                                    src={
-                                      selectedIDFrontCroppedImage
-                                        ? require("../../assets/images/selectedidfront.png")
-                                        : require("../../assets/images/unselectedidfront.png")
-                                    }
-                                    alt="ID Front Icon"
-                                    className="icon-image"
-                                  />
-                                  {/* <h5 className="my-3">Front</h5> */}
-                                </div>
-                              </UploadLabel>
-                            </UploadContainer>
-                            {selectedIDFrontCroppedImage && (
-                              <img
-                                src={selectedIDFrontCroppedImage}
-                                alt="Selected ID Front"
-                                className="id-preview"
-                              />
-                            )}
-                            {!selectedIDFrontCroppedImage && (
-                              <p style={{ color: "red" }}>
-                                {errors.idFrontStep3}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="col-md-4">
-                          <div className="card-body text-center">
-                            <UploadContainer>
-                              <UploadLabel htmlFor="idBackStep3">
-                                <Input
-                                  type="file"
-                                  id="idBackStep3"
-                                  name="idBackStep3"
-                                  capture="environment"
-                                  accept="image/*"
-                                  onChange={
-                                    selectedIDFrontCroppedImage
-                                      ? handleIDBACKuploadFileChange
-                                      : () =>
-                                          alert("Please upload ID Front first")
-                                  }
-                                  style={{ display: "none" }}
-                                  disabled={!!selectedIDBackImage}
-                                />
-                                <div className="upload-content">
-                                  <img
-                                    src={
-                                      selectedIDBackImage
-                                        ? require("../../assets/images/selectedidback.png")
-                                        : require("../../assets/images/unselectedidback.png")
-                                    }
-                                    alt="ID Front Icon"
-                                    className="icon-image"
-                                  />
-                                  {/* <h5 className="my-3">Back</h5> */}
-                                </div>
-                              </UploadLabel>
-                            </UploadContainer>
-                            {selectedIDBackImage && (
-                              <img
-                                src={selectedIDBackImage}
-                                alt="Selected ID Back"
-                                className="id-preview"
-                              />
-                            )}
-                            {!selectedIDBackImage && (
-                              <p style={{ color: "red" }}>
-                                {errors.idBackStep3}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="col-md-4">
-                          <div className="card-body text-center">
-                            <UploadContainer>
-                              <UploadLabel
-                                htmlFor="idFrontStep3"
-                                // className="img-thumbnail"
-                              >
-                                <Input
-                                  type="file"
-                                  id="idFrontStep3"
-                                  name="idFrontStep3"
-                                  capture="environment"
-                                  accept="image/*"
-                                  onChange={handleUploadFileChange}
-                                  style={{ display: "none" }}
-                                  disabled={!!selectedIDFrontCroppedImage}
-                                />
-                                <div className="upload-content">
-                                  <img
-                                    src={
-                                      selectedIDFrontCroppedImage
-                                        ? require("../../assets/images/selectedfront.png")
-                                        : require("../../assets/images/unselectedfront.png")
-                                    }
-                                    alt="ID Front Icon"
-                                    className="icon-image"
-                                  />
-                                </div>
-                              </UploadLabel>
-                            </UploadContainer>
-                            {selectedIDFrontCroppedImage && (
-                              <img
-                                src={selectedIDFrontCroppedImage}
-                                alt="Selected ID Front"
-                                className="id-preview"
-                              />
-                            )}
-                            {!selectedIDFrontCroppedImage && (
-                              <p style={{ color: "red" }}>
-                                {errors.idFrontStep3}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                ) : (
-                  <div className="row justify-content-center">
-                    <h3>{formData.idTypeName}</h3>
-                    <>
-                      <div className="row">
-                        <div className="col-md-4">
-                          <div className="card-body text-center">
-                            <UploadContainer>
-                              <UploadLabel htmlFor="passportFrontStep3">
-                                <Input
-                                  type="file"
-                                  id="passportFrontStep3"
-                                  name="passportFrontStep3"
-                                  accept=".pdf"
-                                  onChange={handleUploadPDFFileChange}
-                                  style={{ display: "none" }}
-                                  disabled={
-                                    !!selectedPDFFile ||
-                                    !!selectedIDFrontCroppedImage
-                                  }
-                                />
-                                <div className="upload-content">
-                                  <img
-                                    src={
-                                      selectedPDFFile
-                                        ? require("../../assets/images/selectedpdf.png")
-                                        : require("../../assets/images/unselectedpdf.png")
-                                    }
-                                    alt="ID Front Icon"
-                                    className="icon-image"
-                                  />
-                                </div>
-                              </UploadLabel>
-                            </UploadContainer>
-                            {selectedPDFFile && (
-                              <p className="">
-                                {formData.idTypeName} uploaded.
-                              </p>
-                            )}
-                            {!selectedPDFFile && (
-                              <p style={{ color: "red" }}>
-                                {errors.passportFrontStep3}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="d-flex align-items-center justify-content-center col-md-4">
-                          <span
-                            style={{ fontSize: "20px", fontWeight: "bold" }}
-                          >
-                            OR
-                          </span>
-                        </div>
-
-                        <div className="col-md-4">
-                          <div className="card-body text-center">
-                            <UploadContainer>
-                              <UploadLabel htmlFor="idFrontStep3">
-                                <Input
-                                  type="file"
-                                  id="idFrontStep3"
-                                  name="idFrontStep3"
-                                  capture="environment"
-                                  accept="image/*"
-                                  onChange={handleUploadPDFIMGFileChange}
-                                  style={{ display: "none" }}
-                                  disabled={
-                                    !!selectedPDFFile ||
-                                    !!selectedIDFrontCroppedImage
-                                  } // Disable if PDF or image is selected
-                                />
-                                <div className="upload-content">
-                                  <img
-                                    src={
-                                      selectedIDFrontCroppedImage
-                                        ? require("../../assets/images/selecteduploadimg.png")
-                                        : require("../../assets/images/unselecteduploadimg.png")
-                                    }
-                                    alt="ID Front Icon"
-                                    className="icon-image"
-                                  />
-                                </div>
-                              </UploadLabel>
-                            </UploadContainer>
-                            {selectedIDFrontCroppedImage && (
-                              <p className="">
-                                {formData.idTypeName} uploaded.
-                              </p>
-                            )}
-                            {selectedIDFrontCroppedImage && (
-                              <img
-                                src={selectedIDFrontCroppedImage}
-                                alt="Selected ID Front"
-                                className="id-preview"
-                              />
-                            )}
-                            {!selectedIDFrontCroppedImage && (
-                              <p style={{ color: "red" }}>
-                                {errors.idFrontStep3}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </>
-                  </div>
-                )}
-              </>
+              <Step3
+                formData={formData}
+                errors={errors}
+                handleUploadFileChange={handleUploadFileChange}
+                handleIDBACKuploadFileChange={handleIDBACKuploadFileChange}
+                handleUploadPDFFileChange={handleUploadPDFFileChange}
+                handleUploadPDFIMGFileChange={handleUploadPDFIMGFileChange}
+                selectedIDFrontCroppedImage={selectedIDFrontCroppedImage}
+                selectedIDBackImage={selectedIDBackImage}
+                selectedPDFFile={selectedPDFFile}
+              />
             ))}
-
           {step === 4 && (
             <div className="step">
               <h3
@@ -5163,7 +4862,6 @@ const PersonalInformation = (userDetail) => {
               </div>{" "}
             </div>
           )}
-
           {step === 5 && (
             <>
               {formData.customerType === "legal" ? (
@@ -6422,36 +6120,6 @@ const PersonalInformation = (userDetail) => {
                                     }} // Basic styling
                                   />
                                 </div>
-                                {/* <div className="form-field">
-                                  <label htmlFor="ubodualNationality">
-                                    Dual Nationality*:
-                                  </label>
-                                  <select
-                                    id="ubodualNationality"
-                                    name="ubodualNationality"
-                                    value={formData.ubodualNationality}
-                                    onChange={handleInputChange}
-                                    required
-                                    style={{
-                                      width: "100%",
-                                      padding: "8px",
-                                      margin: "5px 0",
-                                      border: "1px solid #ccc",
-                                      borderRadius: "4px",
-                                    }} // Basic styling
-                                  >
-                                    <option value="">Select a Country</option>
-
-                                    {countryList.map((countries) => (
-                                      <option
-                                        key={countries.CountryID._text}
-                                        value={countries.CUBF._text}
-                                      >
-                                        {countries.CountryName._text}
-                                      </option>
-                                    ))}
-                                  </select>
-                                </div> */}
                               </div>
                               <div className="form-row">
                                 <div className="form-field">
