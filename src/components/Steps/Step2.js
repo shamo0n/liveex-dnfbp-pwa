@@ -9,8 +9,12 @@ const Step2 = ({
   trIdentifiertypeINDList,
   identifierType,
 }) => {
+  console.log("Form Data:", formData);
+  console.log("Natural ID Type List:", trIdentifiertypeINDList);
+
   return (
     <div className="step">
+      {/* UAE State Dropdown - Only for legal customer type */}
       {formData.customerType === "legal" && (
         <div className="row">
           <h3>Select UAE State</h3>
@@ -33,48 +37,61 @@ const Step2 = ({
         </div>
       )}
 
-      {/* Show ID Type dropdown only if a UAE state has been selected */}
-      {formData.uaeState && (
+      {/* ID Type Dropdown */}
+      {/* For legal customers, show the ID Type section only after selecting a UAE state */}
+      {formData.customerType === "legal" && formData.uaeState && (
         <div className="row">
           <h3>ID Type ?</h3>
           <label htmlFor="idType">Please select the ID type you want.</label>
-          {formData.customerType === "natural" ? (
-            <select
-              id="idType"
-              name="idType"
-              value={formData.idType}
-              onChange={handleInputChange}
-              required
-            >
-              <option value="">Select ID Type</option>
-              {trIdentifiertypeINDList.map((idTypes) => (
-                <option
-                  key={idTypes.ROW_ID._text}
-                  value={idTypes.ROW_ID._text}
-                >
+          <select
+            id="idType"
+            name="idType"
+            value={formData.idType}
+            onChange={handleInputChange}
+            required
+          >
+            <option value="">Select ID Type</option>
+            {identifierType && identifierType.length > 0 ? (
+              identifierType.map((idTypes) => (
+                <option key={idTypes.ROW_ID._text} value={idTypes.ROW_ID._text}>
                   {idTypes.IDType._text}
                 </option>
-              ))}
-            </select>
-          ) : (
-            <select
-              id="idType"
-              name="idType"
-              value={formData.idType}
-              onChange={handleInputChange}
-              required
-            >
-              <option value="">Select ID Type</option>
-              {identifierType.map((idTypes) => (
-                <option
-                  key={idTypes.ROW_ID._text}
-                  value={idTypes.ROW_ID._text}
-                >
+              ))
+            ) : (
+              <option value="" disabled>
+                No ID types available
+              </option>
+            )}
+          </select>
+          {errors.idType && <p style={{ color: "red" }}>{errors.idType}</p>}
+        </div>
+      )}
+
+      {/* For Natural Customers, Display ID Type Dropdown Immediately */}
+      {formData.customerType === "natural" && (
+        <div className="row">
+          <h3>ID Type ?</h3>
+          <label htmlFor="idType">Please select the ID type you want.</label>
+          <select
+            id="idType"
+            name="idType"
+            value={formData.idType}
+            onChange={handleInputChange}
+            required
+          >
+            <option value="">Select ID Type</option>
+            {trIdentifiertypeINDList && trIdentifiertypeINDList.length > 0 ? (
+              trIdentifiertypeINDList.map((idTypes) => (
+                <option key={idTypes.ROW_ID._text} value={idTypes.ROW_ID._text}>
                   {idTypes.IDType._text}
                 </option>
-              ))}
-            </select>
-          )}
+              ))
+            ) : (
+              <option value="" disabled>
+                No ID types available
+              </option>
+            )}
+          </select>
           {errors.idType && <p style={{ color: "red" }}>{errors.idType}</p>}
         </div>
       )}
