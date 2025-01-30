@@ -54,19 +54,29 @@ const VerificationPage = () => {
   useEffect(() => {
     const checkUrlAndFetchDetails = async () => {
       try {
-        console.log("location.search:", location.search);
+        // console.log("location.search:", location.search);
         const searchParams = new URLSearchParams(location.search); // Get URL search params
-        console.log("@USEsearchParams", searchParams);
+        // console.log("@USEsearchParams", searchParams);
 
         const id = searchParams.get("ID"); // Extract the `ID` parameter from the URL
         console.log("@USEid", id);
 
         if (!id) {
-          console.log("ID not found in URL");
+          // console.log("ID not found in URL");
           setIsIdAvailable(false); // If no ID in the URL, mark as unavailable
         } else {
-          console.log("ID from URL:", id);
-          await fetchCompanyDetails(id); // Fetch company details if `ID` exists
+          // console.log("ID from URL:", id);
+          // Split the `ID` value into `companyID` and `agentID`
+          const [companyID, agentID] = id.split("?");
+          console.log("Company ID:", companyID);
+          console.log("Agent ID:", agentID);
+
+          if (!companyID || !agentID) {
+            console.error("Missing companyID or agentID after splitting");
+            setIsIdAvailable(false);
+            return;
+          }
+          await fetchCompanyDetails(companyID, agentID);
           setIsIdAvailable(true); // ID found and details fetched
         }
       } catch (error) {
@@ -101,10 +111,10 @@ const VerificationPage = () => {
   const OTP = Math.floor(1000 + Math.random() * 9000).toString();
 
   // Handle the company details API call
-  const fetchCompanyDetails = async (companyId) => {
+  const fetchCompanyDetails = async (companyID, agentID) => {
     const body = {
-      COMPANY_GID: companyId,
-      AGENT_GID: "32331E2F-006A-40C4-9D86-45511B5775BE",
+      COMPANY_GID: companyID,
+      AGENT_GID: agentID,
       Body: "",
     };
 

@@ -3,8 +3,8 @@ import XMLParser from "react-xml-parser";
 import { dateformatted } from "../utils/util";
 
 export const Constants = {
-  API: "https://liveexshield.com/DNFBPS_LIVE_API/DNFBPS_API.asmx",
-  // API: "http://localhost:49987/LiveExShieldOnBoarding/ApiFunctions.asmx", //local
+  API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
+
 };
 
 const soapXMLMain = (body) => {
@@ -46,7 +46,7 @@ export const GET_COMPANY_DETAILSAPI = (body, myCallback) => {
       <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
       <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
     </GET_COMPANY_DETAILS>`;
-  // console.log(xmlFunction);
+  console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 export const CHECK_CUSTOMER_BY_EMAILAPI = (body, myCallback) => {
