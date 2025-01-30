@@ -50,7 +50,7 @@ const Otp = () => {
     // Log the values for verification
     // console.log(`Email: ${email}`);
     // console.log(`Phone Number: ${phoneNumber}`);
-    console.log(`Entered OTP: ${enteredOtp}`);
+    // console.log(`Entered OTP: ${enteredOtp}`);
 
     // Verify the OTP
     if (enteredOtp === OTP) {

@@ -59,7 +59,7 @@ const VerificationPage = () => {
         // console.log("@USEsearchParams", searchParams);
 
         const id = searchParams.get("ID"); // Extract the `ID` parameter from the URL
-        console.log("@USEid", id);
+        // console.log("@USEid", id);
 
         if (!id) {
           // console.log("ID not found in URL");
@@ -68,8 +68,8 @@ const VerificationPage = () => {
           // console.log("ID from URL:", id);
           // Split the `ID` value into `companyID` and `agentID`
           const [companyID, agentID] = id.split("?");
-          console.log("Company ID:", companyID);
-          console.log("Agent ID:", agentID);
+          // console.log("Company ID:", companyID);
+          // console.log("Agent ID:", agentID);
 
           if (!companyID || !agentID) {
             console.error("Missing companyID or agentID after splitting");
@@ -433,7 +433,7 @@ const VerificationPage = () => {
             <h2 className="welcome-text">Welcome to</h2>
             <h1 className="app-name">DIGITAL ONBOARDING</h1>
             <h1 className="app-name">COMPLYFIN </h1>
-            <h1 className="app-name">
+            <h1 className="comp-app-name">
               {companyDetails?.companyName || ""}
             </h1>{" "}
             <img

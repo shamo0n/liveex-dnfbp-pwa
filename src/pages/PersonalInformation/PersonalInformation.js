@@ -299,23 +299,23 @@ const PersonalInformation = (userDetail) => {
     }
 
     if (response) {
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.FirstName?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
-      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
-      console.log(
-        "@LOGS>>>>>>>><<<<<<<<<<<<",
-        response.DateOfExpiration?.content
-      );
-      console.log(
-        "@LOGS>>>>>>>><<<<<<<<<<<<",
-        response.DocumentNumber?.content
-      );
-      console.log(
-        "@LOGS>>>>>>>><<<<<<<<<<<<",
-        response.DocumentNumber?.content
-      );
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.FirstName?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
+      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
+      // console.log(
+      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
+      //   response.DateOfExpiration?.content
+      // );
+      // console.log(
+      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
+      //   response.DocumentNumber?.content
+      // );
+      // console.log(
+      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
+      //   response.DocumentNumber?.content
+      // );
 
       setFormData((prevFormData) => ({
         ...prevFormData,

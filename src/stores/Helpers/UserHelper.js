@@ -21,8 +21,7 @@ export const colors = {
 // };
 
 export const URL = {
-  API: "https://liveexshield.com/DNFBPS_LIVE_API/DNFBPS_API.asmx",
-  // API: "http://localhost:49987/LiveExShieldOnBoarding/ApiFunctions.asmx", //local
+  API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
 };
 // export const termsAndCondition =
 //   'https://amman.circuitcomputer.com/RemitexAPI/TermsnCondition.aspx';

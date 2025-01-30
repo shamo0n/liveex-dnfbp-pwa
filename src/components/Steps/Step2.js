@@ -9,8 +9,8 @@ const Step2 = ({
   trIdentifiertypeINDList,
   identifierType,
 }) => {
-  console.log("Form Data:", formData);
-  console.log("Natural ID Type List:", trIdentifiertypeINDList);
+  // console.log("Form Data:", formData);
+  // console.log("Natural ID Type List:", trIdentifiertypeINDList);
 
   return (
     <div className="step">
