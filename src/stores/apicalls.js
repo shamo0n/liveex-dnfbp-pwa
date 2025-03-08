@@ -3,6 +3,7 @@ import XMLParser from "react-xml-parser";
 import { dateformatted } from "../utils/util";
 
 export const Constants = {
+  ////////////////////////LiveEx_DNFBPS_Digital_API//////////////////////
   API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
 
 };
@@ -46,19 +47,6 @@ export const GET_COMPANY_DETAILSAPI = (body, myCallback) => {
       <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
       <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
     </GET_COMPANY_DETAILS>`;
-  console.log(xmlFunction);
-  axiosCall(xmlFunction, myCallback);
-};
-export const CHECK_CUSTOMER_BY_EMAILAPI = (body, myCallback) => {
-  const xmlFunction = `
-    <CHECK_CUSTOMER_BY_EMAIL xmlns="http://tmsapi.org/">
-      <Obj_Login>
-        <CompanyCode>${body.CompanyCode}</CompanyCode>
-        <UserName>${body.UserName}</UserName>
-        <Password>${body.Password}</Password>
-      </Obj_Login>
-      <strEmail>${body.strEmail}</strEmail>
-    </CHECK_CUSTOMER_BY_EMAIL>`;
   // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
@@ -79,6 +67,32 @@ export const SENT_MAILAPI = (body, myCallback) => {
         <Body>${body.Body}</Body>
       </Obj_OTP>
     </SENT_MAIL>`;
+  // console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
+export const CHECK_CUSTOMER_BY_EMAILAPI = (body, myCallback) => {
+  const xmlFunction = `
+    <CHECK_CUSTOMER_BY_EMAIL xmlns="http://tmsapi.org/">
+      <Obj_Login>
+        <CompanyCode>${body.CompanyCode}</CompanyCode>
+        <UserName>${body.UserName}</UserName>
+        <Password>${body.Password}</Password>
+      </Obj_Login>
+      <strEmail>${body.strEmail}</strEmail>
+    </CHECK_CUSTOMER_BY_EMAIL>`;
+  console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
+export const CHECK_CUSTOMER_BY_EMAIL_IIAPI = (body, myCallback) => {
+  const xmlFunction = `
+    <CHECK_CUSTOMER_BY_EMAIL_II xmlns="http://tmsapi.org/">
+      <Obj_Login>
+        <CompanyCode>${body.CompanyCode}</CompanyCode>
+        <UserName>${body.UserName}</UserName>
+        <Password>${body.Password}</Password>
+      </Obj_Login>
+      <strEmail>${body.strEmail}</strEmail>
+    </CHECK_CUSTOMER_BY_EMAIL_II>`;
   // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
@@ -154,6 +168,73 @@ export const SAVE_CUSTOMER_LEGALAPI = (body, myCallback) => {
         <CS_JURISDICTION>${body.CS_JURISDICTION}</CS_JURISDICTION>
       </Obj_CS>
     </SAVE_CUSTOMER_LEGAL>`;
+  // console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
+export const SAVE_CUSTOMER_INDIVIDUAL_IIAPI = (body, myCallback) => {
+  const xmlFunction = `<SAVE_CUSTOMER_INDIVIDUAL_II xmlns="http://tmsapi.org/">
+      <CUSTOMER_GID_L>${body.CUSTOMER_GID_L}</CUSTOMER_GID_L>
+      <COMPANY_GID_L>${body.COMPANY_GID_L}</COMPANY_GID_L>
+      <AGENT_GID_L>${body.AGENT_GID_L}</AGENT_GID_L>
+      <Obj_CS>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <CS_FIRST_NAME>${body.CS_FIRST_NAME}</CS_FIRST_NAME>
+        <CS_LAST_NAME>${body.CS_LAST_NAME}</CS_LAST_NAME>
+        <CS_DATE_OF_BIRTH>${body.CS_DATE_OF_BIRTH}</CS_DATE_OF_BIRTH>
+        <CS_CNTRY_OF_NAT>${body.CS_CNTRY_OF_NAT}</CS_CNTRY_OF_NAT>
+        <CS_ID_TYPE>${body.CS_ID_TYPE}</CS_ID_TYPE>
+        <CS_ID_NUMBER>${body.CS_ID_NUMBER}</CS_ID_NUMBER>
+        <CS_ISSUE_DATE>${body.CS_ISSUE_DATE}</CS_ISSUE_DATE>
+        <CS_EXPIRY_DATE>${body.CS_EXPIRY_DATE}</CS_EXPIRY_DATE>
+        <CS_SOF>${body.CS_SOF}</CS_SOF>
+        <CS_EMAIL>${body.CS_EMAIL}</CS_EMAIL>
+        <CS_PHONE>${body.CS_PHONE}</CS_PHONE>
+        <CS_ADDRESS>${body.CS_ADDRESS}</CS_ADDRESS>
+        <CS_OCCUPATION>${body.CS_OCCUPATION}</CS_OCCUPATION>
+        <CS_SOW>${body.CS_SOW}</CS_SOW>
+        <CS_PEP>${body.CS_PEP}</CS_PEP>
+        <CS_CITY>${body.CS_CITY}</CS_CITY>
+        <CS_RESIDENCY_STATUS>${body.CS_RESIDENCY_STATUS}</CS_RESIDENCY_STATUS>
+        <CS_COUNTRY_OF_BIRTH>${body.CS_COUNTRY_OF_BIRTH}</CS_COUNTRY_OF_BIRTH>
+        <CS_CNTRY_OF_DUAL_NATIONALITY>${body.CS_CNTRY_OF_DUAL_NATIONALITY}</CS_CNTRY_OF_DUAL_NATIONALITY>
+        <CS_PROFESSION>${body.CS_PROFESSION}</CS_PROFESSION>
+        <CS_CHANNEL>2</CS_CHANNEL>
+      </Obj_CS>
+    </SAVE_CUSTOMER_INDIVIDUAL_II>`;
+  // console.log(xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
+export const SAVE_CUSTOMER_LEGAL_IIAPI = (body, myCallback) => {
+  const xmlFunction = `<SAVE_CUSTOMER_LEGAL_II xmlns="http://tmsapi.org/">
+      <CUSTOMER_GID_L>${body.CUSTOMER_GID_L}</CUSTOMER_GID_L>
+      <COMPANY_GID_L>${body.COMPANY_GID_L}</COMPANY_GID_L>
+      <AGENT_GID_L>${body.AGENT_GID_L}</AGENT_GID_L>
+      <Obj_CS>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <CS_LEGAL_NAME>${body.CS_LEGAL_NAME}</CS_LEGAL_NAME>
+        <CS_DATE_OF_INC>${body.CS_DATE_OF_INC}</CS_DATE_OF_INC>
+        <CS_CNTRY_OF_INC>${body.CS_CNTRY_OF_INC}</CS_CNTRY_OF_INC>
+        <CS_LICENSE_TYPE>${body.CS_LICENSE_TYPE}</CS_LICENSE_TYPE>
+        <CS_ID_NUMBER>${body.CS_ID_NUMBER}</CS_ID_NUMBER>
+        <CS_ISSUE_DATE>${body.CS_ISSUE_DATE}</CS_ISSUE_DATE>
+        <CS_EXPIRY_DATE>${body.CS_EXPIRY_DATE}</CS_EXPIRY_DATE>
+        <CS_SOF>${body.CS_SOF}</CS_SOF>
+        <CS_EMAIL>${body.CS_EMAIL}</CS_EMAIL>
+        <CS_PHONE>${body.CS_PHONE}</CS_PHONE>
+        <CS_ADDRESS>${body.CS_ADDRESS}</CS_ADDRESS>
+        <CS_CITY>${body.CS_CITY}</CS_CITY>
+        <CS_TRN_NUMBER>${body.CS_TRN_NUMBER}</CS_TRN_NUMBER>
+        <CS_ADDRESS_EXPIRY_DATE>${body.CS_ADDRESS_EXPIRY_DATE}</CS_ADDRESS_EXPIRY_DATE>
+        <CS_MANAGEMENT_COMPANY>${body.CS_MANAGEMENT_COMPANY}</CS_MANAGEMENT_COMPANY>
+        <CS_BS_ACTICITY>${body.CS_BS_ACTICITY}</CS_BS_ACTICITY>
+        <CS_OP_CNTRY>${body.CS_OP_CNTRY}</CS_OP_CNTRY>
+        <CS_OTHER_DETAILS>${body.CS_OTHER_DETAILS}</CS_OTHER_DETAILS>
+        <CS_CNTRY_OF_SOF>${body.CS_CNTRY_OF_SOF}</CS_CNTRY_OF_SOF>
+        <CS_RESIDENCY_STATUS>${body.CS_RESIDENCY_STATUS}</CS_RESIDENCY_STATUS>
+        <CS_LICENSE_CATEGORY>${body.CS_LICENSE_CATEGORY}</CS_LICENSE_CATEGORY>
+        <CS_JURISDICTION>${body.CS_JURISDICTION}</CS_JURISDICTION>
+      </Obj_CS>
+    </SAVE_CUSTOMER_LEGAL_II>`;
   // console.log(xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
@@ -554,6 +635,206 @@ export const GETCOMPDETAILS = (myCallback) => {
   const xmlFunction = `<get_Comp_Details xmlns="http://tempuri.org/" />
   `;
   // console.log("XMLLLLL", xmlFunction);
+  axiosCall(xmlFunction, myCallback);
+};
+
+export const GET_COMP_N_CUSTOMER_DETAILSAPI = (body, myCallback) => {
+  const xmlFunction = `<GET_COMP_N_CUSTOMER_DETAILS xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+      <L_CUSTOMER_GID>${body.L_CUSTOMER_GID}</L_CUSTOMER_GID>
+      <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
+      <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
+    </GET_COMP_N_CUSTOMER_DETAILS>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const GET_DueDiligenceTypes_E_KYCAPI = (body, myCallback) => {
+  const xmlFunction = `<GET_DueDiligenceTypes_E_KYC xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+    </GET_DueDiligenceTypes_E_KYC>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const GET_KYC_REALATIONSAPI = (body, myCallback) => {
+  const xmlFunction = `<GET_KYC_REALATIONS xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+      <L_CUSTOMER_GID>${body.L_CUSTOMER_GID}</L_CUSTOMER_GID>
+      <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
+      <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
+      <isOnlyRemaining>${body.isOnlyRemaining}</isOnlyRemaining>
+    </GET_KYC_REALATIONS>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const GET_CUSTOMER_KYC_QUESTIONS_E_KYCAPI = (body, myCallback) => {
+  const xmlFunction = `<GET_CUSTOMER_KYC_QUESTIONS_E_KYC xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+      <nDueDiligenceType>${body.nDueDiligenceType}</nDueDiligenceType>
+      <nEntity>${body.nEntity}</nEntity>
+      <REF_TYP_ID>${body.REF_TYP_ID}</REF_TYP_ID>
+      <REFERENCE_GID>${body.REFERENCE_GID}</REFERENCE_GID>
+      <L_CUSTOMER_GID>${body.L_CUSTOMER_GID}</L_CUSTOMER_GID>
+      <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
+      <AGENT_GID>${body.AGENT_GID}</AGENT_GID>zz
+    </GET_CUSTOMER_KYC_QUESTIONS_E_KYC>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const GET_CUSTOMER_KYC_QUESTIONSAPI = (body, myCallback) => {
+  const xmlFunction = `<GET_CUSTOMER_KYC_QUESTIONS xmlns="http://tmsapi.org/">
+      <Obj_Login>
+        <CompanyCode>${body.CompanyCode}</CompanyCode>
+        <UserName>${body.UserName}</UserName>
+        <Password>${body.Password}</Password>
+      </Obj_Login>
+      <ObjShortCustomer>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortCustomer>
+      <ObjShortShareholderLegal>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <Name>${body.Name}</Name>
+        <LicenseNumber>${body.LicenseNumber}</LicenseNumber>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortShareholderLegal>
+      <ObjShortShareholderIndividual>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <Name>${body.Name}</Name>
+        <IdNumber>${body.IdNumber}</IdNumber>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortShareholderIndividual>
+      <ObjShortShareholderTrust>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <Name>${body.Name}</Name>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortShareholderTrust>
+      <ObjShortDirector>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <Name>${body.Name}</Name>
+        <IdNumber>${body.IdNumber}</IdNumber>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortDirector>
+      <ObjShortUBO>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <Name>${body.Name}</Name>
+        <IdNumber>${body.IdNumber}</IdNumber>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortUBO>
+      <ObjShortBANK>
+        <CS_CORE_SYS_ID>${body.CS_CORE_SYS_ID}</CS_CORE_SYS_ID>
+        <Name>${body.Name}</Name>
+        <AccountNumber>${body.AccountNumber}</AccountNumber>
+        <DueDiligenceType>${body.DueDiligenceType}</DueDiligenceType>
+      </ObjShortBANK>
+    </GET_CUSTOMER_KYC_QUESTIONS>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const SAVE_DOCUMENT_E_KYCAPI = (body, myCallback) => {
+  const xmlFunction = `<SAVE_DOCUMENT_E_KYC xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+      <Obj_Docs>
+        <DocumentSave_E_KYC>
+          <CUSTOMER_GID>${body.CUSTOMER_GID}</CUSTOMER_GID>
+          <Document_NO>${body.Document_NO}</Document_NO>
+          <Document_issue_Date>${body.Document_issue_Date}</Document_issue_Date>
+          <Document_expiry_Date>${body.Document_expiry_Date}</Document_expiry_Date>
+          <doc_MASTER_DETAILS>${body.doc_MASTER_DETAILS}</doc_MASTER_DETAILS>
+          <remarks>${body.remarks}</remarks>
+          <doc_name>${body.doc_name}</doc_name>
+          <doc_Byte>${body.doc_Byte}</doc_Byte>
+          <doc_Base64>${body.doc_Base64}</doc_Base64>
+        </DocumentSave_E_KYC>
+      </Obj_Docs>
+    </SAVE_DOCUMENT_E_KYC>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const SAVE_CUSTOMER_DOCUMENT_IIAPI = (body, myCallback) => {
+  const xmlFunction = `<SAVE_CUSTOMER_DOCUMENT_II xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+      <Obj_Docs>
+        <DocumentSave_II>
+          <CUSTOMER_GID>${body.CUSTOMER_GID}</CUSTOMER_GID>
+          <Document_NO>${body.Document_NO}</Document_NO>
+          <Document_issue_Date>${body.Document_issue_Date}</Document_issue_Date>
+          <Document_expiry_Date>${body.Document_expiry_Date}</Document_expiry_Date>
+          <doc_MASTER_DETAILS>${body.doc_MASTER_DETAILS}</doc_MASTER_DETAILS>
+          <remarks>${body.remarks}</remarks>
+          <doc_name>${body.doc_name}</doc_name>
+          <doc_Base64>${body.doc_Base64}</doc_Base64>
+          <nDocId>${body.nDocId}</nDocId>
+          <filePath>${body.filePath}</filePath>
+        </DocumentSave_II>
+      </Obj_Docs>
+    </SAVE_CUSTOMER_DOCUMENT_II>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const UPDATE_KYC_STATUSAPI = (body, myCallback) => {
+  const xmlFunction = `<UPDATE_KYC_STATUS xmlns="http://tmsapi.org/">
+      <E_KYC_KEY>${body.E_KYC_KEY}</E_KYC_KEY>
+      <KYC_STATUS_ID>${body.KYC_STATUS_ID}</KYC_STATUS_ID>
+      <L_CUSTOMER_GID>${body.L_CUSTOMER_GID}</L_CUSTOMER_GID>
+      <COMPANY_GID>${body.COMPANY_GID}</COMPANY_GID>
+      <AGENT_GID>${body.AGENT_GID}</AGENT_GID>
+    </UPDATE_KYC_STATUS>`;
+  // console.log("XMLLLLL", xmlFunction);
+  // console.log(body);
+  axiosCall(xmlFunction, myCallback);
+};
+export const SAVE_CUSTOMER_KYC_ANSWERS_E_KYCAPI = (body, myCallback) => {
+  // console.log("@FFFFFFFFFFFFFFFF", body.kycQstns);
+  // console.log("@FFFFFFFFFFFFFFFF", body.kycQstns);
+
+  const xmlFunction = `
+    <SAVE_CUSTOMER_KYC_ANSWERS_E_KYC xmlns="http://tmsapi.org/">
+  <E_KYC_KEY>${body.E_KYC_KEY || ""}</E_KYC_KEY>
+  <nDueDiligenceType>${body.nDueDiligenceType || ""}</nDueDiligenceType>
+  <nEntity>${body.nEntity || ""}</nEntity>
+  <REF_TYP_ID>${body.REF_TYP_ID || ""}</REF_TYP_ID>
+  <REFERENCE_GID>${body.REFERENCE_GID || ""}</REFERENCE_GID>
+  <L_CUSTOMER_GID>${body.L_CUSTOMER_GID || ""}</L_CUSTOMER_GID>
+  <COMPANY_GID>${body.COMPANY_GID || ""}</COMPANY_GID>
+  <AGENT_GID>${body.AGENT_GID || ""}</AGENT_GID>
+  <kycQstns>
+    ${body.kycQstns
+      ?.map(
+        (category) => `
+      <KYCQstnCategory>
+        <CategoryGID>${category.CategoryGID || ""}</CategoryGID>
+        <Category>${category.Category || ""}</Category>
+        ${category.questions
+          ?.map(
+            (question) => `
+          <KYCQstnDetails>
+            <QuestionGID>${question.QuestionGID || ""}</QuestionGID>
+            <Question>${question.Question || ""}</Question>
+            <Yes>${question.Yes}</Yes>
+            <No>${question.No}</No>
+            <NA>${question.NA}</NA>
+            <Notes>${question.Notes}</Notes>
+          </KYCQstnDetails>
+        `
+          )
+          .join("")}
+      </KYCQstnCategory>
+    `
+      )
+      .join("")}
+  </kycQstns>
+</SAVE_CUSTOMER_KYC_ANSWERS_E_KYC>
+
+  `;
+
+  // console.log("Generated XML:", xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 

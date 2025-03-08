@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "./PersonalInformation.css";
 import {
   Input,
@@ -20,12 +20,16 @@ import {
   GET_LOV_DATA_TABLESAPI,
   SAVE_BankAPI,
   SAVE_CUSTOMER_INDIVIDUALAPI,
+  SAVE_CUSTOMER_INDIVIDUAL_IIAPI,
   SAVE_CUSTOMER_LEGALAPI,
   SAVE_DIRECTOR_INDAPI,
+  SAVE_DOCUMENT_E_KYCAPI,
   SAVE_DOCUMENTAPI,
   SAVE_SHAREHOLDER_INDAPI,
   SAVE_SHAREHOLDER_TRUSTAPI,
   SAVE_SHAREHOLDERAPI,
+  SAVE_CUSTOMER_LEGAL_IIAPI,
+  SAVE_CUSTOMER_DOCUMENT_IIAPI,
 } from "../../stores/apicalls";
 import { connect } from "react-redux";
 import { dateFor, dateFormat } from "../../utils/util";
@@ -33,10 +37,9 @@ import axios from "axios";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
 import { colors } from "../../stores/Helpers/UserHelper";
-import { useAuth } from "../../Contexts/AuthContext";
+import { AuthContext, useAuth } from "../../Contexts/AuthContext";
 import Step1 from "../../components/Steps/Step1";
 import Step2 from "../../components/Steps/Step2";
-import Step3 from "../../components/Steps/Step3";
 
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
@@ -63,16 +66,23 @@ const PersonalInformation = (userDetail) => {
     isLoggedIn,
     companyDetails,
     csCoreSysID,
+
     setAuthUser,
     setIsLoggedIn,
     setCsCoreSysID,
     setCompanyDetails,
   } = useAuth();
+  const { authUser } = useContext(AuthContext); // Use Context
 
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [confidence, setConfidence] = useState([]);
   const [faceApiResp, setFaceApiResp] = useState([]);
   const [selectedIDBackImage, setSelectedIDBackImage] = useState(null);
+  const [idBackFilePath, setIDBACKFilePath] = useState("");
+  const [idBacknDocId, setIDBACKNDocId] = useState(0);
+  const [filePath, setFilePath] = useState("");
+  const [nDocId, setNDocId] = useState(0);
+
   const [showMobileMessage, setShowMobileMessage] = useState(false);
   const [selectedIDBackImageURL, setSelectedIDBackImageURL] = useState("");
   const [selectedSelfieImage, setSelectedSelfieImage] = useState(null);
@@ -288,6 +298,7 @@ const PersonalInformation = (userDetail) => {
   // }, []); // Empty dependency array to run only on mount
 
   useEffect(() => {
+    // console.log("@authUser", authUser);
     if (!isIdAvailable) {
       setShouldRedirect(true); // Trigger redirection if ID is not available
     }
@@ -339,7 +350,7 @@ const PersonalInformation = (userDetail) => {
   const fetchData = async () => {
     try {
       const appointmentList = await GET_LOV_DATA_TABLES();
-      // console.log(appointmentList);
+      // console.log("appointmentList", appointmentList);
 
       // Filter and set the data into respective state variables
       appointmentList.forEach((list) => {
@@ -606,15 +617,15 @@ const PersonalInformation = (userDetail) => {
           },
         });
 
-        console.log("Poll result status:", pollResult.data?.status);
-        console.log(
-          "Poll result analyzeResult:",
-          pollResult.data?.analyzeResult
-        );
-        console.log(
-          "Poll result documents:",
-          pollResult.data?.analyzeResult?.documents
-        );
+        // console.log("Poll result status:", pollResult.data?.status);
+        // console.log(
+        //   "Poll result analyzeResult:",
+        //   pollResult.data?.analyzeResult
+        // );
+        // console.log(
+        //   "Poll result documents:",
+        //   pollResult.data?.analyzeResult?.documents
+        // );
 
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
@@ -623,13 +634,13 @@ const PersonalInformation = (userDetail) => {
           // Safely access analyzeResult and fields with defaults to avoid undefined
           const fields =
             pollResult.data?.analyzeResult?.documents?.[0]?.fields || {};
-          console.log("fields", fields);
+          // console.log("fields", fields);
 
           setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {
           setLoading(false);
 
-          console.error("OCR processing failed.");
+          // console.error("OCR processing failed.");
         } else {
           // Still processing, keep polling
           setTimeout(poll, pollInterval);
@@ -669,7 +680,7 @@ const PersonalInformation = (userDetail) => {
       if (result.status === 202) {
         setLoading(true);
         const operationLocation = result.headers["operation-location"];
-        console.log("@formData.uaeState", formData.uaeState);
+        // console.log("@formData.uaeState", formData.uaeState);
 
         switch (formData.uaeState) {
           case "AB":
@@ -725,13 +736,13 @@ const PersonalInformation = (userDetail) => {
         });
 
         const { status, analyzeResult } = pollResult.data;
-        console.log("Poll result status:", status);
-        console.log("analyzeResult", analyzeResult);
+        // console.log("Poll result status:", status);
+        // console.log("analyzeResult", analyzeResult);
 
         // Log pages content if available
         if (analyzeResult?.pages) {
           analyzeResult.pages.forEach((page, index) => {
-            console.log(`Page ${index + 1} lines:`, page.lines);
+            // console.log(`Page ${index + 1} lines:`, page.lines);
           });
         }
 
@@ -740,11 +751,11 @@ const PersonalInformation = (userDetail) => {
           setLoading(false);
 
           const lines = analyzeResult?.pages?.[0]?.lines || [];
-          console.log("Extracted lines:", lines);
+          // console.log("Extracted lines:", lines);
 
           // Organize and set the response in a structured format
           const organizedData = organizeData(lines); // Assuming organizeData function
-          console.log("Organized Data:", organizedData); // Log final organized data
+          // console.log("Organized Data:", organizedData); // Log final organized data
           // setResponse(organizedData); // Store the final organized result
         } else if (status === "failed") {
           setLoading(false);
@@ -776,7 +787,7 @@ const PersonalInformation = (userDetail) => {
 
     lines.forEach((line, index) => {
       const content = line.content;
-      console.log("Processing line:", content); // Log each line being processed
+      // console.log("Processing line:", content); // Log each line being processed
 
       if (content.includes("License Details")) {
         organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
@@ -789,28 +800,28 @@ const PersonalInformation = (userDetail) => {
         );
         organizedData.licenseDetails.tradeName = lines[index + 22]?.content;
 
-        console.log(
-          "License Details :",
-          (organizedData.licenseDetails.licenseNumber =
-            lines[index + 2]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details issueDate:",
-          (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details registrationNo:",
-          (organizedData.licenseDetails.registrationNo =
-            lines[index + 8]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details expiryDate shj:",
-          (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
-        ); // Log license details section
-        console.log(
-          "License Details tradeName:",
-          (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
-        ); // Log license details section
+        // console.log(
+        //   "License Details :",
+        //   (organizedData.licenseDetails.licenseNumber =
+        //     lines[index + 2]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details issueDate:",
+        //   (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details registrationNo:",
+        //   (organizedData.licenseDetails.registrationNo =
+        //     lines[index + 8]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details expiryDate shj:",
+        //   (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
+        // ); // Log license details section
+        // console.log(
+        //   "License Details tradeName:",
+        //   (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
+        // ); // Log license details section
       }
       if (content === "Trade Name") {
         organizedData.tradeInfo.tradeName = lines[index + 1]?.content;
@@ -832,21 +843,21 @@ const PersonalInformation = (userDetail) => {
             shares: lines[i + 5]?.content,
           };
           organizedData.investors.push(investor);
-          console.log("Added Investor:", investor); // Log each investor added
+          // console.log("Added Investor:", investor); // Log each investor added
           i += 6;
         }
       }
       if (content.includes("أنشطة الرخصة")) {
         organizedData.activities = lines[index + 1]?.content;
-        console.log("Activities:", organizedData.activities); // Log activities section
+        // console.log("Activities:", organizedData.activities); // Log activities section
       }
       if (content.includes("العنوان")) {
         organizedData.contactInfo.address = lines[index + 1]?.content;
-        console.log("Address:", organizedData.contactInfo.address); // Log address
+        // console.log("Address:", organizedData.contactInfo.address); // Log address
       }
       if (content.includes("رقم الهاتف المتحرك")) {
         organizedData.contactInfo.phone = lines[index + 1]?.content;
-        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+        // console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
       }
       if (content.includes("صندوق البريد")) {
         organizedData.contactInfo.poBox = lines[index + 1]?.content;
@@ -854,11 +865,11 @@ const PersonalInformation = (userDetail) => {
       }
       if (content.includes("البريد الالكتروني")) {
         organizedData.contactInfo.email = lines[index + 1]?.content;
-        console.log("Email:", organizedData.contactInfo.email); // Log email address
+        // console.log("Email:", organizedData.contactInfo.email); // Log email address
       }
     });
     setResponse(organizedData);
-    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    // console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
     return organizedData;
   };
   ////////
@@ -883,13 +894,13 @@ const PersonalInformation = (userDetail) => {
         });
 
         const { status, analyzeResult } = pollResult.data;
-        console.log("Poll result status:", status);
-        console.log("analyzeResult", analyzeResult);
+        // console.log("Poll result status:", status);
+        // console.log("analyzeResult", analyzeResult);
 
         // Log pages content if available
         if (analyzeResult?.pages) {
           analyzeResult.pages.forEach((page, index) => {
-            console.log(`Page ${index + 1} lines:`, page.lines);
+            // console.log(`Page ${index + 1} lines:`, page.lines);
           });
         }
 
@@ -898,11 +909,11 @@ const PersonalInformation = (userDetail) => {
           setLoading(false);
 
           const lines = analyzeResult?.pages?.[0]?.lines || [];
-          console.log("Extracted lines:", lines);
+          // console.log("Extracted lines:", lines);
 
           // Organize and set the response in a structured format
           const organizedData = organizeDXBData(lines); // Assuming organizeData function
-          console.log("Organized Data:", organizedData); // Log final organized data
+          // console.log("Organized Data:", organizedData); // Log final organized data
           // setResponse(organizedData); // Store the final organized result
         } else if (status === "failed") {
           setLoading(false);
@@ -934,7 +945,7 @@ const PersonalInformation = (userDetail) => {
 
     lines.forEach((line, index) => {
       const content = line.content;
-      console.log("Processing line:", content); // Log each line being processed
+      // console.log("Processing line:", content); // Log each line being processed
 
       if (content.includes("License Details")) {
         organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
@@ -2038,7 +2049,7 @@ const PersonalInformation = (userDetail) => {
   // Function to handle ID Back file input change and convert to base64
 
   const handleIDBACKuploadFileChange = (event) => {
-    // uploadFrontPicture(); // Assuming you need to call this function for front image
+    uploadFrontPicture(); // Assuming you need to call this function for front image
     setLoading(true); // Start loading state
     const file = event.target.files[0];
 
@@ -2157,20 +2168,25 @@ const PersonalInformation = (userDetail) => {
     const Password = companyDetails.userpwd;
     const ClientName = companyDetails.companyName;
     const data = {
-      CompanyCode,
-      UserName,
-      Password,
-      Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: csCoreSysID,
-      Document_NO: "",
-      Document_issue_Date: dateFormat(formData.issueDate),
-      Document_expiry_Date: dateFormat(formData.expiryDate),
+      E_KYC_KEY: "D8B08F37-2DEA-4A41-922E-CD815F6B6B70",
+      CUSTOMER_GID: authUser.ROW_ID_GID,
+      Document_NO: (formData.licensenumber || formData.idNumber || "").replace(
+        /-/g,
+        ""
+      ),
+      Document_issue_Date: formData.issueDate,
+      Document_expiry_Date: formData.expiryDate,
 
-      doc_MASTER_DETAILS: "",
-      remarks: "",
-      doc_name: formData.idType === "Emirates ID" ? "EID.png" : "Passport.png",
-      doc_Byte: "",
+      doc_MASTER_DETAILS:
+        formData.idTypeName +
+        (formData.idTypeName === "Passport" ? "" : " front"),
+      remarks: "uploaded by Digital Onboarding",
+      doc_name:
+        formData.idTypeName === "Emirates ID" ? "EID.png" : "Passport.png",
       doc_Base64: selectedIDFrontImageBase64,
+      Doccument_Master_type: "1",
+      nDocId: nDocId,
+      filePath: filePath,
     };
 
     // if (!data.ROW_ID_GID || !data.Email) {
@@ -2179,8 +2195,9 @@ const PersonalInformation = (userDetail) => {
     //   setLoading(false);
     //   return;
     // }
+    console.log("@data", data);
 
-    SAVE_DOCUMENTAPI(data, IMGBASE64ResponseHandler);
+    SAVE_CUSTOMER_DOCUMENT_IIAPI(data, IMGBASE64ResponseHandler);
   };
 
   const uploadBackPicture = (base64String) => {
@@ -2197,19 +2214,21 @@ const PersonalInformation = (userDetail) => {
     const UserName = companyDetails.userlogin;
     const Password = companyDetails.userpwd;
     const data = {
-      CompanyCode,
-      UserName,
-      Password,
-      Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: csCoreSysID,
-      Document_NO: "",
+      E_KYC_KEY: "D8B08F37-2DEA-4A41-922E-CD815F6B6B70",
+      CUSTOMER_GID: authUser.ROW_ID_GID,
+      Document_NO: (formData.licensenumber || formData.idNumber || "").replace(
+        /-/g,
+        ""
+      ),
       Document_issue_Date: formData.issueDate,
       Document_expiry_Date: formData.expiryDate,
 
-      doc_MASTER_DETAILS: "",
-      remarks: "",
+      doc_MASTER_DETAILS: formData.idTypeName + " back",
+      remarks: "uploaded by Digital Onboarding",
       doc_name: "EIDBACK.png",
-      doc_Byte: selectedIDBackImageBase64,
+      doc_Base64: selectedIDBackImageBase64,
+      nDocId: idBacknDocId,
+      filePath: idBackFilePath,
     };
 
     // if (!data.ROW_ID_GID || !data.Email) {
@@ -2219,7 +2238,7 @@ const PersonalInformation = (userDetail) => {
     //   return;
     // }
 
-    SAVE_DOCUMENTAPI(data, IMGBASE64ResponseHandler);
+    SAVE_CUSTOMER_DOCUMENT_IIAPI(data, IDBACKIMGBASE64ResponseHandler);
   };
 
   const SELFIEIMG64ResponseHandler = async (res) => {
@@ -2250,30 +2269,79 @@ const PersonalInformation = (userDetail) => {
   };
 
   const IMGBASE64ResponseHandler = async (res) => {
-    // console.log("IMGBASE64Resp", res);
-    // console.log("IMGBASE64Resp", res.responseBody);
-    // console.log("IMGBASE64Resp", res.responseBody.children[0]);
-    // console.log("IMGBASE64Resp", res.responseBody.children[2]);
+    console.log("@RESPIMG@@@", res.responseBody.children[4]); // Logs the objDocSaveDetails structure
 
-    const ErrorMsg = res.responseBody.children[0];
-    const ErrorMsg1 = res.responseBody.children[2];
+    const errorMsg = res.responseBody.children[0]?.value;
+    const errorMsg1 = res.responseBody.children[2]?.value;
 
-    if (ErrorMsg.value !== "2") {
+    if (errorMsg !== "2") {
       setLoading(false);
-      toast.error(ErrorMsg1.value);
+      toast.error(errorMsg1);
     } else {
-      const data = res.responseBody.children[2];
-      if (data?.value) {
+      // Extracting document details from objDocSaveDetails
+      const docSaveDetails =
+        res.responseBody.children[4]?.children[0]?.children || [];
+
+      const documentDetails = docSaveDetails.map((item) => ({
+        name: item.name,
+        value: item.value,
+      }));
+
+      console.log("Extracted Document Details:", documentDetails);
+      setNDocId(documentDetails[8].value);
+      setFilePath(documentDetails[9].value);
+      console.log("Extracted Document Details@2:", documentDetails[8].value);
+      console.log("Extracted Document Details@3:", documentDetails[9].value);
+
+      if (documentDetails.length > 0) {
         setLoading(false);
-        toast.success(ErrorMsg1.value);
-        // console.log(data.value);
+        // You can use documentDetails for further processing (e.g., saving, displaying in UI)
       } else {
         setLoading(false);
         toast.error("Something went wrong!!");
       }
     }
   };
+  const IDBACKIMGBASE64ResponseHandler = async (res) => {
+    console.log("@RESPIMG@@@", res.responseBody.children[4]); // Logs the objDocSaveDetails structure
 
+    const errorMsg = res.responseBody.children[0]?.value;
+    const errorMsg1 = res.responseBody.children[2]?.value;
+
+    if (errorMsg !== "2") {
+      setLoading(false);
+      toast.error(errorMsg1);
+    } else {
+      // Extracting document details from objDocSaveDetails
+      const docSaveDetails =
+        res.responseBody.children[4]?.children[0]?.children || [];
+
+      const documentDetails = docSaveDetails.map((item) => ({
+        name: item.name,
+        value: item.value,
+      }));
+
+      console.log("Extracted Document Details:", documentDetails);
+      setIDBACKNDocId(documentDetails[8].value);
+      setIDBACKFilePath(documentDetails[9].value);
+      console.log(
+        "Extracted Document IDBACK Details@2:",
+        documentDetails[8].value
+      );
+      console.log(
+        "Extracted Document IDBACK Details@3:",
+        documentDetails[9].value
+      );
+
+      if (documentDetails.length > 0) {
+        setLoading(false);
+        // You can use documentDetails for further processing (e.g., saving, displaying in UI)
+      } else {
+        setLoading(false);
+        toast.error("Something went wrong!!");
+      }
+    }
+  };
   ////////////////////*****************E N D***************\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
   const validateFields = () => {
     const newErrors = {};
@@ -2288,6 +2356,8 @@ const PersonalInformation = (userDetail) => {
         newErrors.customerType = "Customer Type is required";
       }
     } else if (step === 2) {
+      console.log("Step 2", formData);
+
       // Validation for Step 2
       if (!formData.idType || formData.idType === "") {
         setLoading(false);
@@ -2741,14 +2811,23 @@ const PersonalInformation = (userDetail) => {
       // Increment the step only if validation passes
       if (step >= 1 && step <= 3) {
         setLoading(false);
-        setStep((prevStep) => prevStep + 1);
+
+        if (step === 3) {
+          Promise.resolve(uploadBackPicture()) // Ensure it's a promise
+            .then(() => {
+              setStep((prevStep) => prevStep + 1);
+            })
+            .catch((error) => {
+              console.error("Error uploading back picture:", error);
+              // Stay on step 3 if there's an error
+            });
+        } else {
+          setStep((prevStep) => prevStep + 1);
+        }
       }
+
       // Check if it's the final step (step 4) to call the APIs
       if (step === 4) {
-        // console.log(
-        //   "Step 4 reached. Making API call based on customer type..."
-        // );
-
         // Check the customer type before running the API function
         if (formData.customerType === "legal") {
           SAVE_CUSTOMER_LEGALAPIFunc(response);
@@ -2975,17 +3054,17 @@ const PersonalInformation = (userDetail) => {
     const UserName = companyDetails.userlogin;
     const Password = companyDetails.userpwd;
     const body = {
-      CompanyCode,
-      UserName,
-      Password,
+      CUSTOMER_GID_L: authUser.ROW_ID_GID,
+      COMPANY_GID_L: authUser.companyGid,
+      AGENT_GID_L: authUser.agenGid,
       CS_CORE_SYS_ID: csCoreSysID,
       CS_LEGAL_NAME: formData.legalName,
       CS_DATE_OF_INC: dateFormat(formData.incorporationDate),
       CS_CNTRY_OF_INC: formData.countryIncorporation,
       CS_LICENSE_TYPE: formData.licenseType,
-      CS_ID_NUMBER: formData.licensenumber,
-      CS_ISSUE_DATE: dateFormat(formData.issueDate),
-      CS_EXPIRY_DATE: dateFormat(formData.expiryDate),
+      CS_ID_NUMBER: formData.licensenumber.replace(/-/g, ""),
+      CS_ISSUE_DATE: formData.issueDate,
+      CS_EXPIRY_DATE: formData.expiryDate,
 
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
@@ -3007,7 +3086,10 @@ const PersonalInformation = (userDetail) => {
 
     try {
       setLoading(true); // Show loader before making the API call
-      await SAVE_CUSTOMER_LEGALAPI(body, SAVE_CUSTOMER_LEGALAPIResponseHandler);
+      await SAVE_CUSTOMER_LEGAL_IIAPI(
+        body,
+        SAVE_CUSTOMER_LEGALAPIResponseHandler
+      );
     } catch (error) {
       console.error("Error @:", error);
       toast.error(error);
@@ -3057,8 +3139,9 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_CUSTOMER_INDIVIDUALAPIFunc = async () => {
-    // console.log("@NATURALCUSTOMER OCR DATA");
-    // console.log(response);
+    console.log("@NATURALCUSTOMER OCR DATA");
+    console.log(response);
+    console.log("@@CompanyCode:", companyDetails);
 
     // Safely log the date of birth content from response
     // console.log("formData.dateOfBirth:", response?.DateOfBirth?.content);
@@ -3067,21 +3150,22 @@ const PersonalInformation = (userDetail) => {
     const CompanyCode = companyDetails.companyCode;
     const UserName = companyDetails.userlogin;
     const Password = companyDetails.userpwd;
+
     // Construct the body of the request
     const body = {
-      CompanyCode,
-      UserName,
-      Password,
+      CUSTOMER_GID_L: authUser.ROW_ID_GID,
+      COMPANY_GID_L: authUser.companyGid,
+      AGENT_GID_L: authUser.agenGid,
       CS_CORE_SYS_ID: csCoreSysID,
       CS_FIRST_NAME: formData.firstName,
       CS_LAST_NAME: formData.lastName,
       CS_DATE_OF_BIRTH: dateFormat(formData.dateOfBirth),
       CS_CNTRY_OF_NAT: formData.nationality,
       CS_ID_TYPE: formData.idType,
-      CS_ID_NUMBER: formData.idNumber,
-      CS_ISSUE_DATE: dateFormat(formData.issueDate),
+      CS_ID_NUMBER: formData.idNumber.replace(/-/g, ""),
+      CS_ISSUE_DATE: formData.issueDate,
 
-      CS_EXPIRY_DATE: dateFormat(formData.expiryDate),
+      CS_EXPIRY_DATE: formData.expiryDate,
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
       CS_PHONE: phoneNumber,
@@ -3099,7 +3183,7 @@ const PersonalInformation = (userDetail) => {
     try {
       setLoading(true);
       // Call the API with the constructed body and handle the response
-      await SAVE_CUSTOMER_INDIVIDUALAPI(
+      await SAVE_CUSTOMER_INDIVIDUAL_IIAPI(
         body,
         SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler
       );
@@ -3114,10 +3198,10 @@ const PersonalInformation = (userDetail) => {
   // Response handler for SAVE_CUSTOMER_INDIVIDUALAPI
   const SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler = (res) => {
     // console.log("SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:", res);
-    // console.log(
-    //   "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:",
-    //   res?.responseBody
-    // );
+    console.log(
+      "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:",
+      res?.responseBody
+    );
 
     // Safely access response body and its children using optional chaining
     const responseBody = res?.responseBody;
@@ -3163,13 +3247,12 @@ const PersonalInformation = (userDetail) => {
       // console.log("Running function for front image upload");
 
       // Perform the front image upload
-      uploadFrontPicture();
+      // uploadFrontPicture();
 
       // Check if the ID type is "Emirates ID" and perform the back image upload if true
-      if (formData.idType === "Emirates ID") {
-        // console.log("Rssssunning function for back image upload");
-        uploadBackPicture();
-      }
+      // if (formData.idTypeName === "Emirates ID") {
+      //   uploadBackPicture();
+      // }
 
       // console.log("API response data:", data.value);
     } else {
@@ -3829,7 +3912,17 @@ const PersonalInformation = (userDetail) => {
       setContactInfoCollapsed(!isContactInfoCollapsed);
     }
   };
-
+  const saveCustomer = () => {
+    // Check the customer type before running the API function
+    if (formData.customerType === "legal") {
+      SAVE_CUSTOMER_LEGALAPIFunc(response);
+    } else if (formData.customerType === "natural") {
+      SAVE_CUSTOMER_INDIVIDUALAPIFunc(response);
+    } else {
+      // Handle invalid customer type
+      console.error("Invalid customer type selected");
+    }
+  };
   const uaeStatesList = [
     { code: "AB", name: "Abu Dhabi" },
     { code: "DU", name: "Dubai" },
@@ -3886,6 +3979,7 @@ const PersonalInformation = (userDetail) => {
 
             <div className={`step-circle ${step >= 5 ? "active" : ""}`}>5</div>
           </div>
+
           {step === 1 && (
             // <div className="step">
             //   <h3>Customer Type?</h3>
@@ -3947,6 +4041,7 @@ const PersonalInformation = (userDetail) => {
               handleInputChange={handleInputChange}
             />
           )}
+
           {step === 2 && (
             // <div className="step">
             //   {formData.customerType === "legal" && (
@@ -4035,17 +4130,261 @@ const PersonalInformation = (userDetail) => {
           {step === 3 &&
             (console.log("@CHECKING", formData.idType, formData.idTypeName),
             (
-              <Step3
-                formData={formData}
-                errors={errors}
-                handleUploadFileChange={handleUploadFileChange}
-                handleIDBACKuploadFileChange={handleIDBACKuploadFileChange}
-                handleUploadPDFFileChange={handleUploadPDFFileChange}
-                handleUploadPDFIMGFileChange={handleUploadPDFIMGFileChange}
-                selectedIDFrontCroppedImage={selectedIDFrontCroppedImage}
-                selectedIDBackImage={selectedIDBackImage}
-                selectedPDFFile={selectedPDFFile}
-              />
+              <>
+                {formData.customerType === "natural" ? (
+                  <div className="row justify-content-center">
+                    <h3>{formData.idTypeName}</h3>
+                    {formData.idTypeName !== "Passport" ? (
+                      <>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="idFrontStep3">
+                                <Input
+                                  type="file"
+                                  id="idFrontStep3"
+                                  name="idFrontStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={handleUploadFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedIDFrontCroppedImage}
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedIDFrontCroppedImage
+                                        ? require("../../assets/images/selectedidfront.png")
+                                        : require("../../assets/images/unselectedidfront.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                  {/* <h5 className="my-3">Front</h5> */}
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDFrontCroppedImage && (
+                              <img
+                                src={selectedIDFrontCroppedImage}
+                                alt="Selected ID Front"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDFrontCroppedImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="idBackStep3">
+                                <Input
+                                  type="file"
+                                  id="idBackStep3"
+                                  name="idBackStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={
+                                    selectedIDFrontCroppedImage
+                                      ? handleIDBACKuploadFileChange
+                                      : () =>
+                                          alert("Please upload ID Front first")
+                                  }
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedIDBackImage}
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedIDBackImage
+                                        ? require("../../assets/images/selectedidback.png")
+                                        : require("../../assets/images/unselectedidback.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                  {/* <h5 className="my-3">Back</h5> */}
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDBackImage && (
+                              <img
+                                src={selectedIDBackImage}
+                                alt="Selected ID Back"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDBackImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idBackStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel
+                                htmlFor="idFrontStep3"
+                                // className="img-thumbnail"
+                              >
+                                <Input
+                                  type="file"
+                                  id="idFrontStep3"
+                                  name="idFrontStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={handleUploadFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedIDFrontCroppedImage}
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedIDFrontCroppedImage
+                                        ? require("../../assets/images/selectedfront.png")
+                                        : require("../../assets/images/unselectedfront.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDFrontCroppedImage && (
+                              <img
+                                src={selectedIDFrontCroppedImage}
+                                alt="Selected ID Front"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDFrontCroppedImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className="row justify-content-center">
+                    <h3>{formData.idTypeName}</h3>
+                    <>
+                      <div className="row">
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="passportFrontStep3">
+                                <Input
+                                  type="file"
+                                  id="passportFrontStep3"
+                                  name="passportFrontStep3"
+                                  accept=".pdf"
+                                  onChange={handleUploadPDFFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={
+                                    !!selectedPDFFile ||
+                                    !!selectedIDFrontCroppedImage
+                                  }
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedPDFFile
+                                        ? require("../../assets/images/selectedpdf.png")
+                                        : require("../../assets/images/unselectedpdf.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedPDFFile && (
+                              <p className="">
+                                {formData.idTypeName} uploaded.
+                              </p>
+                            )}
+                            {!selectedPDFFile && (
+                              <p style={{ color: "red" }}>
+                                {errors.passportFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="d-flex align-items-center justify-content-center col-md-4">
+                          <span
+                            style={{ fontSize: "20px", fontWeight: "bold" }}
+                          >
+                            OR
+                          </span>
+                        </div>
+
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="idFrontStep3">
+                                <Input
+                                  type="file"
+                                  id="idFrontStep3"
+                                  name="idFrontStep3"
+                                  capture="environment"
+                                  accept="image/*"
+                                  onChange={handleUploadPDFIMGFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={
+                                    !!selectedPDFFile ||
+                                    !!selectedIDFrontCroppedImage
+                                  } // Disable if PDF or image is selected
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedIDFrontCroppedImage
+                                        ? require("../../assets/images/selecteduploadimg.png")
+                                        : require("../../assets/images/unselecteduploadimg.png")
+                                    }
+                                    alt="ID Front Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedIDFrontCroppedImage && (
+                              <p className="">
+                                {formData.idTypeName} uploaded.
+                              </p>
+                            )}
+                            {selectedIDFrontCroppedImage && (
+                              <img
+                                src={selectedIDFrontCroppedImage}
+                                alt="Selected ID Front"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedIDFrontCroppedImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.idFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  </div>
+                )}
+              </>
             ))}
           {step === 4 && (
             <div className="step">
@@ -4862,6 +5201,7 @@ const PersonalInformation = (userDetail) => {
               </div>{" "}
             </div>
           )}
+
           {step === 5 && (
             <>
               {formData.customerType === "legal" ? (
