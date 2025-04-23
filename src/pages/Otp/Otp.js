@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./Otp.css"; // Import the CSS for styling
 import toast, { Toaster } from "react-hot-toast";
+import LoadingSpinner from "../../components/LoadingSpinner";
 
 const Otp = () => {
   const location = useLocation(); // Get the location object
@@ -13,9 +14,11 @@ const Otp = () => {
 
   const [otp, setOtp] = useState(["", "", "", ""]);
   const [shouldRedirect, setShouldRedirect] = useState(false);
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     // Check if the ID is available on component mount
     if (!isIdAvailable) {
+      setLoading(true);
       setShouldRedirect(true); // Trigger redirection if ID is not available
     }
   }, [isIdAvailable]); // Dependency on isIdAvailable to handle value changes
@@ -43,8 +46,8 @@ const Otp = () => {
   };
 
   const handleSubmit = (e) => {
+    setLoading(true);
     e.preventDefault();
-
     const enteredOtp = otp.join(""); // Combine OTP inputs into a single string
 
     // Log the values for verification
@@ -55,6 +58,7 @@ const Otp = () => {
     // Verify the OTP
     if (enteredOtp === OTP) {
       // Show success message
+      setLoading(false);
       toast.success("OTP successfully verified!");
 
       // Delay navigation to give time for the success message to show
@@ -69,6 +73,7 @@ const Otp = () => {
         });
       }, 3000); // 3 second delay
     } else {
+      setLoading(false);
       toast.error("Invalid OTP. Please try again.");
     }
   };
@@ -77,6 +82,7 @@ const Otp = () => {
     <div className="background-container">
       {" "}
       {/* Background Container */}
+      {loading && <LoadingSpinner />}
       <div className="otp-container">
         {" "}
         {/* OTP Form Container */}

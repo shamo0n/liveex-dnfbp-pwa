@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./VerificationPage.css";
 import {
   GET_COMPANY_DETAILSAPI,
   SENT_MAILAPI,
-  CHECK_CUSTOMER_BY_EMAILAPI,
+  CHECK_CUSTOMER_BY_EMAIL_IIAPI,
 } from "../../../stores/apicalls";
 import toast, { Toaster } from "react-hot-toast";
-import { useAuth } from "../../../Contexts/AuthContext";
+import { useAuth, AuthContext } from "../../../Contexts/AuthContext";
 import { connect } from "react-redux";
 import LoadingSpinner from "../../../components/LoadingSpinner";
 
@@ -15,6 +15,7 @@ import LoadingSpinner from "../../../components/LoadingSpinner";
 const VerificationPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { saveUserSession } = useContext(AuthContext);
 
   const [userInput, setUserInput] = useState({
     email: "",
@@ -23,6 +24,9 @@ const VerificationPage = () => {
   const [genOtp, setGenOtp] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [rowGid, setRowGid] = useState("");
+  const [companyGid, setCompanyGid] = useState("");
+  const [agenGid, setAgenGid] = useState("");
   const [loading, setLoading] = useState(false);
 
   const [isIdAvailable, setIsIdAvailable] = useState(null); // Initial state as null to indicate loading
@@ -66,7 +70,18 @@ const VerificationPage = () => {
           setIsIdAvailable(false); // If no ID in the URL, mark as unavailable
         } else {
           // console.log("ID from URL:", id);
-          await fetchCompanyDetails(id); // Fetch company details if `ID` exists
+          // Split the `ID` value into `companyID` and `agentID`
+          const [companyID, agentID] = id.split("?");
+          // console.log("Company ID:", companyID);
+          // console.log("Agent ID:", agentID);
+          setCompanyGid(companyID);
+          setAgenGid(agentID);
+          if (!companyID || !agentID) {
+            console.error("Missing companyID or agentID after splitting");
+            setIsIdAvailable(false);
+            return;
+          }
+          await fetchCompanyDetails(companyID, agentID);
           setIsIdAvailable(true); // ID found and details fetched
         }
       } catch (error) {
@@ -101,10 +116,10 @@ const VerificationPage = () => {
   const OTP = Math.floor(1000 + Math.random() * 9000).toString();
 
   // Handle the company details API call
-  const fetchCompanyDetails = async (companyId) => {
+  const fetchCompanyDetails = async (companyID, agentID) => {
     const body = {
-      COMPANY_GID: companyId,
-      AGENT_GID: "32331E2F-006A-40C4-9D86-45511B5775BE",
+      COMPANY_GID: companyID,
+      AGENT_GID: agentID,
       Body: "",
     };
 
@@ -214,6 +229,7 @@ const VerificationPage = () => {
   // Handle the email API response
   const handleEmailResponse = (response) => {
     // console.log("Email Response:", response);
+    // console.log("@EMAILRESPONSE", response);
 
     if (!response.success) {
       toast.error("API call failed.");
@@ -223,6 +239,7 @@ const VerificationPage = () => {
     const { children } = response.responseBody;
     const isErrorMessage = children[1]?.value === "true";
     const message = children[2]?.value || "No message available";
+    // console.log("@EMAILRESPONSE", children[2]?.value);
 
     if (isErrorMessage) {
       toast.error(`Error: ${message}`);
@@ -240,6 +257,7 @@ const VerificationPage = () => {
             phoneNumber: userInput.phoneNumber,
             OTP: OTP, // Pass the generated OTP
             isIdAvailable: isIdAvailable,
+            ROW_ID_GID: rowGid,
           },
         });
       }, 2500);
@@ -262,7 +280,7 @@ const VerificationPage = () => {
     };
 
     try {
-      await CHECK_CUSTOMER_BY_EMAILAPI(body, handlecustomeremail);
+      await CHECK_CUSTOMER_BY_EMAIL_IIAPI(body, handlecustomeremail);
     } catch (error) {
       console.error("Error sending verification email:", error);
       throw error;
@@ -285,8 +303,8 @@ const VerificationPage = () => {
     const message = children[2]?.value;
     const MessageDetails = children[3]?.value;
     const isExists = children[4]?.value;
-    const CORE_SYSTEM_ID = children[5]?.value;
-    const ROW_ID_GID = children[6]?.value;
+    // const CORE_SYSTEM_ID = children[5]?.value;
+    const ROW_ID_GID = children[5]?.value;
     const UID = children[7]?.value;
     const STATUS = children[5]?.value;
 
@@ -296,7 +314,13 @@ const VerificationPage = () => {
     // console.log(MessageDetails);
     // console.log(isExists);
     // console.log(CORE_SYSTEM_ID);
-    // console.log(ROW_ID_GID);
+    saveUserSession({
+      ROW_ID_GID,
+      companyGid,
+      agenGid,
+    });
+    setRowGid(ROW_ID_GID);
+    // console.log("@ROW", ROW_ID_GID);
     // console.log(UID);
     // console.log(STATUS);
 
@@ -348,7 +372,7 @@ const VerificationPage = () => {
             <div className="welcome-card mobile-visible">
               <h2 className="welcome-text">Welcome to</h2>
               <h1 className="app-name">DIGITAL ONBOARDING</h1>
-              <h1 className="app-name">
+              <h1 className="comp-app-name">
                 {companyDetails?.companyName || ""}
               </h1>{" "}
               <img

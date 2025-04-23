@@ -1,14 +1,18 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 // Create a context for authentication
-const AuthContext = createContext(null);
+export const AuthContext = createContext(null);
 
 export function useAuth() {
   return useContext(AuthContext);
 }
 
 export function AuthProvider(props) {
-  const [authUser, setAuthUser] = useState(null);
+  const [authUser, setAuthUser] = useState(() => {
+    // Load from localStorage on page refresh
+    const storedUser = localStorage.getItem("authUser");
+    return storedUser ? JSON.parse(storedUser) : null;
+  });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [companyDetails, setCompanyDetails] = useState(null); // New state for company details
   const [csCoreSysID, setCsCoreSysID] = useState(null); // New state for CS Core Sys ID
@@ -26,10 +30,14 @@ export function AuthProvider(props) {
       id += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     const currentDate = new Date();
-    const datePart = `${currentDate.getFullYear()}${String(currentDate.getMonth() + 1).padStart(2, "0")}${String(currentDate.getDate()).padStart(2, "0")}`;
+    const datePart = `${currentDate.getFullYear()}${String(
+      currentDate.getMonth() + 1
+    ).padStart(2, "0")}${String(currentDate.getDate()).padStart(2, "0")}`;
     return `${datePart}-${id}`;
   };
-
+  const saveUserSession = (userData) => {
+    setAuthUser(userData);
+  };
   const value = {
     authUser,
     isLoggedIn,
@@ -37,6 +45,7 @@ export function AuthProvider(props) {
     csCoreSysID,
     setAuthUser,
     setIsLoggedIn,
+    saveUserSession,
     setCsCoreSysID,
     setCompanyDetails,
   };

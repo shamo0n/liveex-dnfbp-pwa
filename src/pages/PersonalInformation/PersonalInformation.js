@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "./PersonalInformation.css";
 import {
   Input,
@@ -20,12 +20,16 @@ import {
   GET_LOV_DATA_TABLESAPI,
   SAVE_BankAPI,
   SAVE_CUSTOMER_INDIVIDUALAPI,
+  SAVE_CUSTOMER_INDIVIDUAL_IIAPI,
   SAVE_CUSTOMER_LEGALAPI,
   SAVE_DIRECTOR_INDAPI,
+  SAVE_DOCUMENT_E_KYCAPI,
   SAVE_DOCUMENTAPI,
   SAVE_SHAREHOLDER_INDAPI,
   SAVE_SHAREHOLDER_TRUSTAPI,
   SAVE_SHAREHOLDERAPI,
+  SAVE_CUSTOMER_LEGAL_IIAPI,
+  SAVE_CUSTOMER_DOCUMENT_IIAPI,
 } from "../../stores/apicalls";
 import { connect } from "react-redux";
 import { dateFor, dateFormat } from "../../utils/util";
@@ -33,7 +37,7 @@ import axios from "axios";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { GET_LOV_DATA_TABLES } from "../../stores/Helpers/ApiHelper";
 import { colors } from "../../stores/Helpers/UserHelper";
-import { useAuth } from "../../Contexts/AuthContext";
+import { AuthContext, useAuth } from "../../Contexts/AuthContext";
 import Step1 from "../../components/Steps/Step1";
 import Step2 from "../../components/Steps/Step2";
 
@@ -62,16 +66,23 @@ const PersonalInformation = (userDetail) => {
     isLoggedIn,
     companyDetails,
     csCoreSysID,
+
     setAuthUser,
     setIsLoggedIn,
     setCsCoreSysID,
     setCompanyDetails,
   } = useAuth();
+  const { authUser } = useContext(AuthContext); // Use Context
 
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [confidence, setConfidence] = useState([]);
   const [faceApiResp, setFaceApiResp] = useState([]);
   const [selectedIDBackImage, setSelectedIDBackImage] = useState(null);
+  const [idBackFilePath, setIDBACKFilePath] = useState("");
+  const [idBacknDocId, setIDBACKNDocId] = useState(0);
+  const [filePath, setFilePath] = useState("");
+  const [nDocId, setNDocId] = useState(0);
+
   const [showMobileMessage, setShowMobileMessage] = useState(false);
   const [selectedIDBackImageURL, setSelectedIDBackImageURL] = useState("");
   const [selectedSelfieImage, setSelectedSelfieImage] = useState(null);
@@ -287,6 +298,8 @@ const PersonalInformation = (userDetail) => {
   // }, []); // Empty dependency array to run only on mount
 
   useEffect(() => {
+    console.log("@authUser", authUser);
+
     if (!isIdAvailable) {
       setShouldRedirect(true); // Trigger redirection if ID is not available
     }
@@ -298,29 +311,29 @@ const PersonalInformation = (userDetail) => {
     }
 
     if (response) {
-      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.FirstName?.content);
-      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
-      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
-      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
-      // console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
-      // console.log(
-      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
-      //   response.DateOfExpiration?.content
-      // );
-      // console.log(
-      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
-      //   response.DocumentNumber?.content
-      // );
-      // console.log(
-      //   "@LOGS>>>>>>>><<<<<<<<<<<<",
-      //   response.DocumentNumber?.content
-      // );
+      console.log("@LOGS>>>>>>>>response<<<<<<<<<<<<", response);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.LastName?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfBirth?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.Nationality?.content);
+      console.log("@LOGS>>>>>>>><<<<<<<<<<<<", response.DateOfIssue?.content);
+      console.log(
+        "@LOGS>>>>>>>><<<<<<<<<<<<",
+        response.DateOfExpiration?.content
+      );
+      console.log(
+        "@LOGS>>>>>>>><<<<<<<<<<<<",
+        response.DocumentNumber?.content
+      );
+      console.log(
+        "@LOGS>>>>>>>><<<<<<<<<<<<",
+        response.DocumentNumber?.content
+      );
 
       setFormData((prevFormData) => ({
         ...prevFormData,
         firstName: response.LastName?.content || "",
         lastName: response.FirstName?.content || "",
-        dateOfBirth: response?.DateOfBirth?.content || "",
+        dateOfBirth: response?.DateOfBirth?.content,
         nationality: response?.Nationality?.content || "",
         issueDate: response?.DateOfIssue?.content || "",
         expiryDate: response?.DateOfExpiration?.content || "",
@@ -338,7 +351,7 @@ const PersonalInformation = (userDetail) => {
   const fetchData = async () => {
     try {
       const appointmentList = await GET_LOV_DATA_TABLES();
-      // console.log(appointmentList);
+      console.log("appointmentList", appointmentList);
 
       // Filter and set the data into respective state variables
       appointmentList.forEach((list) => {
@@ -496,41 +509,47 @@ const PersonalInformation = (userDetail) => {
     setLoading(true);
     const file = event.target.files[0];
 
-    if (file) {
+    if (!file) {
+      setLoading(false);
+      toast.error("No file selected.");
+      return;
+    }
+
+    if (file.type !== "application/pdf") {
+      setLoading(false);
+      toast.error("Please upload a valid PDF file.");
+      return;
+    }
+
+    try {
       const reader = new FileReader();
 
       reader.onloadend = async () => {
-        try {
-          const dataUrl = reader.result;
-          const { base64Data } = extractImageMIMETypeAndBase64(dataUrl);
-          setSelectedPDFFile(dataUrl);
-          // setSelectedIDFrontImageBase64(dataUrl);
-          // setSelectedIDFrontImage(dataUrl);
-          // setSelectedIDFrontImageURL(file);
+        const dataUrl = reader.result;
+        const { base64Data, mimeType } = extractMIMETypeAndBase64(dataUrl);
+
+        console.log("MIME Type:", mimeType); // Debugging
+        console.log("Base64 Data:", base64Data.substring(0, 100) + "..."); // Debugging (show only first 100 chars)
+
+        if (mimeType === "application/pdf") {
+          setSelectedPDFFile(dataUrl); // Store PDF preview
           setCurrentImageType("front");
           handleFileChange(event, "front");
 
-          if (Number(formData.idType) === 5) {
-            await handleUploadPassport(base64Data);
-          } else {
-            await handleUpload(base64Data);
-          }
-        } catch (error) {
-          setLoading(false);
-          console.error("Error during file processing:", error);
-          toast.error("There was an error uploading the image.");
-        } finally {
-          // setLoading(false);
+          // Call API function for PDF upload
+          await handleUploadPdf(base64Data);
         }
       };
 
       reader.readAsDataURL(file);
-    } else {
+    } catch (error) {
+      console.error("Error processing file:", error);
+      toast.error("There was an error uploading the PDF.");
+    } finally {
       setLoading(false);
-      console.error("No file selected");
-      toast.error("No file selected.");
     }
   };
+
   ////
 
   const handleUploadPassport = (base64String) => {
@@ -605,15 +624,15 @@ const PersonalInformation = (userDetail) => {
           },
         });
 
-        // console.log("Poll result status:", pollResult.data?.status);
-        // console.log(
-        //   "Poll result analyzeResult:",
-        //   pollResult.data?.analyzeResult
-        // );
-        // console.log(
-        //   "Poll result documents:",
-        //   pollResult.data?.analyzeResult?.documents
-        // );
+        console.log("Poll result status:", pollResult.data?.status);
+        console.log(
+          "Poll result analyzeResult:",
+          pollResult.data?.analyzeResult
+        );
+        console.log(
+          "Poll result documents:",
+          pollResult.data?.analyzeResult?.documents
+        );
 
         // Check if the result is complete
         if (pollResult.data.status === "succeeded") {
@@ -622,7 +641,7 @@ const PersonalInformation = (userDetail) => {
           // Safely access analyzeResult and fields with defaults to avoid undefined
           const fields =
             pollResult.data?.analyzeResult?.documents?.[0]?.fields || {};
-          // console.log("fields", fields);
+          console.log("fields", fields);
 
           setResponse(fields); // Store final result
         } else if (pollResult.data.status === "failed") {
@@ -668,7 +687,7 @@ const PersonalInformation = (userDetail) => {
       if (result.status === 202) {
         setLoading(true);
         const operationLocation = result.headers["operation-location"];
-        // console.log("@formData.uaeState", formData.uaeState);
+        console.log("@formData.uaeState", formData.uaeState);
 
         switch (formData.uaeState) {
           case "AB":
@@ -788,31 +807,31 @@ const PersonalInformation = (userDetail) => {
         );
         organizedData.licenseDetails.tradeName = lines[index + 22]?.content;
 
-        // console.log(
-        //   "License Details :",
-        //   (organizedData.licenseDetails.licenseNumber =
-        //     lines[index + 2]?.content)
-        // ); // Log license details section
-        // console.log(
-        //   "License Details issueDate:",
-        //   (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
-        // ); // Log license details section
-        // console.log(
-        //   "License Details registrationNo:",
-        //   (organizedData.licenseDetails.registrationNo =
-        //     lines[index + 8]?.content)
-        // ); // Log license details section
-        // console.log(
-        //   "License Details expiryDate shj:",
-        //   (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
-        // ); // Log license details section
-        // console.log(
-        //   "License Details tradeName:",
-        //   (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
-        // ); // Log license details section
+        console.log(
+          "License Details :",
+          (organizedData.licenseDetails.licenseNumber =
+            lines[index + 2]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details issueDate:",
+          (organizedData.licenseDetails.issueDate = lines[index + 5]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details registrationNo:",
+          (organizedData.licenseDetails.registrationNo =
+            lines[index + 8]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details expiryDate shj:",
+          (organizedData.licenseDetails.expiryDate = lines[index + 11]?.content)
+        ); // Log license details section
+        console.log(
+          "License Details tradeName:",
+          (organizedData.licenseDetails.tradeName = lines[index + 15]?.content)
+        ); // Log license details section
       }
       if (content === "Trade Name") {
-        organizedData.tradeInfo.tradeName = lines[index + 1]?.content;
+        organizedData.tradeInfo.tradeName = lines[index + 15]?.content;
         console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
       }
       if (content === "Legal status") {
@@ -837,15 +856,15 @@ const PersonalInformation = (userDetail) => {
       }
       if (content.includes("أنشطة الرخصة")) {
         organizedData.activities = lines[index + 1]?.content;
-        // console.log("Activities:", organizedData.activities); // Log activities section
+        console.log("Activities:", organizedData.activities); // Log activities section
       }
       if (content.includes("العنوان")) {
         organizedData.contactInfo.address = lines[index + 1]?.content;
-        // console.log("Address:", organizedData.contactInfo.address); // Log address
+        console.log("Address:", organizedData.contactInfo.address); // Log address
       }
       if (content.includes("رقم الهاتف المتحرك")) {
         organizedData.contactInfo.phone = lines[index + 1]?.content;
-        // console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
+        console.log("Phone:", organizedData.contactInfo.phone); // Log phone number
       }
       if (content.includes("صندوق البريد")) {
         organizedData.contactInfo.poBox = lines[index + 1]?.content;
@@ -853,11 +872,11 @@ const PersonalInformation = (userDetail) => {
       }
       if (content.includes("البريد الالكتروني")) {
         organizedData.contactInfo.email = lines[index + 1]?.content;
-        // console.log("Email:", organizedData.contactInfo.email); // Log email address
+        console.log("Email:", organizedData.contactInfo.email); // Log email address
       }
     });
     setResponse(organizedData);
-    // console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
+    console.log("Final Organized Data:", organizedData); // Log the entire organized data before returning
     return organizedData;
   };
   ////////
@@ -882,8 +901,8 @@ const PersonalInformation = (userDetail) => {
         });
 
         const { status, analyzeResult } = pollResult.data;
-        // console.log("Poll result status:", status);
-        // console.log("analyzeResult", analyzeResult);
+        console.log("DXB Poll result status:", status);
+        console.log("DXB analyzeResult", analyzeResult);
 
         // Log pages content if available
         if (analyzeResult?.pages) {
@@ -937,10 +956,11 @@ const PersonalInformation = (userDetail) => {
 
       if (content.includes("License Details")) {
         organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
-        organizedData.licenseDetails.issueDate = lines[index + 13]?.content;
-        organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
-        organizedData.licenseDetails.expiryDate = lines[index + 16]?.content;
-        organizedData.licenseDetails.tradeName = lines[index + 6]?.content;
+        organizedData.licenseDetails.issueDate = lines[index + 16]?.content;
+        organizedData.licenseDetails.registrationNo =
+          lines[index + 32]?.content;
+        organizedData.licenseDetails.expiryDate = lines[index + 19]?.content;
+        organizedData.licenseDetails.tradeName = lines[index + 13]?.content;
 
         console.log(
           "License Details :",
@@ -949,24 +969,24 @@ const PersonalInformation = (userDetail) => {
         ); // Log license details section
         console.log(
           "License Details issueDate:",
-          (organizedData.licenseDetails.issueDate = lines[index + 13]?.content)
+          (organizedData.licenseDetails.issueDate = lines[index + 16]?.content)
         ); // Log license details section
         console.log(
           "License Details registrationNo:",
           (organizedData.licenseDetails.registrationNo =
-            lines[index + 8]?.content)
+            lines[index + 32]?.content)
         ); // Log license details section
         console.log(
           "License Details expiryDate:",
-          (organizedData.licenseDetails.expiryDate = lines[index + 16]?.content)
+          (organizedData.licenseDetails.expiryDate = lines[index + 19]?.content)
         ); // Log license details section
         console.log(
           "License Details tradeName:",
-          (organizedData.licenseDetails.tradeName = lines[index + 6]?.content)
+          (organizedData.licenseDetails.tradeName = lines[index + 13]?.content)
         ); // Log license details section
       }
       if (content === "Trade Name") {
-        organizedData.tradeInfo.tradeName = lines[index + 6]?.content;
+        organizedData.tradeInfo.tradeName = lines[index + 13]?.content;
         console.log("Trade Info:", organizedData.tradeInfo); // Log trade info section
       }
       if (content === "Legal status") {
@@ -994,7 +1014,7 @@ const PersonalInformation = (userDetail) => {
         console.log("Activities:", organizedData.activities); // Log activities section
       }
       if (content.includes("العنوان")) {
-        organizedData.contactInfo.address = lines[index + 1]?.content;
+        organizedData.contactInfo.address = lines[index + 13]?.content;
         console.log("Address:", organizedData.contactInfo.address); // Log address
       }
       if (content.includes("رقم الهاتف المتحرك")) {
@@ -1449,22 +1469,17 @@ const PersonalInformation = (userDetail) => {
         console.log("Poll result status:", status);
         console.log("analyzeResult", analyzeResult);
 
-        // Log pages content if available
-        if (analyzeResult?.pages) {
-          analyzeResult.pages.forEach((page, index) => {
-            console.log(`Page ${index + 1} lines:`, page.lines);
-          });
-        }
+        // Extract all pages content
+        let content =
+          analyzeResult?.pages?.map((page) => page.content).join("\n") || "";
+        console.log("Extracted content:", content);
 
-        // Check if the result is complete
+        // Log each page's lines
+        const lines = analyzeResult?.pages?.flatMap((page) => page.lines) || [];
+        console.log("Extracted lines:", lines);
+
         if (status === "succeeded") {
           setLoading(false);
-
-          const content = analyzeResult?.content;
-          console.log("Extracted content:", content);
-
-          const lines = analyzeResult?.pages?.[0]?.lines || [];
-          console.log("Extracted lines:", lines);
 
           // Organize and set the response in a structured format
           const organizedData = organizeFUJData(lines); // Assuming organizeData function
@@ -1503,45 +1518,22 @@ const PersonalInformation = (userDetail) => {
 
       // License Details extraction
       if (content.includes("License")) {
+        console.log("Original lines:", lines);
+
         organizedData.licenseDetails.licenseNumber = lines[index + 2]?.content;
-        organizedData.licenseDetails.issueDate = lines[index + 27]?.content;
-        organizedData.licenseDetails.registrationNo = lines[index + 8]?.content;
-        organizedData.licenseDetails.expiryDate = lines[index + 24]?.content;
-        // organizedData.licenseDetails.tradeName = lines[index + 14]?.content;
+        organizedData.licenseDetails.issueDate = lines[index + 26]?.content;
+        organizedData.licenseDetails.registrationNo = lines[index + 2]?.content;
+        organizedData.licenseDetails.expiryDate = lines[index + 29]?.content;
+        organizedData.licenseDetails.tradeName = lines[index + 16]?.content
+          ?.replace("BL. Name", "")
+          .trim();
 
         console.log("License Details:", organizedData.licenseDetails);
+        console.log(
+          "organizedData.licenseDetails.tradeName",
+          organizedData.licenseDetails.tradeName
+        );
       }
-
-      // Extract Trade Name and clean "BL. Name" if necessary
-      if (content.startsWith("BL. Name") || content === "Trade Name") {
-        console.log("Original content:", content);
-
-        let rawTradeName;
-
-        if (content.startsWith("BL. Name")) {
-          // Clean "BL. Name" and extract the value inside parentheses if it exists
-          const match = content.match(/\((.*?)\)/); // Match text inside parentheses
-          if (match && match[1]) {
-            rawTradeName = match[1].trim(); // Extracted trade name
-          } else {
-            // Remove "BL. Name" and trim extra spaces or parentheses
-            rawTradeName = content
-              .replace(/^BL. Name\s*\(?/, "")
-              .replace(/\)?$/, "")
-              .trim();
-          }
-        } else if (content === "Trade Name") {
-          // Handle "Trade Name" using the next line content
-          rawTradeName = lines[index + 7]?.content?.trim() || "";
-        }
-
-        // Store the final processed trade name
-        organizedData.tradeInfo.tradeName = rawTradeName;
-        organizedData.licenseDetails.tradeName =
-          organizedData.tradeInfo.tradeName;
-        console.log("Processed Trade Name:", organizedData.tradeInfo.tradeName);
-      }
-
       // Legal Status extraction
       if (content === "Legal status") {
         organizedData.legalStatus = lines[index + 1]?.content;
@@ -1598,6 +1590,16 @@ const PersonalInformation = (userDetail) => {
 
   ////
   ///UAQ FORMAT OCR READER
+  const detectTradeLicenseFormat = (lines) => {
+    const textContent = lines.map((line) => line.content.trim().toLowerCase());
+
+    // Check if the document contains "UAQ Free Trade Zone" (case insensitive)
+    if (textContent.some((text) => text.includes("uaq free trade zone"))) {
+      return "UAQ_Format_2"; // Call `organizeUAQDataSec`
+    }
+
+    return "UAQ_Format_1"; // Default to `organizeUAQData`
+  };
 
   const pollPDFUAQForResult = async (operationLocation) => {
     setLoading(true);
@@ -1609,7 +1611,7 @@ const PersonalInformation = (userDetail) => {
       try {
         const pollResult = await axios({
           method: "GET",
-          url: operationLocation, // Polling endpoint (operation-location from previous response)
+          url: operationLocation,
           headers: {
             "Ocp-Apim-Subscription-Key": subscriptionKey,
           },
@@ -1619,24 +1621,23 @@ const PersonalInformation = (userDetail) => {
         console.log("Poll result status:", status);
         console.log("analyzeResult", analyzeResult);
 
-        // Log pages content if available
-        if (analyzeResult?.pages) {
-          analyzeResult.pages.forEach((page, index) => {
-            console.log(`Page ${index + 1} lines:`, page.lines);
-          });
-        }
-
-        // Check if the result is complete
         if (status === "succeeded") {
           setLoading(false);
 
           const lines = analyzeResult?.pages?.[0]?.lines || [];
           console.log("Extracted lines:", lines);
 
-          // Organize and set the response in a structured format
-          const organizedData = organizeUAQData(lines); // Assuming organizeData function
-          console.log("Organized Data:", organizedData); // Log final organized data
-          // setResponse(organizedData); // Store the final organized result
+          // **Determine the format**
+          const formatType = detectTradeLicenseFormat(lines);
+          console.log("Detected Format:", formatType);
+
+          // **Call the appropriate function**
+          const organizedData =
+            formatType === "UAQ_Format_2"
+              ? organizeUAQDataSec(lines)
+              : organizeUAQData(lines);
+
+          console.log("Final Organized Data:", organizedData);
         } else if (status === "failed") {
           setLoading(false);
           console.error("OCR processing failed.");
@@ -1645,16 +1646,15 @@ const PersonalInformation = (userDetail) => {
           setTimeout(poll, pollInterval);
         }
       } catch (error) {
-        setLoading(false); // Stop loading in case of error
+        setLoading(false);
         console.error("Error during polling:", error);
       }
     };
 
-    // Start polling immediately
     poll();
   };
 
-  // Helper function to organize data
+  // Helper function to organize UAQ Format 1 data
   const organizeUAQData = (lines) => {
     const organizedData = {
       licenseDetails: {},
@@ -1716,17 +1716,80 @@ const PersonalInformation = (userDetail) => {
           break;
         case "Name":
         case "الإسم":
-          const investor = {
-            name: value,
-            nationality: lines[i + 2]?.content?.trim(),
-            role: lines[i + 4]?.content?.trim(),
-            share: lines[i + 6]?.content?.trim(),
-          };
-          organizedData.investors.push(investor);
-          i += 6; // Skip to the next investor
+          if (i + 6 < lines.length) {
+            // Prevent index errors
+            const investor = {
+              name: value,
+              nationality: lines[i + 2]?.content?.trim() || "N/A",
+              role: lines[i + 4]?.content?.trim() || "N/A",
+              share: lines[i + 6]?.content?.trim() || "N/A",
+            };
+            organizedData.investors.push(investor);
+            i += 6; // Skip to the next investor
+          }
           break;
       }
     }
+    setResponse(organizedData);
+    console.log("Organized Data:", organizedData);
+    return organizedData;
+  };
+
+  // Helper function to organize UAQ Format 2 data
+  const organizeUAQDataSec = (lines) => {
+    const organizedData = {
+      licenseDetails: {},
+      tradeInfo: {},
+      legalStatus: {},
+      investors: [],
+      contactInfo: {},
+      activities: "",
+    };
+
+    for (let i = 0; i < lines.length - 1; i++) {
+      const value = lines[i]?.content?.trim();
+      const key = lines[i + 1]?.content?.trim();
+
+      switch (key) {
+        case "LICENSE NO.":
+        case "رقم الرخصة":
+          organizedData.licenseDetails.licenseNumber = value;
+          break;
+        case "OPERATING NAME":
+        case "الإسم التجاري":
+          organizedData.tradeInfo.tradeName = value;
+          break;
+        case "TYPE OF LICENSE":
+        case "نوع الرخصة":
+          organizedData.legalStatus.name = value;
+          break;
+        case "ISSUE DATE":
+        case "تاريخ الإصدار":
+          organizedData.licenseDetails.issueDate = value;
+          break;
+        case "VALID TILL":
+        case "تاريخ الإنتهاء":
+          organizedData.licenseDetails.expiryDate = value;
+          break;
+        case "MANAGER":
+        case "المدير":
+          organizedData.licenseDetails.manager = value;
+          break;
+        case "ADDRESS":
+        case "العنوان":
+          organizedData.contactInfo.address = value;
+          break;
+        case "ACTIVITY":
+        case "النشاط":
+          organizedData.activities = value;
+          break;
+        case "LICENSEE":
+        case "صاحب الرخصة":
+          organizedData.licenseDetails.licensee = value;
+          break;
+      }
+    }
+
     setResponse(organizedData);
     console.log("Organized Data:", organizedData);
     return organizedData;
@@ -2037,7 +2100,7 @@ const PersonalInformation = (userDetail) => {
   // Function to handle ID Back file input change and convert to base64
 
   const handleIDBACKuploadFileChange = (event) => {
-    // uploadFrontPicture(); // Assuming you need to call this function for front image
+    uploadFrontPicture(); // Assuming you need to call this function for front image
     setLoading(true); // Start loading state
     const file = event.target.files[0];
 
@@ -2087,6 +2150,19 @@ const PersonalInformation = (userDetail) => {
     if (match && match.length === 3) {
       const mimeType = match[1];
       const base64Data = match[2];
+      return { mimeType, base64Data };
+    } else {
+      console.error("Invalid data URL");
+      return { mimeType: null, base64Data: "" };
+    }
+  };
+  const extractMIMETypeAndBase64 = (dataUrl) => {
+    const regex = /^data:(image\/\w+|application\/pdf);base64,(.+)/;
+    const match = dataUrl.match(regex);
+
+    if (match && match.length === 3) {
+      const mimeType = match[1]; // Extract the correct MIME type
+      const base64Data = match[2]; // Extract Base64 data
       return { mimeType, base64Data };
     } else {
       console.error("Invalid data URL");
@@ -2149,27 +2225,32 @@ const PersonalInformation = (userDetail) => {
     // Assuming `selectedIDFrontImageBase64` holds the Base64 string
     // console.log("selectedIDFrontImageBase64", selectedIDFrontImageBase64);
 
-    const byteArray = base64ToByteArray(selectedIDFrontImageBase64);
+    // const byteArray = base64ToByteArray(selectedIDFrontImageBase64);
     // console.log("byteArray", byteArray);
-    const CompanyCode = companyDetails.companyCode;
-    const UserName = companyDetails.userlogin;
-    const Password = companyDetails.userpwd;
-    const ClientName = companyDetails.companyName;
+    // const CompanyCode = companyDetails.companyCode;
+    // const UserName = companyDetails.userlogin;
+    // const Password = companyDetails.userpwd;
+    // const ClientName = companyDetails.companyName;
     const data = {
-      CompanyCode,
-      UserName,
-      Password,
-      Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: csCoreSysID,
-      Document_NO: "",
-      Document_issue_Date: dateFormat(formData.issueDate),
-      Document_expiry_Date: dateFormat(formData.expiryDate),
+      E_KYC_KEY: "D8B08F37-2DEA-4A41-922E-CD815F6B6B70",
+      CUSTOMER_GID: authUser.ROW_ID_GID,
+      Document_NO: (formData.licensenumber || formData.idNumber || "").replace(
+        /-/g,
+        ""
+      ),
+      Document_issue_Date: formData.issueDate,
+      Document_expiry_Date: formData.expiryDate,
 
-      doc_MASTER_DETAILS: "",
-      remarks: "",
-      doc_name: formData.idType === "Emirates ID" ? "EID.png" : "Passport.png",
-      doc_Byte: "",
+      doc_MASTER_DETAILS:
+        formData.idTypeName +
+        (formData.idTypeName === "Passport" ? "" : " front"),
+      remarks: "uploaded by Digital Onboarding",
+      doc_name:
+        formData.idTypeName === "Emirates ID" ? "EID.png" : "Passport.png",
       doc_Base64: selectedIDFrontImageBase64,
+      Doccument_Master_type: "1",
+      nDocId: nDocId,
+      filePath: filePath,
     };
 
     // if (!data.ROW_ID_GID || !data.Email) {
@@ -2178,8 +2259,9 @@ const PersonalInformation = (userDetail) => {
     //   setLoading(false);
     //   return;
     // }
+    console.log("@data", data);
 
-    SAVE_DOCUMENTAPI(data, IMGBASE64ResponseHandler);
+    SAVE_CUSTOMER_DOCUMENT_IIAPI(data, IMGBASE64ResponseHandler);
   };
 
   const uploadBackPicture = (base64String) => {
@@ -2192,23 +2274,25 @@ const PersonalInformation = (userDetail) => {
 
     // setLoading(true);
     // console.log("BasicBase64", selectedIDBackImageBase64);
-    const CompanyCode = companyDetails.companyCode;
-    const UserName = companyDetails.userlogin;
-    const Password = companyDetails.userpwd;
+    // const CompanyCode = companyDetails.companyCode;
+    // const UserName = companyDetails.userlogin;
+    // const Password = companyDetails.userpwd;
     const data = {
-      CompanyCode,
-      UserName,
-      Password,
-      Doccument_Master_type: "1",
-      CORE_SYSTEM_ID: csCoreSysID,
-      Document_NO: "",
+      E_KYC_KEY: "D8B08F37-2DEA-4A41-922E-CD815F6B6B70",
+      CUSTOMER_GID: authUser.ROW_ID_GID,
+      Document_NO: (formData.licensenumber || formData.idNumber || "").replace(
+        /-/g,
+        ""
+      ),
       Document_issue_Date: formData.issueDate,
       Document_expiry_Date: formData.expiryDate,
 
-      doc_MASTER_DETAILS: "",
-      remarks: "",
+      doc_MASTER_DETAILS: formData.idTypeName + " back",
+      remarks: "uploaded by Digital Onboarding",
       doc_name: "EIDBACK.png",
-      doc_Byte: selectedIDBackImageBase64,
+      doc_Base64: selectedIDBackImageBase64,
+      nDocId: idBacknDocId,
+      filePath: idBackFilePath,
     };
 
     // if (!data.ROW_ID_GID || !data.Email) {
@@ -2218,7 +2302,7 @@ const PersonalInformation = (userDetail) => {
     //   return;
     // }
 
-    SAVE_DOCUMENTAPI(data, IMGBASE64ResponseHandler);
+    SAVE_CUSTOMER_DOCUMENT_IIAPI(data, IDBACKIMGBASE64ResponseHandler);
   };
 
   const SELFIEIMG64ResponseHandler = async (res) => {
@@ -2249,30 +2333,79 @@ const PersonalInformation = (userDetail) => {
   };
 
   const IMGBASE64ResponseHandler = async (res) => {
-    // console.log("IMGBASE64Resp", res);
-    // console.log("IMGBASE64Resp", res.responseBody);
-    // console.log("IMGBASE64Resp", res.responseBody.children[0]);
-    // console.log("IMGBASE64Resp", res.responseBody.children[2]);
+    console.log("@RESPIMG@@@", res.responseBody.children[4]); // Logs the objDocSaveDetails structure
 
-    const ErrorMsg = res.responseBody.children[0];
-    const ErrorMsg1 = res.responseBody.children[2];
+    const errorMsg = res.responseBody.children[0]?.value;
+    const errorMsg1 = res.responseBody.children[2]?.value;
 
-    if (ErrorMsg.value !== "2") {
+    if (errorMsg !== "2") {
       setLoading(false);
-      toast.error(ErrorMsg1.value);
+      toast.error(errorMsg1);
     } else {
-      const data = res.responseBody.children[2];
-      if (data?.value) {
+      // Extracting document details from objDocSaveDetails
+      const docSaveDetails =
+        res.responseBody.children[4]?.children[0]?.children || [];
+
+      const documentDetails = docSaveDetails.map((item) => ({
+        name: item.name,
+        value: item.value,
+      }));
+
+      console.log("Extracted Document Details:", documentDetails);
+      setNDocId(documentDetails[8].value);
+      setFilePath(documentDetails[9].value);
+      console.log("Extracted Document Details@2:", documentDetails[8].value);
+      console.log("Extracted Document Details@3:", documentDetails[9].value);
+
+      if (documentDetails.length > 0) {
         setLoading(false);
-        toast.success(ErrorMsg1.value);
-        // console.log(data.value);
+        // You can use documentDetails for further processing (e.g., saving, displaying in UI)
       } else {
         setLoading(false);
         toast.error("Something went wrong!!");
       }
     }
   };
+  const IDBACKIMGBASE64ResponseHandler = async (res) => {
+    console.log("@RESPIMG@@@", res.responseBody.children[4]); // Logs the objDocSaveDetails structure
 
+    const errorMsg = res.responseBody.children[0]?.value;
+    const errorMsg1 = res.responseBody.children[2]?.value;
+
+    if (errorMsg !== "2") {
+      setLoading(false);
+      toast.error(errorMsg1);
+    } else {
+      // Extracting document details from objDocSaveDetails
+      const docSaveDetails =
+        res.responseBody.children[4]?.children[0]?.children || [];
+
+      const documentDetails = docSaveDetails.map((item) => ({
+        name: item.name,
+        value: item.value,
+      }));
+
+      console.log("Extracted Document Details:", documentDetails);
+      setIDBACKNDocId(documentDetails[8].value);
+      setIDBACKFilePath(documentDetails[9].value);
+      console.log(
+        "Extracted Document IDBACK Details@2:",
+        documentDetails[8].value
+      );
+      console.log(
+        "Extracted Document IDBACK Details@3:",
+        documentDetails[9].value
+      );
+
+      if (documentDetails.length > 0) {
+        setLoading(false);
+        // You can use documentDetails for further processing (e.g., saving, displaying in UI)
+      } else {
+        setLoading(false);
+        toast.error("Something went wrong!!");
+      }
+    }
+  };
   ////////////////////*****************E N D***************\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
   const validateFields = () => {
     const newErrors = {};
@@ -2287,6 +2420,8 @@ const PersonalInformation = (userDetail) => {
         newErrors.customerType = "Customer Type is required";
       }
     } else if (step === 2) {
+      console.log("Step 2", formData);
+
       // Validation for Step 2
       if (!formData.idType || formData.idType === "") {
         setLoading(false);
@@ -2351,7 +2486,11 @@ const PersonalInformation = (userDetail) => {
 
           newErrors.lastName = "Last Name is required";
         }
+        if (!formData.dateOfBirth && !response?.DateOfBirth?.content) {
+          setLoading(false);
 
+          newErrors.dateOfBirth = "Date of birth is required";
+        }
         if (!formData.profession || formData.profession === "") {
           setLoading(false);
 
@@ -2740,14 +2879,29 @@ const PersonalInformation = (userDetail) => {
       // Increment the step only if validation passes
       if (step >= 1 && step <= 3) {
         setLoading(false);
-        setStep((prevStep) => prevStep + 1);
+
+        if (step === 3) {
+          // Only call uploadBackPicture if customer type is "natural"
+          if (formData.customerType === "natural") {
+            Promise.resolve(uploadBackPicture())
+              .then(() => {
+                setStep((prevStep) => prevStep + 1);
+              })
+              .catch((error) => {
+                console.error("Error uploading back picture:", error);
+                // Stay on step 3 if there's an error
+              });
+          } else {
+            // If it's not "natural", proceed to the next step directly
+            setStep((prevStep) => prevStep + 1);
+          }
+        } else {
+          setStep((prevStep) => prevStep + 1);
+        }
       }
+
       // Check if it's the final step (step 4) to call the APIs
       if (step === 4) {
-        // console.log(
-        //   "Step 4 reached. Making API call based on customer type..."
-        // );
-
         // Check the customer type before running the API function
         if (formData.customerType === "legal") {
           SAVE_CUSTOMER_LEGALAPIFunc(response);
@@ -2964,27 +3118,36 @@ const PersonalInformation = (userDetail) => {
       formData.issueDate,
       response?.DateOfIssue?.content
     );
+    console.log("Issue Date:", response?.DateOfIssue?.content);
     // console.log(
     //   "Expiry Date:",
     //   formData.expiryDate,
     //   response?.DateOfExpiration?.content
     // );
 
-    const CompanyCode = companyDetails.companyCode;
-    const UserName = companyDetails.userlogin;
-    const Password = companyDetails.userpwd;
+    // const CompanyCode = companyDetails.companyCode;
+    // const UserName = companyDetails.userlogin;
+    // const Password = companyDetails.userpwd;
     const body = {
-      CompanyCode,
-      UserName,
-      Password,
+      CUSTOMER_GID_L: authUser.ROW_ID_GID,
+      COMPANY_GID_L: authUser.companyGid,
+      AGENT_GID_L: authUser.agenGid,
       CS_CORE_SYS_ID: csCoreSysID,
-      CS_LEGAL_NAME: formData.legalName,
+      CS_LEGAL_NAME: (
+        formData.legalName ||
+        response?.licenseDetails?.tradeName ||
+        response?.tradeInfo?.tradeName ||
+        ""
+      ).replace(/[^a-zA-Z0-9\s]/g, ""),
       CS_DATE_OF_INC: dateFormat(formData.incorporationDate),
       CS_CNTRY_OF_INC: formData.countryIncorporation,
       CS_LICENSE_TYPE: formData.licenseType,
-      CS_ID_NUMBER: formData.licensenumber,
-      CS_ISSUE_DATE: dateFormat(formData.issueDate),
-      CS_EXPIRY_DATE: dateFormat(formData.expiryDate),
+      CS_ID_NUMBER:
+        formData.licensenumber || response?.licenseDetails?.licenseNumber,
+      CS_ISSUE_DATE:
+        formData.issueDate || dateFormat(response?.licenseDetails?.issueDate),
+      CS_EXPIRY_DATE:
+        formData.expiryDate || dateFormat(response?.licenseDetails?.expiryDate),
 
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
@@ -3006,8 +3169,12 @@ const PersonalInformation = (userDetail) => {
 
     try {
       setLoading(true); // Show loader before making the API call
-      await SAVE_CUSTOMER_LEGALAPI(body, SAVE_CUSTOMER_LEGALAPIResponseHandler);
+      await SAVE_CUSTOMER_LEGAL_IIAPI(
+        body,
+        SAVE_CUSTOMER_LEGALAPIResponseHandler
+      );
     } catch (error) {
+      setLoading(false);
       console.error("Error @:", error);
       toast.error(error);
     } finally {
@@ -3056,31 +3223,33 @@ const PersonalInformation = (userDetail) => {
   };
 
   const SAVE_CUSTOMER_INDIVIDUALAPIFunc = async () => {
-    // console.log("@NATURALCUSTOMER OCR DATA");
-    // console.log(response);
+    console.log("@NATURALCUSTOMER OCR DATA");
+    console.log(response);
+    console.log("@@CompanyCode:", companyDetails);
 
     // Safely log the date of birth content from response
     // console.log("formData.dateOfBirth:", response?.DateOfBirth?.content);
 
     // Safely access properties in the response with fallback to formData
-    const CompanyCode = companyDetails.companyCode;
-    const UserName = companyDetails.userlogin;
-    const Password = companyDetails.userpwd;
+    // const CompanyCode = companyDetails.companyCode;
+    // const UserName = companyDetails.userlogin;
+    // const Password = companyDetails.userpwd;
+
     // Construct the body of the request
     const body = {
-      CompanyCode,
-      UserName,
-      Password,
+      CUSTOMER_GID_L: authUser.ROW_ID_GID,
+      COMPANY_GID_L: authUser.companyGid,
+      AGENT_GID_L: authUser.agenGid,
       CS_CORE_SYS_ID: csCoreSysID,
       CS_FIRST_NAME: formData.firstName,
       CS_LAST_NAME: formData.lastName,
       CS_DATE_OF_BIRTH: dateFormat(formData.dateOfBirth),
       CS_CNTRY_OF_NAT: formData.nationality,
       CS_ID_TYPE: formData.idType,
-      CS_ID_NUMBER: formData.idNumber,
-      CS_ISSUE_DATE: dateFormat(formData.issueDate),
+      CS_ID_NUMBER: formData.idNumber.replace(/-/g, ""),
+      CS_ISSUE_DATE: formData.issueDate,
 
-      CS_EXPIRY_DATE: dateFormat(formData.expiryDate),
+      CS_EXPIRY_DATE: formData.expiryDate,
       CS_SOF: formData.sourceOfFunds,
       CS_EMAIL: CSEmail,
       CS_PHONE: phoneNumber,
@@ -3098,7 +3267,7 @@ const PersonalInformation = (userDetail) => {
     try {
       setLoading(true);
       // Call the API with the constructed body and handle the response
-      await SAVE_CUSTOMER_INDIVIDUALAPI(
+      await SAVE_CUSTOMER_INDIVIDUAL_IIAPI(
         body,
         SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler
       );
@@ -3113,10 +3282,10 @@ const PersonalInformation = (userDetail) => {
   // Response handler for SAVE_CUSTOMER_INDIVIDUALAPI
   const SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler = (res) => {
     // console.log("SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:", res);
-    // console.log(
-    //   "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:",
-    //   res?.responseBody
-    // );
+    console.log(
+      "SAVE_CUSTOMER_INDIVIDUALAPIResponseHandler:",
+      res?.responseBody
+    );
 
     // Safely access response body and its children using optional chaining
     const responseBody = res?.responseBody;
@@ -3162,13 +3331,12 @@ const PersonalInformation = (userDetail) => {
       // console.log("Running function for front image upload");
 
       // Perform the front image upload
-      uploadFrontPicture();
+      // uploadFrontPicture();
 
       // Check if the ID type is "Emirates ID" and perform the back image upload if true
-      if (formData.idType === "Emirates ID") {
-        // console.log("Rssssunning function for back image upload");
-        uploadBackPicture();
-      }
+      // if (formData.idTypeName === "Emirates ID") {
+      //   uploadBackPicture();
+      // }
 
       // console.log("API response data:", data.value);
     } else {
@@ -4283,6 +4451,7 @@ const PersonalInformation = (userDetail) => {
                                 <div className="upload-content">
                                   <img
                                     src={
+                                      !selectedPDFFile &&
                                       selectedIDFrontCroppedImage
                                         ? require("../../assets/images/selecteduploadimg.png")
                                         : require("../../assets/images/unselecteduploadimg.png")
@@ -4293,18 +4462,20 @@ const PersonalInformation = (userDetail) => {
                                 </div>
                               </UploadLabel>
                             </UploadContainer>
-                            {selectedIDFrontCroppedImage && (
-                              <p className="">
-                                {formData.idTypeName} uploaded.
-                              </p>
-                            )}
-                            {selectedIDFrontCroppedImage && (
-                              <img
-                                src={selectedIDFrontCroppedImage}
-                                alt="Selected ID Front"
-                                className="id-preview"
-                              />
-                            )}
+                            {!selectedPDFFile &&
+                              selectedIDFrontCroppedImage && (
+                                <p className="">
+                                  {formData.idTypeName} uploaded.
+                                </p>
+                              )}
+                            {!selectedPDFFile &&
+                              selectedIDFrontCroppedImage && (
+                                <img
+                                  src={selectedIDFrontCroppedImage}
+                                  alt="Selected ID Front"
+                                  className="id-preview"
+                                />
+                              )}
                             {!selectedIDFrontCroppedImage && (
                               <p style={{ color: "red" }}>
                                 {errors.idFrontStep3}
@@ -4385,7 +4556,7 @@ const PersonalInformation = (userDetail) => {
                               )}
                           </div>
                           <div className="form-field">
-                            <label htmlFor="dateOfBirth">Date of Birth:</label>
+                            <label htmlFor="dateOfBirth">Date of Birth*:</label>
                             <input
                               // type="date"
                               id="dateOfBirth"

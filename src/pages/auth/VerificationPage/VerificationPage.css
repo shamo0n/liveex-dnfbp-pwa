@@ -120,7 +120,19 @@
   overflow: visible; 
 }
 
-
+.comp-app-name {
+  font-size: clamp(24px, 5vw, 48px);
+  font-weight: 400;
+  font-family: 'Concert One';
+  line-height: 1.2; /* Adjust for better vertical spacing */
+  text-align: center;
+  color: #558DBB;
+  margin-bottom: 20px;
+  white-space: normal; /* Allow wrapping */
+  overflow-wrap: break-word; /* Ensures breaking within words if needed */
+  word-break: break-word; /* Ensures breaking for long words */
+  max-width: 100%; /* Prevents overflow beyond the container */
+}
 
 /* Form Styling */
 .verification-form {
@@ -168,7 +180,7 @@ color: #F8F8FF;
   /* Show welcome text, image, and DIGITAL ONBOARDING name inside left card on mobile */
   .verification-card .welcome-text,
   .verification-card .welcome-image,
-  .verification-card .app-name {
+  .verification-card .app-name .comp-app-name{
     display: block; /* Show on mobile */
     margin-bottom: 15px;
     color: #F8F8FF;
@@ -194,7 +206,7 @@ color: #F8F8FF;
     font-family: Almendra;
   }
 
-  .app-name {
+  .app-name .comp-app-name{
     font-size: 28px;
     margin-bottom: 10px;
   }
@@ -261,7 +273,7 @@ color: #F8F8FF;
     font-family: Almendra;
   }
 
-  .app-name {
+  .app-name .comp-app-name{
     font-size: 22px;
   }
 

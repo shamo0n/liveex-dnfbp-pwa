@@ -12,45 +12,51 @@ import VerificationPage from "./pages/auth/VerificationPage/VerificationPage";
 import Otp from "./pages/Otp/Otp";
 import ReadURLComponent from "./components/ReadURLComponent";
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
+import KycProcess from "./pages/KycProcess/KycProcess";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [firstRun, setFirstRun] = useState(true);
+  const [loading, setLoading] = useState(true);
 
-  // useEffect(() => {
-  //   const loggedInUser = sessionStorage.getItem("isLoggedIn");
-  //   if (loggedInUser) {
-  //     setIsLoggedIn(true);
-  //   } else {
-  //     setFirstRun(false);
-  //   }
-  // }, []);
+  useEffect(() => {
+    const loggedInUser = sessionStorage.getItem("isLoggedIn");
+    setIsLoggedIn(!!loggedInUser);
+    setLoading(false);
+  }, []);
 
   const handleLogin = () => {
     setIsLoggedIn(true);
-    sessionStorage.setItem("isLoggedIn", true);
+    sessionStorage.setItem("isLoggedIn", "true");
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
     sessionStorage.removeItem("isLoggedIn");
   };
+
   const basename =
     process.env.NODE_ENV === "production" ? "/DigitalOnboarding" : "";
 
-  //basename="/DigitalOnboarding"     only use when publish live
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <Router basename={basename}>
       <div className="App">
+        {isLoggedIn && <AppNavbar onLogout={handleLogout} />}
         <Routes>
+          {/* Authenticated Routes */}
           {isLoggedIn ? (
             <>
-              <AppNavbar onLogout={handleLogout} />
               <Route path="/users" element={<Users />} />
               <Route path="/" element={<ReadURLComponent />} />
+              <Route path="*" element={<Navigate to="/users" replace />} />
             </>
           ) : (
+            /* Unauthenticated Routes */
             <>
+              <Route path="/kycprocess" element={<KycProcess />} />
               <Route path="/verificationpage" element={<VerificationPage />} />
               <Route path="/otp" element={<Otp />} />
               <Route
@@ -58,15 +64,7 @@ function App() {
                 element={<PersonalInformation />}
               />
               <Route path="/error" element={<ErrorPage />} />
-              <Route
-                path="/:ID"
-                element={<Navigate to="/verificationpage" />}
-              />
-              {/* ///this is only for local publish */}
-              {/* <Route
-                path="/*"
-                element={<Navigate to="/verificationpage" replace />}
-              /> */}
+              <Route path="*" element={<Navigate to="/verificationpage" replace />} />
             </>
           )}
         </Routes>

@@ -82,6 +82,7 @@ const Step2 = ({
             <option value="">Select ID Type</option>
             {trIdentifiertypeINDList && trIdentifiertypeINDList.length > 0 ? (
               trIdentifiertypeINDList.map((idTypes) => (
+                console.log("ID Types:", idTypes),                
                 <option key={idTypes.ROW_ID._text} value={idTypes.ROW_ID._text}>
                   {idTypes.IDType._text}
                 </option>

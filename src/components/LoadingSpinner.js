@@ -4,7 +4,9 @@ import { Spinner } from "react-bootstrap";
 const LoadingSpinner = () => {
   return (
     <div style={styles.overlay}>
-      <Spinner animation="border" role="status" style={styles.spinner} />
+      <div style={styles.box}>
+        <Spinner animation="border" role="status" style={styles.spinner} />
+      </div>
     </div>
   );
 };
@@ -21,6 +23,14 @@ const styles = {
     justifyContent: "center",
     alignItems: "center",
     zIndex: 9999, // Ensure it covers other elements
+  },
+  box: {
+    backgroundColor: "#ffffff", // White background for the box
+    padding: "20px", // Adds space around the spinner
+    borderRadius: "10px", // Optional: rounded corners for the box
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   spinner: {
     color: "#701E7D",

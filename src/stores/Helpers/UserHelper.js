@@ -21,7 +21,7 @@ export const colors = {
 // };
 
 export const URL = {
-  API: "https://liveexshield.com/DNFBPS_LIVE_API/DNFBPS_API.asmx",
+  API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
   // API: "http://localhost:49987/LiveExShieldOnBoarding/ApiFunctions.asmx", //local
 };
 // export const termsAndCondition =
