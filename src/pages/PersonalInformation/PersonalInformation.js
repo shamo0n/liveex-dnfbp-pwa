@@ -42,6 +42,11 @@ import Step1 from "../../components/Steps/Step1";
 import Step2 from "../../components/Steps/Step2";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import { format, parse } from "date-fns";
+import { registerLocale } from "react-datepicker";
+import enGB from "date-fns/locale/en-GB"; // this uses dd/MM/yyyy format
+registerLocale("en-GB", enGB);
+
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
 
@@ -3083,7 +3088,6 @@ const PersonalInformation = (userDetail) => {
     }
   };
 
-
   const resetInputStates = () => {
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -3244,7 +3248,7 @@ const PersonalInformation = (userDetail) => {
       CS_CORE_SYS_ID: csCoreSysID,
       CS_FIRST_NAME: formData.firstName,
       CS_LAST_NAME: formData.lastName,
-      CS_DATE_OF_BIRTH: dateFormat(formData.dateOfBirth),
+      CS_DATE_OF_BIRTH: formData.dateOfBirth,
       CS_CNTRY_OF_NAT: formData.nationality,
       CS_ID_TYPE: formData.idType,
       CS_ID_NUMBER: formData.idNumber.replace(/-/g, ""),
@@ -4559,24 +4563,33 @@ const PersonalInformation = (userDetail) => {
                           <div className="form-field">
                             <label htmlFor="dateOfBirth">Date of Birth*:</label>
                             <DatePicker
-                              style={{ width: "100%" }}
+                              locale="en-GB"
                               id="dateOfBirth"
                               selected={
                                 formData.dateOfBirth
-                                  ? new Date(formData.dateOfBirth)
+                                  ? parse(
+                                      formData.dateOfBirth,
+                                      "dd/MM/yyyy",
+                                      new Date()
+                                    )
                                   : null
                               }
                               onChange={(date) =>
                                 handleInputChange({
-                                  target: { name: "dateOfBirth", value: date },
+                                  target: {
+                                    name: "dateOfBirth",
+                                    value: format(date, "dd/MM/yyyy"), // saves as string
+                                  },
                                 })
                               }
                               dateFormat="dd/MM/yyyy"
-                              maxDate={new Date()} // Optional: prevent future dates
+                              maxDate={new Date()}
                               showYearDropdown
                               scrollableYearDropdown
                               yearDropdownItemNumber={100}
                               placeholderText="Select date of birth"
+                              className="form-control"
+                              style={{ width: "100%" }}
                             />
                             {errors.dateOfBirth &&
                               !response?.DateOfBirth?.content && (

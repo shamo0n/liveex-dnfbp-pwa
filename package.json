@@ -22,6 +22,7 @@
     "bootstrap": "^5.3.3",
     "buffer": "^6.0.3",
     "crypto-js": "^4.2.0",
+    "date-fns": "^4.1.0",
     "dynamsoft-camera-enhancer": "^4.0.3",
     "dynamsoft-capture-vision-router": "^2.2.30",
     "dynamsoft-javascript-barcode": "^9.6.42",
