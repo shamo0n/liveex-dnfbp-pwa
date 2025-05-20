@@ -3083,7 +3083,6 @@ const PersonalInformation = (userDetail) => {
     }
   };
 
-
   const resetInputStates = () => {
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -4265,6 +4264,7 @@ const PersonalInformation = (userDetail) => {
                                 </div>
                               </UploadLabel>
                             </UploadContainer>
+
                             {selectedIDFrontCroppedImage && (
                               <img
                                 src={selectedIDFrontCroppedImage}
@@ -4279,7 +4279,6 @@ const PersonalInformation = (userDetail) => {
                             )}
                           </div>
                         </div>
-
                         <div className="col-md-4">
                           <div className="card-body text-center">
                             <UploadContainer>
@@ -4327,6 +4326,47 @@ const PersonalInformation = (userDetail) => {
                             )}
                           </div>
                         </div>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="selfieStep3">
+                                <Input
+                                  type="file"
+                                  id="selfieStep3"
+                                  name="selfieStep3"
+                                  capture="user" // front camera for selfies
+                                  accept="image/*"
+                                  // onChange={handleSelfieUploadFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedSelfieImage}
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedSelfieImage
+                                        ? require("../../assets/images/selectedselfie.png")
+                                        : require("../../assets/images/unselectedselfie.png")
+                                    }
+                                    alt="Selfie Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedSelfieImage && (
+                              <img
+                                src={selectedSelfieImage}
+                                alt="Selected Selfie"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedSelfieImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.selfieStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
                       </>
                     ) : (
                       <>
@@ -4370,6 +4410,47 @@ const PersonalInformation = (userDetail) => {
                             {!selectedIDFrontCroppedImage && (
                               <p style={{ color: "red" }}>
                                 {errors.idFrontStep3}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="col-md-4">
+                          <div className="card-body text-center">
+                            <UploadContainer>
+                              <UploadLabel htmlFor="selfieStep3">
+                                <Input
+                                  type="file"
+                                  id="selfieStep3"
+                                  name="selfieStep3"
+                                  capture="user" // front camera for selfies
+                                  accept="image/*"
+                                  // onChange={handleSelfieUploadFileChange}
+                                  style={{ display: "none" }}
+                                  disabled={!!selectedSelfieImage}
+                                />
+                                <div className="upload-content">
+                                  <img
+                                    src={
+                                      selectedSelfieImage
+                                        ? require("../../assets/images/selectedselfie.png")
+                                        : require("../../assets/images/unselectedselfie.png")
+                                    }
+                                    alt="Selfie Icon"
+                                    className="icon-image"
+                                  />
+                                </div>
+                              </UploadLabel>
+                            </UploadContainer>
+                            {selectedSelfieImage && (
+                              <img
+                                src={selectedSelfieImage}
+                                alt="Selected Selfie"
+                                className="id-preview"
+                              />
+                            )}
+                            {!selectedSelfieImage && (
+                              <p style={{ color: "red" }}>
+                                {errors.selfieStep3}
                               </p>
                             )}
                           </div>

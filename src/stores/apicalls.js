@@ -4,13 +4,13 @@ import { dateformatted } from "../utils/util";
 
 export const Constants = {
   ////////////////////////LiveEx_DNFBPS_Digital_API//////////////////////
-  API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
+  // API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
 
   /////////// LiveEx_DNFBPS_Digital_API 2025///////
   // API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API_2025/DNFBPS_API.asmx",
 
   /////////// DNFBPS_AGENTS_Digital_API///////
-  // API: "https://liveexshield.com/DNFBPS_AGENTS_Digital_API/DNFBPS_API.asmx",
+  API: "https://liveexshield.com/DNFBPS_AGENTS_Digital_API/DNFBPS_API.asmx",
 };
 
 const soapXMLMain = (body) => {
