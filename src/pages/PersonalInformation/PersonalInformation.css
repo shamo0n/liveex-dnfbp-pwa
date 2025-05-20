@@ -510,7 +510,10 @@ input[type="checkbox"] {
 .section-heading.collapsed .arrow {
   transform: rotate(-90deg); /* Rotate the arrow when collapsed */
 }
-
+/* Ensure the input inside DatePicker spans full width */
+.react-datepicker-wrapper {
+  width: 100% !important;
+}
 
 .checkbox-container {
   display: flex;

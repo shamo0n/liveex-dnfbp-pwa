@@ -40,7 +40,8 @@ import { colors } from "../../stores/Helpers/UserHelper";
 import { AuthContext, useAuth } from "../../Contexts/AuthContext";
 import Step1 from "../../components/Steps/Step1";
 import Step2 from "../../components/Steps/Step2";
-
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 const PersonalInformation = (userDetail) => {
   const location = useLocation(); // Get the location object
 
@@ -3052,7 +3053,6 @@ const PersonalInformation = (userDetail) => {
     const [day, month, year] = dateString.split("/"); // Split the date by "/"
     return `${year}-${month}-${day}`; // Return in yyyy-MM-dd format
   };
-
   const handleInputChange = (e) => {
     const { name, value, files, type } = e.target;
 
@@ -3082,6 +3082,7 @@ const PersonalInformation = (userDetail) => {
       }));
     }
   };
+
 
   const resetInputStates = () => {
     setFormData((prevFormData) => ({
@@ -4557,13 +4558,25 @@ const PersonalInformation = (userDetail) => {
                           </div>
                           <div className="form-field">
                             <label htmlFor="dateOfBirth">Date of Birth*:</label>
-                            <input
-                              // type="date"
+                            <DatePicker
+                              style={{ width: "100%" }}
                               id="dateOfBirth"
-                              name="dateOfBirth"
-                              value={formData.dateOfBirth}
-                              onChange={handleInputChange}
-                              required
+                              selected={
+                                formData.dateOfBirth
+                                  ? new Date(formData.dateOfBirth)
+                                  : null
+                              }
+                              onChange={(date) =>
+                                handleInputChange({
+                                  target: { name: "dateOfBirth", value: date },
+                                })
+                              }
+                              dateFormat="dd/MM/yyyy"
+                              maxDate={new Date()} // Optional: prevent future dates
+                              showYearDropdown
+                              scrollableYearDropdown
+                              yearDropdownItemNumber={100}
+                              placeholderText="Select date of birth"
                             />
                             {errors.dateOfBirth &&
                               !response?.DateOfBirth?.content && (
