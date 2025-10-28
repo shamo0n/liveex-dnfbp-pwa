@@ -2641,7 +2641,7 @@ const PersonalInformation = (userDetail) => {
       }
     } else if (step === 5) {
       // Check the entity type before running the validation
-      if (formData.entityType === "NATURAL PERSON") {
+      if (formData.entityType === "NATURAL PERSONS") {
         // Perform validation for NATURAL PERSON
         if (!formData.fullname) {
           setLoading(false);
@@ -5395,7 +5395,7 @@ const PersonalInformation = (userDetail) => {
                           </div>
                         ))}
                       </div>
-                      {formData.entityType === "NATURAL PERSON" && (
+                      {formData.entityType === "NATURAL PERSONS" && (
                         <>
                           {!isShareholderDetCollapsed && (
                             <>

@@ -133,7 +133,7 @@ const VerificationPage = () => {
 
   // Handle the response from the company details API
   const handleCompanyDetailsResponse = (response) => {
-    // console.log("COMPANY DETAILS Response:", response);
+    console.log("COMPANY DETAILS Response:", response);
 
     if (!response.success) {
       // console.log("API call failed.");
@@ -228,7 +228,7 @@ const VerificationPage = () => {
 
   // Handle the email API response
   const handleEmailResponse = (response) => {
-    // console.log("Email Response:", response);
+    console.log("Email Response:", response);
     // console.log("@EMAILRESPONSE", response);
 
     if (!response.success) {

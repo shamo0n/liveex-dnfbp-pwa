@@ -1,25 +1,26 @@
 /* Root style for layout and background */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 .Main-wrapper {
+  width: 100vw;
+  min-height: 100vh;
 
-  width: 100vw; 
-  min-height: 100vh; 
-  
-  background-image: url('../../assets/images/backgroundSec.png');
-  background-attachment: fixed; 
-  background-size: 100% 100%; 
-  background-repeat: no-repeat; 
-  background-position: top center; 
+  background-image: url("../../assets/images/backgroundSec.png");
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top center;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 20px; 
-  box-sizing: border-box; 
-  overflow: hidden; 
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 /* Container for form */
 .company-info-container {
@@ -36,7 +37,7 @@
 
 /* New Form Background */
 .form-background {
-  background-color: #f0f4f8; 
+  background-color: #f0f4f8;
   padding: 40px;
   border-radius: 10px; /* Rounded corners */
   box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1); /* Subtle shadow */
@@ -58,18 +59,18 @@
   object-fit: cover;
    */
 
-  width: 100px; 
-  height: auto; 
-  margin-bottom: 10px; 
+  width: 100px;
+  height: auto;
+  margin-bottom: 10px;
   margin-right: 20px;
   /* border-radius: 50%;
-  border: 2px solid #701E7D; */
+  border: 2px solid #007ad6; */
 }
 
 .company-name {
   font-size: 26px;
   font-weight: 600;
-  color: #701E7D;
+  color: #007ad6;
 }
 .getingstarted-header {
   width: 100%;
@@ -82,7 +83,7 @@
 
 .getingstarted-name {
   font-family: Montserrat, sans-serif;
-  color: #701e7d;
+  color: #007ad6;
   font-weight: 700;
   font-size: 32px;
   line-height: 40px; /* Adjusted for better readability */
@@ -90,7 +91,7 @@
 
 .getingstarted-text {
   font-family: Montserrat, sans-serif;
-  color: #5C5C58;
+  color: #5c5c58;
   font-weight: 400;
   font-size: 16px;
   line-height: 26px;
@@ -114,7 +115,7 @@
 }
 
 .step-line.active {
-  background-color: #701E7D; /* Active color */
+  background-color: #007ad6; /* Active color */
 }
 /* Progress Indicator */
 .progress-indicator {
@@ -140,7 +141,7 @@
 }
 
 .step-circle.active {
-  background-color: #701E7D;
+  background-color: #007ad6;
   color: white;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
 }
@@ -153,7 +154,7 @@
 
 .step h3 {
   font-size: 22px;
-  color: #701E7D;
+  color: #007ad6;
   margin-bottom: 15px;
 }
 
@@ -175,12 +176,9 @@
   transition: border-color 0.3s ease; /* Smooth border color transition */
 }
 
-
-
-
 .step input:focus,
 .step select:focus {
-  border-color:#701E7D; /* Change border color on focus */
+  border-color: #007ad6; /* Change border color on focus */
   outline: none; /* Remove default outline */
 }
 .step.completion-message {
@@ -200,7 +198,7 @@
 }
 
 .message-text .highlight {
-  color: #701E7D; /* Professional  color for emphasis */
+  color: #007ad6; /* Professional  color for emphasis */
   font-weight: 600;
 }
 
@@ -211,7 +209,8 @@
   margin-top: 30px;
 }
 /* Common Button Styling */
-.next-button, .prev-button {
+.next-button,
+.prev-button {
   width: 50px; /* Adjust the size as needed */
   height: 50px;
   background-color: transparent;
@@ -224,17 +223,18 @@
 }
 
 /* Hover Effect */
-.next-button:hover, .prev-button:hover {
+.next-button:hover,
+.prev-button:hover {
   transform: scale(1.1); /* Scale up slightly */
   opacity: 0.8; /* Reduce opacity slightly */
 }
 
 /* Method 1: Styling for Image Inside Button */
-.prev-button .button-image, .next-button .button-image {
+.prev-button .button-image,
+.next-button .button-image {
   width: 100%;
   height: auto;
 }
-
 
 /* Upload content */
 .upload-card {
@@ -395,40 +395,39 @@ h5 {
     font-size: 14px; /* Smaller input font size for mobile */
   }
 
- 
-/* Set the input fields to be full-width for mobile devices */
-input[type="text"],
-input[type="number"],
-input[type="date"],
-input[type="tel"],
-input[type="email"],
-select {
-  width: 100%; /* Make inputs full-width on smaller screens */
-  padding: 10px; /* Adjust padding for a compact layout */
-  margin: 5px 0; /* Add margin for spacing between fields */
-  box-sizing: border-box; /* Ensure padding doesn't affect the width */
-}
+  /* Set the input fields to be full-width for mobile devices */
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="email"],
+  select {
+    width: 100%; /* Make inputs full-width on smaller screens */
+    padding: 10px; /* Adjust padding for a compact layout */
+    margin: 5px 0; /* Add margin for spacing between fields */
+    box-sizing: border-box; /* Ensure padding doesn't affect the width */
+  }
 
-/* Specific styling for the % Shareholding input field */
-#sharelegalpercentage {
-  width: 100%; /* Full-width on mobile devices */
-  padding: 10px; /* Consistent padding for a cleaner look */
-  margin: 5px 0; /* Ensure spacing between fields */
-  border: 1px solid #ccc; /* Add a border for a defined look */
-  border-radius: 4px; /* Smooth corners */
-}
+  /* Specific styling for the % Shareholding input field */
+  #sharelegalpercentage {
+    width: 100%; /* Full-width on mobile devices */
+    padding: 10px; /* Consistent padding for a cleaner look */
+    margin: 5px 0; /* Ensure spacing between fields */
+    border: 1px solid #ccc; /* Add a border for a defined look */
+    border-radius: 4px; /* Smooth corners */
+  }
 
-/* General styling for labels to align them properly */
-label {
-  display: block; /* Ensure labels are on their own line */
-  margin-bottom: 5px; /* Add spacing between label and input */
-  font-size: 14px; /* Smaller font size for mobile readability */
-  /* color: #F8F8FF; */
-}
+  /* General styling for labels to align them properly */
+  label {
+    display: block; /* Ensure labels are on their own line */
+    margin-bottom: 5px; /* Add spacing between label and input */
+    font-size: 14px; /* Smaller font size for mobile readability */
+    /* color: #F8F8FF; */
+  }
 
   .save-customer-btn,
   .complete-button {
-    background-color: #701E7D;
+    background-color: #007ad6;
     color: white;
     border: none;
     padding: 12px 24px;
@@ -453,8 +452,6 @@ label {
     max-width: 100px; /* Limit width for smaller devices */
     padding: 10px; /* Reduce padding to save space */
   }
-
- 
 }
 
 @media (max-width: 600px) {
@@ -479,7 +476,6 @@ input[type="checkbox"] {
   margin-right: 10px; /* Space between checkbox and label */
 }
 
-
 .section-heading {
   background-color: #f0f0f0;
   color: #333;
@@ -497,7 +493,7 @@ input[type="checkbox"] {
 }
 
 .section-heading:hover {
-  background-color: #701E7D;
+  background-color: #007ad6;
   color: #fff;
   box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
 }
@@ -528,7 +524,7 @@ input[type="checkbox"] {
 
 .save-customer-btn {
   padding: 10px 20px;
-  background-color: #701E7D; /* Primary color */
+  background-color: #007ad6; /* Primary color */
   color: #fff; /* White text */
   border: none;
   border-radius: 5px;
@@ -539,7 +535,7 @@ input[type="checkbox"] {
 }
 
 .save-customer-btn:hover {
-  background-color: #701E7D  ; /* Darker on hover */
+  background-color: #007ad6; /* Darker on hover */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
 }
 
@@ -565,7 +561,6 @@ input[type="checkbox"] {
 .complete-button:hover {
   background-color: #45a049; /* Darker green on hover */
 }
-
 
 .customer-type-toggle {
   display: flex;

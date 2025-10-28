@@ -1,21 +1,21 @@
 /* Background container styling */
 .background-container {
-  width: 100vw; 
-    min-height: 100vh; 
-    
-    background-image: url('../../assets/images/backgroundSec.png');
-    background-attachment: fixed; 
-    background-size: 100% 100%; 
-    background-repeat: no-repeat; 
-    background-position: top center; 
-  
-    /* display: flex;
+  width: 100vw;
+  min-height: 100vh;
+
+  background-image: url("../../assets/images/backgroundSec.png");
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top center;
+
+  /* display: flex;
     justify-content: center;
     align-items: center; */
-  
-    padding: 20px; 
-    box-sizing: border-box;
-    overflow: hidden; 
+
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* Form container styling */
@@ -44,7 +44,7 @@
 
 h2 {
   text-align: center;
-  color: #701e7d;
+  color: #007ad6;
   font-size: 1.8em;
   margin-bottom: 25px;
   font-weight: 600;
@@ -77,14 +77,14 @@ h2 {
 }
 
 .otp-input:focus {
-  border-color: #701e7d;
+  border-color: #007ad6;
   outline: none;
-  box-shadow: 0px 0px 8px rgba(112, 30, 125, 0.5);
+  box-shadow: 0px 0px 8px rgba(0, 122, 214, 0.5);
 }
 
 .otp-input:hover {
-  border-color: #701e7d;
-  box-shadow: 0px 0px 6px rgba(112, 30, 125, 0.4);
+  border-color: #007ad6;
+  box-shadow: 0px 0px 6px rgba(0, 122, 214, 0.4);
 }
 .verify-button {
   width: 100%;
@@ -93,22 +93,22 @@ h2 {
   font-size: 1.2em;
   font-weight: bold;
   color: #ffffff;
-  background-color: #701e7d;
+  background-color: #007ad6;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0px 5px 10px rgba(112, 30, 125, 0.3);
+  box-shadow: 0px 5px 10px rgba(0, 122, 214, 0.3);
 }
 
 .verify-button:hover {
-  background-color: #5c1865; /* Darker shade for hover */
-  box-shadow: 0px 8px 15px rgba(112, 30, 125, 0.4);
+  background-color: #007ad6; /* Darker shade for hover */
+  box-shadow: 0px 8px 15px rgba(0, 122, 214, 0.4);
 }
 
 .verify-button:active {
-  background-color: #4e1455; /* Even darker shade on click */
-  box-shadow: 0px 4px 8px rgba(112, 30, 125, 0.2);
+  background-color: #007ad6; /* Even darker shade on click */
+  box-shadow: 0px 4px 8px rgba(0, 122, 214, 0.2);
   transform: translateY(2px); /* Slight press effect */
 }

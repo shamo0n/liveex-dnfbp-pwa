@@ -35,7 +35,7 @@ function App() {
   };
 
   const basename =
-    process.env.NODE_ENV === "production" ? "/DigitalOnboarding" : "";
+    process.env.NODE_ENV === "production" ? "/LEXAMLDigitalOnboarding" : "";
 
   if (loading) {
     return <div>Loading...</div>;
@@ -64,7 +64,10 @@ function App() {
                 element={<PersonalInformation />}
               />
               <Route path="/error" element={<ErrorPage />} />
-              <Route path="*" element={<Navigate to="/verificationpage" replace />} />
+              <Route
+                path="*"
+                element={<Navigate to="/verificationpage" replace />}
+              />
             </>
           )}
         </Routes>

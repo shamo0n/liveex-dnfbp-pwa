@@ -24,7 +24,7 @@ body {
 
 .kyc-title {
   font-size: 2.2rem;
-  color: #701E7D;
+  color: #007ad6;
   text-align: center;
   margin-bottom: 30px;
   font-weight: bold;
@@ -67,7 +67,7 @@ body {
   font-size: 1.4rem;
   font-weight: bold;
   color: #ffffff;
-  background-color: #701E7D;
+  background-color: #007ad6;
   padding: 10px 15px;
   border-radius: 8px;
   margin-bottom: 10px;
@@ -123,8 +123,8 @@ body {
 
 .column input:focus,
 .column select:focus {
-  border-color: #701E7D;
-  box-shadow: 0 0 5px rgba(112, 30, 125, 0.5);
+  border-color: #007ad6;
+  box-shadow: 0 0 5px rgba(0, 122, 214, 0.5);
   outline: none;
 }
 
@@ -170,12 +170,12 @@ body {
 }
 
 .radio-group label:hover {
-  /* color: #701E7D; */
+  /* color: #007ad6; */
 }
 
 /* Notes Styling */
 .clickable {
-  color: #701E7D;
+  color: #007ad6;
   font-weight: bold;
   cursor: pointer;
 }
@@ -198,7 +198,7 @@ input[type="date"] {
 }
 .select-button {
   padding: 5px 10px;
-  background-color: #701E7D;
+  background-color: #007ad6;
   color: white;
   border: none;
   border-radius: 5px;
@@ -230,7 +230,7 @@ input[type="date"] {
 }
 
 .btn-save,.btn-reset,.btn-upload {
-  background-color: #701E7D;
+  background-color: #007ad6;
 }
 
 .btn-upload:hover {
@@ -550,7 +550,7 @@ button:hover {
 
 /* Modal Save Button */
 .btn-save-note {
-  background-color: #701E7D; /* Use the same color as other buttons */
+  background-color: #007ad6; /* Use the same color as other buttons */
   color: white;
   padding: 12px 25px;
   font-size: 1rem;

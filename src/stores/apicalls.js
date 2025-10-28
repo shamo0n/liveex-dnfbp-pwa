@@ -4,7 +4,7 @@ import { dateformatted } from "../utils/util";
 
 export const Constants = {
   ////////////////////////LiveEx_DNFBPS_Digital_API//////////////////////
-  API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
+  API: "https://liveexshield.com/LEXAMLDigitalOnboardingAPI/DNFBPS_API.asmx",
 
   /////////// LiveEx_DNFBPS_Digital_API 2025///////
   // API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API_2025/DNFBPS_API.asmx",
@@ -440,7 +440,7 @@ export const SAVE_BankAPI = (body, myCallback) => {
 
 export const GET_LOV_DATA_TABLESAPI = (myCallback) => {
   const xmlFunction = `    <GET_LOV_DATA_TABLES xmlns="http://tmsapi.org/" />`;
-  // console.log("XMLLLLL", xmlFunction);
+  console.log("XMLLLLL", xmlFunction);
   axiosCall(xmlFunction, myCallback);
 };
 //////////////////**********END**************////////////////////

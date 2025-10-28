@@ -3,7 +3,7 @@ import xmljs from "xml-js";
 var XMLParser = require("react-xml-parser");
 
 export const colors = {
-  MAIN_COLOR: "#701E7D",
+  MAIN_COLOR: "#007ad6",
   // #2395f3' //'#273A9B',
   WHITE: "white",
   TEXT_FIELD_COLOR: "#fff",
@@ -21,7 +21,7 @@ export const colors = {
 // };
 
 export const URL = {
-  API: "https://liveexshield.com/LiveEx_DNFBPS_Digital_API/DNFBPS_API.asmx",
+  API: "https://liveexshield.com/LEXAMLDigitalOnboardingAPI/DNFBPS_API.asmx",
   // API: "http://localhost:49987/LiveExShieldOnBoarding/ApiFunctions.asmx", //local
 };
 // export const termsAndCondition =

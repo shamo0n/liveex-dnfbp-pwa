@@ -67,7 +67,7 @@ const Otp = () => {
           state: {
             CSEmail: email,
             phoneNumber: phoneNumber,
-            OTP: OTP, // Pass the generated OTP
+            OTP: OTP,
             isIdAvailable: isIdAvailable,
           },
         });

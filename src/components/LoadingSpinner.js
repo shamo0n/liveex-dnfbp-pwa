@@ -33,7 +33,7 @@ const styles = {
     alignItems: "center",
   },
   spinner: {
-    color: "#701E7D",
+    color: "##007ad6",
   },
 };
 

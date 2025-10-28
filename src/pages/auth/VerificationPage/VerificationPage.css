@@ -1,10 +1,10 @@
 /* General Styling */
 
 .verification-container {
-  width: 100vw; 
-  min-height: 100vh; 
-  
-  background-image: url('../../../assets/images/background1.png');
+  width: 100vw;
+  min-height: 100vh;
+
+  background-image: url("../../../assets/images/background1.png");
   background-attachment: fixed;
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -14,9 +14,9 @@
   justify-content: center;
   align-items: center;
 
-  padding: 20px; 
-  box-sizing: border-box; 
-  overflow: hidden; 
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .verification-content {
@@ -30,7 +30,7 @@
 
 /* Verification Card */
 .verification-card {
-  background: linear-gradient(180deg, #DB8DC1 0%, #701E7D 100%);
+  background: linear-gradient(180deg, #007ad6 0%, #005599 100%);
   padding: 40px;
   border-radius: 20px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
@@ -42,16 +42,15 @@
   align-items: center;
   text-align: center;
 }
-.verification-wrapper{
-  color: #F8F8FF;
+.verification-wrapper {
+  color: #f8f8ff;
 }
 /* Hide embedded welcome text, image, and DIGITAL ONBOARDING name on desktop */
 .verification-card .welcome-text,
 .verification-card .welcome-image,
 .verification-card .app-name {
   display: none; /* Hide by default */
-  color: #F8F8FF;
-
+  color: #f8f8ff;
 }
 
 /* Button Styling */
@@ -62,8 +61,8 @@
   cursor: pointer;
   transition: transform 0.3s ease;
 }
-.welcome-text{
-  color: #67406E;
+.welcome-text {
+  color: #007ad6;
   font-family: Almendra;
   font-weight: 700;
   font-size: 40px;
@@ -89,7 +88,7 @@
   cursor: not-allowed;
 }
 .form-control::placeholder {
-  color: #F8F8FF !important; /* Ensures color is applied */
+  color: #f8f8ff !important; /* Ensures color is applied */
   opacity: 1;
 }
 /* Welcome Card */
@@ -109,24 +108,24 @@
 }
 
 .app-name {
-  font-size: clamp(24px, 5vw, 48px); 
+  font-size: clamp(24px, 5vw, 48px);
   font-weight: 400;
-  font-family: 'Concert One';
+  font-family: "Concert One";
   line-height: 34px;
   text-align: center;
-  color: #701E7D;
+  color: #007ad6;
   margin-bottom: 20px;
-  white-space: nowrap; 
-  overflow: visible; 
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .comp-app-name {
   font-size: clamp(24px, 5vw, 48px);
   font-weight: 400;
-  font-family: 'Concert One';
+  font-family: "Concert One";
   line-height: 1.2; /* Adjust for better vertical spacing */
   text-align: center;
-  color: #558DBB;
+  color: #f8f8ff;
   margin-bottom: 20px;
   white-space: normal; /* Allow wrapping */
   overflow-wrap: break-word; /* Ensures breaking within words if needed */
@@ -140,21 +139,20 @@
   flex-direction: column;
   width: 100%;
   max-width: 480px;
-
 }
 .form-group {
-text-align: justify;
-color: #F8F8FF;
+  text-align: justify;
+  color: #f8f8ff;
 }
 .form-group input.form-control {
   padding: 12px;
   font-size: 16px;
   background: transparent;
-  color: #F8F8FF;
+  color: #f8f8ff;
 }
 .form-control:focus {
-  border-color: #701E7D !important;
-  box-shadow: 0 0 8px rgba(112, 30, 125, 0.5) !important;
+  border-color: #007ad6 !important;
+  box-shadow: 0 0 8px rgba(0, 122, 214, 0.5) !important;
   outline: none;
 }
 @media (min-width: 769px) {
@@ -180,20 +178,19 @@ color: #F8F8FF;
   /* Show welcome text, image, and DIGITAL ONBOARDING name inside left card on mobile */
   .verification-card .welcome-text,
   .verification-card .welcome-image,
-  .verification-card .app-name .comp-app-name{
+  .verification-card .app-name .comp-app-name {
     display: block; /* Show on mobile */
     margin-bottom: 15px;
-    color: #F8F8FF;
+    color: #f8f8ff;
   }
 
   .welcome-card.mobile-visible {
-    display: flex;                
-    flex-direction: column;       
-    align-items: center;         
-    justify-content: center;      
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 15px;
-}
-
+  }
 
   .welcome-card.desktop-visible {
     display: none;
@@ -202,11 +199,11 @@ color: #F8F8FF;
   /* Adjust Welcome Text and Image Sizes */
   .welcome-text {
     font-size: 22px;
-    color: #67406E;
+    color: #007ad6;
     font-family: Almendra;
   }
 
-  .app-name .comp-app-name{
+  .app-name .comp-app-name {
     font-size: 28px;
     margin-bottom: 10px;
   }
@@ -220,21 +217,20 @@ color: #F8F8FF;
   .verification-header {
     font-size: 20px;
     margin-bottom: 15px;
-    color: #F8F8FF;
+    color: #f8f8ff;
   }
 
   .verification-subheader {
     font-size: 14px;
     margin-bottom: 25px;
-    color: #F8F8FF;
-
+    color: #f8f8ff;
   }
 
   .form-group input.form-control {
     padding: 12px;
     font-size: 14px;
     background: transparent;
-    color: #F8F8FF;
+    color: #f8f8ff;
   }
 
   .submit-button-img {
@@ -247,7 +243,7 @@ color: #F8F8FF;
     text-align: justify;
   }
   .form-control::placeholder {
-    color: #F8F8FF !important; /* Ensures color is applied */
+    color: #f8f8ff !important; /* Ensures color is applied */
     opacity: 1;
   }
 }
@@ -269,11 +265,11 @@ color: #F8F8FF;
 
   .welcome-text {
     font-size: 18px;
-    color: #67406E;
+    color: #007ad6;
     font-family: Almendra;
   }
 
-  .app-name .comp-app-name{
+  .app-name .comp-app-name {
     font-size: 22px;
   }
 
@@ -289,7 +285,7 @@ color: #F8F8FF;
     font-size: 12px;
   }
   .form-control::placeholder {
-    color: #F8F8FF !important; /* Ensures color is applied */
+    color: #f8f8ff !important; /* Ensures color is applied */
     opacity: 1;
   }
 }
